@@ -1,0 +1,7 @@
+# Working material that no page links to — kept in the repo, not deployed.
+uploads/
+scraps/
+tasks/
+*.napkin
+.env*
+!.env.example

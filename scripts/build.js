@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 const SCRIPT_TAG = '<script src="/nav-node.js" defer></script>';
-const EXCLUDED_DIRS = new Set(['node_modules', '.git', 'dist']);
+const EXCLUDED_DIRS = new Set(['node_modules', '.git', 'dist', 'research', 'uploads', 'scraps']);
 
 function findHtmlFiles(dir) {
   let files = [];
@@ -35,6 +35,8 @@ let injectedCount = 0;
 for (const filePath of htmlFiles) {
   const relativePath = path.relative(rootDir, filePath);
   let content = fs.readFileSync(filePath, 'utf8');
+  // redirect stubs never render, so they don't need the nav
+  if (/<meta[^>]+http-equiv=["']?refresh/i.test(content)) continue;
 
   if (!content.includes('nav-node.js')) {
     if (content.includes('</body>')) {

@@ -4,14 +4,22 @@
   "description": "A saturated neon-on-void brand, UI system, and generative instrument rack with interactive tools and components.",
   "type": "module",
   "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node scripts/build.js",
-    "lint": "echo 'No lint errors'"
+    "build": "node scripts/build.js && node tools/build-standalone.mjs tools/index.html tools/*/index.html",
+    "build:standalone": "node tools/build-standalone.mjs",
+    "check": "node scripts/check.mjs",
+    "lint": "node scripts/check.mjs"
   },
   "dependencies": {
     "d3": "^7.9.0",
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
   }
 }
