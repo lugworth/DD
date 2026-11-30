@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- @dsCard group="Foundations" name="Accessibility" subtitle="Verified contrast pairings, focus ring, target sizes, motion policy" viewport="1180x1500" -->
-<html><head><meta charset="UTF-8"><link rel="stylesheet" href="../styles.css"><style>
+<html lang="en"><head><meta charset="UTF-8"><title>digidelic — Foundations · Accessibility</title><link rel="stylesheet" href="../styles.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;padding:28px 30px 40px;font-family:'Geist Mono','Red Hat Mono',monospace;color:#fff}
 .chk{height:7px;margin-bottom:22px;background-color:#ff6050;background-image:linear-gradient(45deg,#2d6cff 25%,transparent 25%,transparent 75%,#2d6cff 75%),linear-gradient(45deg,#2d6cff 25%,transparent 25%,transparent 75%,#2d6cff 75%);background-size:14px 14px;background-position:0 0,7px 7px}
@@ -58,8 +58,8 @@ tr:last-child td{border-bottom:none}
 <tbody>
 <tr><td>white on black</td><td><span class="sw" style="background:#000;color:#fff;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">21.00</td><td><span class="vd pass">AAA</span></td><td>Anything</td></tr>
 <tr><td>white on panel #111110</td><td><span class="sw" style="background:#111110;color:#fff;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">18.89</td><td><span class="vd pass">AAA</span></td><td>Anything</td></tr>
-<tr><td>cobalt on black</td><td><span class="sw" style="background:#000;color:#2d6cff;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">4.70</td><td><span class="vd pass">AAA</span></td><td>Anything</td></tr>
-<tr><td>black on cobalt</td><td><span class="sw" style="background:#2d6cff;color:#000">Aa</span></td><td class="ratio">4.70</td><td><span class="vd pass">AAA</span></td><td>Primary buttons</td></tr>
+<tr><td>cobalt on black</td><td><span class="sw" style="background:#000;color:#2d6cff;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">4.70</td><td><span class="vd pass">AA</span></td><td>Text on pure #000 only — 4.43 on #0a0a0a, 4.23 on panel</td></tr>
+<tr><td>black on cobalt</td><td><span class="sw" style="background:#2d6cff;color:#000">Aa</span></td><td class="ratio">4.70</td><td><span class="vd pass">AA</span></td><td>Primary buttons — the default ink</td></tr>
 <tr><td>green on black</td><td><span class="sw" style="background:#000;color:#39ff6a;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">15.69</td><td><span class="vd pass">AAA</span></td><td>Success, live</td></tr>
 <tr><td>cyan on black</td><td><span class="sw" style="background:#000;color:#00d9ff;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">12.37</td><td><span class="vd pass">AAA</span></td><td>Data, links</td></tr>
 <tr><td>teal on black</td><td><span class="sw" style="background:#000;color:#12b39b;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">7.95</td><td><span class="vd pass">AAA</span></td><td>Body text</td></tr>
@@ -69,12 +69,12 @@ tr:last-child td{border-bottom:none}
 <tr><td>pink-hot on black</td><td><span class="sw" style="background:#000;color:#ff0066;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">5.44</td><td><span class="vd pass">AA</span></td><td>Critical text</td></tr>
 <tr><td>sky on black</td><td><span class="sw" style="background:#000;color:#0a84e0;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">5.39</td><td><span class="vd pass">AA</span></td><td>Body text</td></tr>
 <tr><td>magenta on black</td><td><span class="sw" style="background:#000;color:#c800ff;border:1px solid rgba(255,255,255,.2)">Aa</span></td><td class="ratio">4.90</td><td><span class="vd pass">AA</span></td><td>Body text — near floor</td></tr>
-<tr><td>white on pink-hot</td><td><span class="sw" style="background:#ff0066;color:#fff">Aa</span></td><td class="ratio">3.86</td><td><span class="vd large">LARGE / UI</span></td><td>Button labels ≥14px bold only</td></tr>
-<tr><td>white on sky</td><td><span class="sw" style="background:#0a84e0;color:#fff">Aa</span></td><td class="ratio">3.90</td><td><span class="vd large">LARGE / UI</span></td><td>Button labels ≥14px bold only</td></tr>
-<tr><td>white on cobalt</td><td><span class="sw" style="background:#2d6cff;color:#fff">Aa</span></td><td class="ratio">4.47</td><td><span class="vd pass">AA</span></td><td>Label text on cobalt fills</td></tr>
+<tr><td>white on pink-hot</td><td><span class="sw" style="background:#ff0066;color:#fff">Aa</span></td><td class="ratio">3.86</td><td><span class="vd large">LARGE / UI</span></td><td>Labels ≥19px bold or ≥24px only — black ink is 5.44</td></tr>
+<tr><td>white on sky</td><td><span class="sw" style="background:#0a84e0;color:#fff">Aa</span></td><td class="ratio">3.90</td><td><span class="vd large">LARGE / UI</span></td><td>Labels ≥19px bold or ≥24px only — black ink is 5.39</td></tr>
+<tr><td>white on cobalt</td><td><span class="sw" style="background:#2d6cff;color:#fff">Aa</span></td><td class="ratio">4.47</td><td><span class="vd large">LARGE / UI</span></td><td>Labels ≥19px bold or ≥24px only — just under 4.5</td></tr>
 </tbody>
 </table>
-<p class="note" style="margin-top:14px"><b>Cobalt is the only color in the system that works in every direction.</b> 4.70:1 as text on black, 4.70:1 with black label text on it, 4.47:1 with white — so a cobalt fill takes either text color and a cobalt rule reads on the void. That is why it carries the primary action and the focus ring. The margins are far thinner than the retired acid hero's, though: cobalt is not a large-text exemption color, and it must never drop below 14px bold when reversed out in white.</p>
+<p class="note" style="margin-top:14px"><b>Cobalt runs right at the line.</b> 4.70:1 as text on pure black and 4.70:1 with black ink on a cobalt fill — both AA, neither AAA. On the page ground #0a0a0a it falls to 4.43 and on the panel to 4.23, so cobalt <i>text</i> belongs on #000 only; everywhere else use it as a fill, a rule or a focus ring (it clears 3:1 against every surface). White ink on cobalt is 4.47 — under AA for body copy — so reversed-out white is for large labels only (≥19px bold / ≥24px). The default ink on every brand fill is black.</p>
 </div>
 
 <div class="sec">

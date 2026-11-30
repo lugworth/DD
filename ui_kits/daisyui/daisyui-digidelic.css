@@ -13,30 +13,30 @@
   color-scheme: dark;
 
   /* surfaces */
-  --b1: 8% 0 0;                 /* base-100  #0a0a0a */
-  --b2: 12% 0.003 100;          /* base-200  #111110 */
-  --b3: 18% 0.004 100;          /* base-300  #1a1a18 */
+  --b1: 14.5% 0 0;              /* base-100  #0a0a0a */
+  --b2: 17.7% 0.002 107;        /* base-200  #111110 */
+  --b3: 21.7% 0.004 107;        /* base-300  #1a1a18 */
   --bc: 100% 0 0;               /* base-content #ffffff */
 
   /* brand */
   --p: 58.2% 0.228 263.4;       /* primary   #2d6cff */
-  --pc: 100% 0 0;
+  --pc: 0% 0 0;                 /* black ink 4.70:1 (white is 4.47 — under AA) */
   --s: 66.1% 0.245 1.9;          /* secondary #ff2d87 */
   --sc: 0% 0 0;
   --a: 81.6% 0.145 216.5;        /* accent    #00d9ff */
   --ac: 0% 0 0;
-  --n: 18% 0.004 100;           /* neutral   #1a1a18 */
+  --n: 21.7% 0.004 107;         /* neutral   #1a1a18 */
   --nc: 100% 0 0;
 
   /* semantic */
   --in: 60.3% 0.168 249.9;      /* info      #0a84e0 */
-  --inc: 100% 0 0;
+  --inc: 0% 0 0;                /* black ink 5.39:1 (white is 3.90) */
   --su: 81.0% 0.214 151.8;       /* success   #00e676 (emerald — de-yellowed) */
   --suc: 0% 0 0;
   --wa: 68.1% 0.214 40.1;        /* warning   #ff5a00 */
   --wac: 0% 0 0;
   --er: 63.9% 0.255 10.5;        /* error     #ff0066 */
-  --erc: 100% 0 0;
+  --erc: 0% 0 0;                /* black ink 5.44:1 (white is 3.86) */
 
   /* geometry — digidelic is zero-radius everywhere */
   --rounded-box: 0rem;

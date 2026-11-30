@@ -9,8 +9,9 @@
  *   module.exports = digidelic;
  *
  * Or copy the `theme.extend` block into your own config.
- * Pair with the @layer utilities in tailwind-utilities.css for
- * the checker / hazard / texture / glitch motifs.
+ * Values mirror colors_and_type.css / textures.css / tokens.json —
+ * change them there first. For the checker / hazard / texture / glitch
+ * motif classes, load styles.css alongside Tailwind.
  */
 module.exports = {
   content: ['./**/*.{html,js,jsx,ts,tsx}'],
@@ -32,13 +33,27 @@ module.exports = {
         green:   { DEFAULT: '#39ff6a', dim: '#00d93d' },
         lime:    { DEFAULT: '#c6ff3a', dim: '#a0e600' },
         cyan:    { DEFAULT: '#00d9ff' },
-        blue:    { DEFAULT: '#2d6cff', deep: '#0018cc' }, // electric
+        blue:    { DEFAULT: '#2d6cff', deep: '#1f52d6' }, // alias of cobalt, as in CSS
         magenta: { DEFAULT: '#c800ff' },
         orange:  { DEFAULT: '#ff5a00' },
         // duotone layer (from flower / halftone refs)
         coral:   { DEFAULT: '#ff6050' },  // was signal-red
         sky:     { DEFAULT: '#0a84e0' },  // was periwinkle
         teal:    { DEFAULT: '#12b39b' },
+        // night garden layer
+        night:   '#150a1c',
+        violet:  '#8a3fb0',
+        indigo:  '#4653e8',
+        blood:   '#e02020',
+        // the second set — plates and editorial grounds only, never seeded.
+        // (CSS calls the dark cyan `--teal`; here it is plate-teal so it
+        //  doesn't collide with the duotone teal above.)
+        plate: {
+          blush: '#d798a7', oxblood: '#962c38', botanical: '#3f6b45',
+          teal: '#03888c', red: '#ff0026', electric: '#0008ff',
+        },
+        // the third surface
+        cream:   { DEFAULT: '#e8e3d0', panel: '#f2efe4', fg: '#0a0a0a' },
       },
       // text-on-color always flips to black; expose as a util color
       textColor: { ink: '#000000' },
@@ -70,11 +85,12 @@ module.exports = {
         20: '80px', 24: '96px',
       },
       transitionTimingFunction: {
-        flow: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        snap: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        flow: 'cubic-bezier(0.16, 1, 0.3, 1)',   // --ease-flow, entrances
+        snap: 'cubic-bezier(0.2, 0, 0, 1)',      // --ease-snap, hovers/taps
+        step: 'steps(6, end)',                   // --ease-step, digital reveals
         linear: 'linear',
       },
-      transitionDuration: { fast: '80ms', base: '140ms' },
+      transitionDuration: { instant: '60ms', fast: '100ms', base: '160ms', slow: '260ms' },
       backgroundImage: {
         // motif gradients
         'checker': 'linear-gradient(45deg,#0a84e0 25%,transparent 25%,transparent 75%,#0a84e0 75%),linear-gradient(45deg,#0a84e0 25%,transparent 25%,transparent 75%,#0a84e0 75%)',

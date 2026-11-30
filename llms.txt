@@ -29,7 +29,8 @@
 
 ## Critical constraints for generated code
 
-- `--blue #2d6cff` is **3.59:1 on black** — a FILL color only. Never body text. Put white text on the blue instead (5.85:1).
+- `--cobalt` / `--blue` `#2d6cff` is **4.70:1 on pure black** (AA) but **4.43:1 on `#0a0a0a`** and 4.23:1 on the panel — cobalt text goes on `#000` only; elsewhere it is a fill, rule or focus ring. Ink on a cobalt fill is **black (4.70:1)**; white is 4.47:1 and only for large labels (≥19px bold / ≥24px).
+- White ink also fails on `--pink-hot` (3.86:1) and `--sky` (3.90:1). Black ink clears every brand fill.
 - Informational text never below `rgba(255,255,255,0.55)` (6.25:1). `--white-faint` (0.35) is decorative only.
 - Focus ring: `2px solid #2d6cff` at `1px` offset. Add `.focus-invert` on cobalt-filled elements to flip the ring to white.
 - Every looping animation must collapse under `prefers-reduced-motion: reduce`.
@@ -41,6 +42,12 @@
 - [Tailwind build](ui_kits/digidelic-tailwind/index.html): CDN showcase + usage docs.
 - [shadcn/ui theme](ui_kits/shadcn/index.html): variable theme in `ui_kits/shadcn/globals.css`.
 - [daisyUI theme](ui_kits/daisyui/index.html): drop-in `daisyui-digidelic.css`.
+- [Pantry](ui_kits/pantry/index.html): desktop-app demo built from the system.
+
+## Components and tools
+
+- [Component hub](components/index.html): 13 React components (`components/<Name>/<Name>.jsx` + `.d.ts` + demo page), compiled into `_ds_bundle.js`.
+- [Tools rack](tools/index.html): 13 generative instruments sharing `tools/shared/`.
 
 ## Optional
 
