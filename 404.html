@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="/tokens.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 // Signal Lost — digidelic</title>
@@ -13,13 +14,8 @@
       font-style: normal;
       font-display: swap;
     }
-    :root {
-      --black: #000000;
-      --panel: #111110;
-      --blue: #2d6cff;
-      --pink: #ff2d87;
-      --cyan: #00d9ff;
-    }
+    /* tokens from tokens.css; local names below alias them */
+:root{ --panel:var(--black-panel); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--black);

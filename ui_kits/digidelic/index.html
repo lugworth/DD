@@ -2,6 +2,7 @@
 <!-- @dsCard group="UI Kit — Digidelic" name="digidelic UI Kit" subtitle="Interactive node grid dashboard — mission control interface" viewport="1280x720" -->
 <html lang="en">
 <head>
+<link rel="stylesheet" href="../../tokens.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>digidelic — sys:0x4F3A</title>
@@ -142,15 +143,13 @@ body::before {
 @keyframes blink     { 0%,49%{opacity:1}50%,100%{opacity:0} }
 @keyframes ticker-run{ 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
 @keyframes glitch-h  { 0%,100%{transform:none;clip-path:none} 20%{transform:translate(-2px);clip-path:polygon(0 25%,100% 25%,100% 40%,0 40%)} 22%{transform:none;clip-path:none} 60%{transform:translate(2px);clip-path:polygon(0 65%,100% 65%,100% 78%,0 78%)} 62%{transform:none;clip-path:none} }
-@keyframes pulse-y   { 0%,100%{border-color:#f5d000}50%{border-color:#e8c200} }
+@keyframes pulse-y   { 0%,100%{border-color:var(--lime)}50%{border-color:var(--c-lime)} }
 @keyframes slide-in  { from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none} }
 @keyframes view-fade { from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none} }
 
 /* ── MOTION TOKENS (mirrors colors_and_type.css) ── */
-:root{
-  --d-fast:100ms; --d-base:160ms; --d-slow:260ms;
-  --e-snap:cubic-bezier(.2,0,0,1); --e-flow:cubic-bezier(.16,1,.3,1);
-}
+/* tokens from tokens.css; local names below alias them */
+:root{ --d-fast:var(--dur-fast); --d-base:var(--dur-base); --d-slow:var(--dur-slow); --e-snap:var(--ease-snap); --e-flow:var(--ease-flow); }
 button,input{font-family:inherit}
 
 /* ── FLUID INTERACTION STATES ── */

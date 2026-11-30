@@ -4,8 +4,9 @@
      <link rel="stylesheet" href="styles.css">
 
    It pulls in, in order:
-     1. colors_and_type.css — tokens (color, type, spacing, motion) + base element styles + motifs
-     2. textures.css        — second-set hues, cream surface, flat .t-* primitives, stepped motion
+     1. colors_and_type.css — @imports tokens.css (THE token source: color, type, spacing,
+                              motion, second set, cream) + base element styles + motifs
+     2. textures.css        — flat .t-* primitives, colourways, stepped motion
      3. glitch.css          — shared glitch layer + texture-overlay utilities
    (glitch.js is a behaviour layer; load it separately with <script src="glitch.js"> where needed.)
 

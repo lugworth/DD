@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="../../tokens.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="design_doc_mode" content="canvas">
@@ -10,10 +11,8 @@
 @font-face{font-family:'Geist Mono';src:url('../../fonts/GeistMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0d0d0b;font-family:'Geist Mono','Red Hat Mono',monospace;color:#e8e6d8}
-:root{
-  --cobalt:#2d6cff; --pink:#ff2d87; --pinkDim:#ff0066; --sky:#0a84e0; --cyan:#00d9ff;
-  --coral:#ff6050; --green:#39ff6a; --lime:#c6ff3a; --blue:#2d6cff; --magenta:#c800ff;
-}
+/* tokens from tokens.css; local names below alias them */
+:root{ --pinkDim:var(--pink-hot); }
 .frame{position:absolute; background:#080808; border:1px solid rgba(255,255,255,.12); overflow:hidden;}
 .frame .cap{position:absolute; top:8px; left:10px; font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.4);}
 .badge{position:absolute; top:6px; right:8px; font-size:8px; font-weight:700; letter-spacing:.1em; color:#000; background:var(--cobalt); padding:2px 5px;}

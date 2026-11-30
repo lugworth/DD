@@ -10,56 +10,7 @@
    Every edge is a hard stop or a dither boundary.
    ============================================================ */
 
-:root {
-  /* ─── THE SECOND SET ────────────────────────────────────────
-     Editorial, plates and full-bleed grounds. A node is never
-     "oxblood" — these do not participate in seeded hue. */
-  --blush:        #d798a7;   /* dusty mid pink — floral plate ground */
-  --oxblood:      #962c38;   /* deep crimson — cloth plate */
-  --botanical:    #3f6b45;   /* leaf green — floral plate foliage */
-  --teal:         #03888c;   /* dark cyan — knit plate */
-  --red-true:     #ff0026;   /* signal red — dither plate sky */
-  --electric:     #0008ff;   /* pure blue — Turing plate */
-
-  /* Ink that clears AA 4.5:1 on each. Measured, not assumed. */
-  --blush-ink:     #000000;  /* 8.94 */
-  --oxblood-ink:   #ffffff;  /* 7.74 */
-  --botanical-ink: #ffffff;  /* 6.18 */
-  --teal-ink:      #000000;  /* 4.90 */
-  --red-true-ink:  #000000;  /* 5.28 */
-  --electric-ink:  #ffffff;  /* 8.47 */
-
-  /* ─── CREAM: THE THIRD SURFACE ──────────────────────────────
-     Warm chalk, from the cloth plate. Reads as paper, not screen. */
-  --cream:            #e8e3d0;
-  --cream-panel:      #f2efe4;
-  --cream-raised:     #ffffff;
-  --cream-fg:         #0a0a0a;             /* 16.33 on cream */
-  --cream-fg-dim:     rgba(10,10,10,.62);
-  --cream-fg-faint:   rgba(10,10,10,.34);
-  --cream-rule:       rgba(10,10,10,.26);
-  --cream-rule-hi:    rgba(10,10,10,.48);
-
-  /* The ramp, darkened until white ink clears 4.6:1 on every stop.
-     Night rotates the ramp sideways; cream pushes it down. All ten
-     stops stay available. Ink on a cream-surface fill is ALWAYS white. */
-  --c-magenta: #c000f5;
-  --c-pink:    #db2774;
-  --c-coral:   #c84b3f;
-  --c-orange:  #cd4800;
-  --c-lime:    #627e1d;
-  --c-green:   #1e8638;
-  --c-cyan:    #008096;
-  --c-cobalt:  #2c6afb;
-  --c-indigo:  #4653e8;   /* already dark enough — authored hex kept */
-  --c-violet:  #8a3fb0;   /* already dark enough — authored hex kept */
-
-  /* ─── PRIMITIVE GEOMETRY ────────────────────────────────────── */
-  /* primitive tile size */
-  --t-cell:   14px;   /* @kind other */
-  /* grid line weight */
-  --t-rule:   1px;    /* @kind other */
-}
+/* The second set, cream ramp and primitive geometry tokens live in tokens.css. */
 
 /* Cream is a container class, not a media query — a cream panel can sit
    inside a black page. Anything nested inherits the light ink. */
