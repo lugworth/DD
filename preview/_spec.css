@@ -1,0 +1,26 @@
+/* Spec-card base — shared by preview/components-*.html.
+   Tokens come from tokens.css (the single source); components come from
+   _ds_bundle.js. Anything drawn by hand in a card is marked with .spec-tag
+   ("spec only") so it is clear no shipped component backs it yet. */
+@import url('../tokens.css');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--black)}
+body{color:var(--white);padding:16px;font-family:var(--font-mono);-webkit-font-smoothing:antialiased}
+
+.spec-strip{height:7px;margin-bottom:14px;background-color:var(--coral);
+  background-image:linear-gradient(45deg,var(--cobalt) 25%,transparent 25%,transparent 75%,var(--cobalt) 75%),
+                   linear-gradient(45deg,var(--cobalt) 25%,transparent 25%,transparent 75%,var(--cobalt) 75%);
+  background-size:14px 14px;background-position:0 0,7px 7px}
+
+.spec-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:9px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--white-dim);margin:0 0 7px}
+.spec-label code{font:inherit;letter-spacing:.08em;text-transform:none;color:var(--white-soft)}
+.spec-tag{font-size:8px;letter-spacing:.16em;padding:1px 5px;border:1px dashed var(--white-ghost);color:var(--white-dim)}
+
+.spec-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.spec-col{display:flex;flex-direction:column;gap:8px}
+.spec-block{margin-bottom:16px}
+.spec-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+
+.spec-missing{padding:12px;border:1px solid var(--st-err);color:var(--st-err);font-size:11px;line-height:1.6}

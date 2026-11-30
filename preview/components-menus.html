@@ -1,147 +1,124 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Menus & Pickers" subtitle="Dropdown menu, context menu, popover, combobox, tags input, multiselect" viewport="780x520" -->
-<html lang="en"><head><meta charset="UTF-8"><title>digidelic — Components · Menus &amp; Pickers</title><style>
-@font-face{font-family:'Geist Mono';src:url('../fonts/GeistMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:swap}
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;900&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;padding:16px;font-family:'Geist Mono',monospace;color:#fff}
-.lab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px}
-.chk-strip{height:7px;width:100%;margin-bottom:14px;background-color:#ff6050;background-image:linear-gradient(45deg,#2d6cff 25%,transparent 25%,transparent 75%,#2d6cff 75%),linear-gradient(45deg,#2d6cff 25%,transparent 25%,transparent 75%,#2d6cff 75%);background-size:14px 14px;background-position:0 0,7px 7px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.blk{margin-bottom:22px}
-/* trigger */
-.trig{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px;border:1px solid rgba(255,255,255,.22);font-size:11px;letter-spacing:.06em;color:#fff;cursor:pointer;background:#0a0a0a}
-.trig.on{border-color:#2d6cff;color:#2d6cff}
-/* menu surface */
-.menu{width:200px;background:#111110;border:1px solid rgba(255,255,255,.16);padding:4px 0}
-.mi{display:flex;align-items:center;gap:9px;padding:7px 11px;font-size:11px;color:rgba(255,255,255,.62);cursor:pointer;transition:background .1s,color .1s}
-.mi:hover{background:#1a1a18;color:#fff}
-.mi.hl{background:#2d6cff;color:#000;font-weight:700}
-.mi .ic{width:12px;text-align:center;flex-shrink:0;color:#00d9ff}
-.mi.hl .ic{color:#000}
-.mi .k{margin-left:auto;font-size:8px;letter-spacing:.08em;color:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.14);padding:1px 4px}
-.mi.hl .k{color:rgba(0,0,0,.5);border-color:rgba(0,0,0,.3)}
-.mi.dg{color:#ff0066}.mi.dg .ic{color:#ff0066}
-.mi.dg:hover{background:rgba(255,0,102,.12);color:#ff0066}
-.msep{height:1px;background:rgba(255,255,255,.1);margin:4px 0}
-.mhd{padding:6px 11px 4px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.28)}
-/* popover */
-.pop{width:220px;background:#111110;border:1px solid #00d9ff;position:relative}
-.pop::after{content:'';position:absolute;top:-6px;left:22px;border:6px solid transparent;border-bottom-color:#00d9ff;border-top:none}
-.pop-h{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.1);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#00d9ff}
-.pop-b{padding:11px 12px;font-size:11px;line-height:1.7;color:rgba(255,255,255,.55)}
-.pop-f{padding:0 12px 11px;display:flex;gap:7px}
-.pb{height:24px;padding:0 10px;display:inline-flex;align-items:center;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .1s cubic-bezier(.16,1,.3,1),box-shadow .1s cubic-bezier(.16,1,.3,1)}
-.pb:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 0 rgba(255,255,255,.3)}
-.pb:active{transform:translate(0,0);box-shadow:none}
-.pb.pr{background:#00d9ff;color:#000}
-.pb.gh{border:1px solid rgba(255,255,255,.25);color:#fff}
-/* combobox */
+<!-- @dsCard group="Components" name="Menus & Pickers" subtitle="Real DropdownMenu, Popover — context menu, combobox, tags input, multiselect are spec only" viewport="780x590" -->
+<html lang="en"><head><meta charset="UTF-8"><title>digidelic — Components · Menus &amp; Pickers</title>
+<link rel="stylesheet" href="_spec.css">
+<style>
+.trig{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px;border:1px solid var(--cobalt);color:var(--white);background:var(--black-soft);font:inherit;font-size:11px;letter-spacing:.06em;cursor:pointer;min-width:200px}
+.trig span:last-child{margin-left:auto}
+.slot-menu{height:226px}
+.slot-pop{height:176px}
+
+/* ── spec-only patterns (no component yet) ── */
+.menu{width:180px;background:var(--black-panel);border:1px solid var(--pink);padding:4px 0}
+.mi{display:flex;align-items:center;gap:9px;padding:7px 11px;font-size:11px;color:var(--white-soft);cursor:pointer}
+.mi:hover{background:var(--black-raised);color:var(--white)}
+.mi .ic{width:12px;text-align:center;flex-shrink:0;color:var(--cyan)}
+.mi .k{margin-left:auto;font-size:8px;letter-spacing:.08em;color:var(--white-dim);border:1px solid var(--white-ghost);padding:1px 4px}
+.mi.dg,.mi.dg .ic{color:var(--st-err)}
+.msep{height:1px;background:var(--white-ghost);margin:4px 0}
+
 .cbx{width:250px}
-.cbx-in{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;background:#0a0a0a;border:1px solid #2d6cff;font-size:12px}
-.cbx-in .car{color:#2d6cff}
-.cbx-in .cur{width:6px;height:13px;background:#fff;animation:blk 1s steps(1) infinite}
+.cbx-in{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;background:var(--black-soft);border:1px solid var(--cobalt);font-size:12px}
+.cbx-in .car{color:var(--cobalt)}
+.cbx-in .cur{width:6px;height:13px;background:var(--white);animation:blk 1s steps(1) infinite}
 @keyframes blk{50%{opacity:0}}
-.cbx-list{border:1px solid rgba(255,255,255,.16);border-top:none;background:#111110}
-.cbx-r{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:11px;color:rgba(255,255,255,.6);cursor:pointer;transition:background .1s,color .1s}
-.cbx-r:hover,.cbx-r.hl{background:#1a1a18;color:#fff}
-.cbx-r b{color:#2d6cff;font-weight:700}
-.cbx-r .tag{margin-left:auto;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-/* tags input */
-.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:34px;padding:6px 8px;background:#0a0a0a;border:1px solid rgba(255,255,255,.18);width:280px}
-.tag-c{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 4px 0 7px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#2d6cff;color:#000}
-.tag-c.c2{background:#00d9ff}.tag-c.c3{background:#ff2d87}
-.tag-c i{cursor:pointer;font-style:normal;opacity:.55;padding:0 2px}
-.tag-c i:hover{opacity:1}
-.tags .ph{font-size:11px;color:rgba(255,255,255,.25)}
-/* multiselect */
-.ms{width:250px;border:1px solid rgba(255,255,255,.16);background:#111110}
-.ms-h{display:flex;align-items:center;padding:8px 11px;border-bottom:1px solid rgba(255,255,255,.1);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
-.ms-h b{margin-left:auto;color:#2d6cff;font-variant-numeric:tabular-nums}
-.ms-r{display:flex;align-items:center;gap:9px;padding:7px 11px;font-size:11px;color:rgba(255,255,255,.6);cursor:pointer;transition:background .1s,color .1s}
-.ms-r:hover{background:#1a1a18;color:#fff}
-.ms-b{width:13px;height:13px;border:1px solid rgba(255,255,255,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#000;transition:background .1s,border-color .1s}
-.ms-r.on .ms-b{background:#2d6cff;border-color:#2d6cff}
-.ms-r.on{color:#fff}
-/* looping layers settle to their end state under reduced motion */
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>  <link rel="stylesheet" href="../glitch.css">
-</head><body class="gl-stage">
-<div class="chk-strip"></div>
-<div class="grid">
-<div>
+.cbx-list{border:1px solid var(--white-ghost);border-top:none;background:var(--black-panel)}
+.cbx-r{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:11px;color:var(--white-soft);cursor:pointer}
+.cbx-r:hover,.cbx-r.hl{background:var(--black-raised);color:var(--white)}
+.cbx-r b{color:var(--cobalt)}
+.cbx-r .tag{margin-left:auto;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--white-dim)}
 
-<div class="blk"><div class="lab">// DROPDOWN MENU</div>
-<div style="display:flex;flex-direction:column;gap:0;align-items:flex-start">
-  <div class="trig on">node actions<span style="margin-left:auto">▼</span></div>
-  <div class="menu">
-    <div class="mhd">// node-047</div>
-    <div class="mi hl"><span class="ic">▶</span>Ping node<span class="k">↵</span></div>
-    <div class="mi"><span class="ic">◈</span>Inspect telemetry<span class="k">TAB</span></div>
-    <div class="mi"><span class="ic">≡</span>Open log<span class="k">⌘L</span></div>
-    <div class="msep"></div>
-    <div class="mi dg"><span class="ic">✕</span>Isolate from sector</div>
-  </div>
-</div>
-</div>
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:34px;padding:6px 8px;background:var(--black-soft);border:1px solid var(--white-ghost);width:280px}
+.tag-c{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 4px 0 7px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--cobalt);color:var(--fg-on-color)}
+.tag-c.c2{background:var(--cyan)}.tag-c.c3{background:var(--pink)}
+.tag-c button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;opacity:.6;padding:0 2px}
+.tag-c button:hover{opacity:1}
+.tags .ph{font-size:11px;color:var(--white-dim)}
 
-<div class="blk"><div class="lab">// CONTEXT MENU · right-click</div>
-<div class="menu" style="width:180px;border-color:#ff2d87">
-  <div class="mi"><span class="ic">⎘</span>Copy node id<span class="k">⌘C</span></div>
-  <div class="mi"><span class="ic">↗</span>Reassign sector</div>
-  <div class="mi"><span class="ic">⌾</span>Pin to grid</div>
-  <div class="msep"></div>
-  <div class="mi dg"><span class="ic">⌫</span>Purge<span class="k">⌦</span></div>
-</div>
-</div>
+.ms{width:250px;border:1px solid var(--white-ghost);background:var(--black-panel)}
+.ms-h{display:flex;align-items:center;padding:8px 11px;border-bottom:1px solid var(--white-ghost);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--white-dim)}
+.ms-h b{margin-left:auto;color:var(--cyan);font-variant-numeric:tabular-nums}
+.ms-r{display:flex;width:100%;align-items:center;gap:9px;padding:7px 11px;font:inherit;font-size:11px;color:var(--white-soft);background:none;border:0;cursor:pointer;text-align:left}
+.ms-r:hover{background:var(--black-raised);color:var(--white)}
+.ms-b{width:13px;height:13px;border:1px solid var(--white-faint);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--fg-on-color)}
+.ms-r[aria-checked="true"]{color:var(--white)}
+.ms-r[aria-checked="true"] .ms-b{background:var(--cobalt);border-color:var(--cobalt)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../_ds_bundle.js"></script>
+<script src="_spec.js"></script>
+</head><body>
+<div id="root"></div>
+<script>
+const { h, label, strip } = Spec;
+const { DropdownMenu, Popover, Button } = Spec.DS;
+const { useState } = React;
 
-<div class="blk"><div class="lab">// POPOVER</div>
-<div style="padding-top:6px">
-<div class="pop">
-  <div class="pop-h">◈ Signal detail</div>
-  <div class="pop-b">Relay handshake at 34db. Drifting 0.4db/cycle — within tolerance.</div>
-  <div class="pop-f"><span class="pb pr">Re-scan</span><span class="pb gh">Dismiss</span></div>
-</div>
-</div>
-</div>
+const NODE_ACTIONS = [
+  { header: '// node-047' },
+  { id: 'ping', icon: '▶', label: 'Ping node', shortcut: '↵' },
+  { id: 'inspect', icon: '◈', label: 'Inspect telemetry', shortcut: 'TAB' },
+  { id: 'log', icon: '≡', label: 'Open log', shortcut: '⌘L' },
+  { divider: true },
+  { id: 'isolate', icon: '✕', label: 'Isolate from sector', danger: true },
+];
+const SECTORS = ['A1.2', 'B6', 'X.06', 'D9', '4R'];
+const TAG_FILL = ['', 'c2', 'c3'];
 
-</div>
-<div>
+function App() {
+  const [popOpen, setPopOpen] = useState(true);
+  const [tags, setTags] = useState(['relay', 'beacon', 'vector']);
+  const [picked, setPicked] = useState(['A1.2', 'B6']);
+  const toggle = s => setPicked(p => p.includes(s) ? p.filter(x => x !== s) : p.concat(s));
 
-<div class="blk"><div class="lab">// COMBOBOX / AUTOCOMPLETE</div>
-<div class="cbx">
-  <div class="cbx-in"><span class="car">▸</span><span>node-0</span><span class="cur"></span></div>
-  <div class="cbx-list">
-    <div class="cbx-r hl">node-<b>0</b>47<span class="tag">relay</span></div>
-    <div class="cbx-r">node-<b>0</b>52<span class="tag">terminal</span></div>
-    <div class="cbx-r">node-<b>0</b>88<span class="tag">beacon</span></div>
-    <div class="cbx-r">node-<b>0</b>03<span class="tag">offline</span></div>
-  </div>
-</div>
-</div>
+  return h(React.Fragment, null,
+    strip(),
+    h('div', { className: 'spec-grid-2' },
+      h('div', null,
+        label('Dropdown menu', { component: 'DropdownMenu' }),
+        h('div', { className: 'slot-menu' },
+          h(DropdownMenu, { defaultOpen: true, items: NODE_ACTIONS,
+            trigger: h('button', { type: 'button', className: 'trig', 'aria-haspopup': 'menu' }, h('span', null, 'node actions'), h('span', null, '▼')) })),
+        label('Popover', { component: 'Popover' }),
+        h('div', { className: 'slot-pop' },
+          h(Popover, { open: popOpen, onOpenChange: setPopOpen, title: '◈ Signal detail',
+            trigger: h('button', { type: 'button', className: 'trig', style: { borderColor: 'var(--cyan)', color: 'var(--cyan)', minWidth: 0 } }, h('span', null, 'relay 34db'), h('span', null, '◈')) },
+            h('p', { style: { marginBottom: 10 } }, 'Relay handshake at 34db. Drifting 0.4db/cycle — within tolerance.'),
+            h('div', { style: { display: 'flex', gap: 6 } },
+              h(Button, { size: 'sm', accent: 'cyan' }, 'Re-scan'),
+              h(Button, { size: 'sm', variant: 'quiet', onClick: () => setPopOpen(false) }, 'Dismiss'))))
+      ),
+      h('div', null,
+        label('Context menu · right-click', { specOnly: true }),
+        h('div', { className: 'menu spec-block', role: 'menu' },
+          h('div', { className: 'mi', role: 'menuitem' }, h('span', { className: 'ic' }, '⎘'), 'Copy node id', h('span', { className: 'k' }, '⌘C')),
+          h('div', { className: 'mi', role: 'menuitem' }, h('span', { className: 'ic' }, '↗'), 'Reassign sector'),
+          h('div', { className: 'msep', role: 'separator' }),
+          h('div', { className: 'mi dg', role: 'menuitem' }, h('span', { className: 'ic' }, '⌫'), 'Purge', h('span', { className: 'k' }, '⌦'))),
+        label('Combobox / autocomplete', { specOnly: true }),
+        h('div', { className: 'cbx spec-block' },
+          h('div', { className: 'cbx-in' }, h('span', { className: 'car' }, '▸'), h('span', null, 'node-0'), h('span', { className: 'cur' })),
+          h('div', { className: 'cbx-list' },
+            [['47', 'relay'], ['52', 'terminal'], ['88', 'beacon']].map(([n, t], i) =>
+              h('div', { key: n, className: 'cbx-r' + (i === 0 ? ' hl' : '') }, h('span', null, 'node-', h('b', null, '0'), n), h('span', { className: 'tag' }, t))))),
+        label('Tags input', { specOnly: true }),
+        h('div', { className: 'tags spec-block' },
+          tags.map((t, i) => h('span', { key: t, className: 'tag-c ' + TAG_FILL[i % 3] }, t,
+            h('button', { type: 'button', 'aria-label': 'Remove ' + t, onClick: () => setTags(tags.filter(x => x !== t)) }, '✕'))),
+          h('span', { className: 'ph' }, 'add class…')),
+        label('Multiselect', { specOnly: true }),
+        h('div', { className: 'ms', role: 'group', 'aria-label': 'Sectors' },
+          h('div', { className: 'ms-h' }, 'sectors', h('b', null, picked.length + ' / ' + SECTORS.length)),
+          SECTORS.slice(0, 3).map(s => h('button', { key: s, type: 'button', role: 'checkbox', 'aria-checked': picked.includes(s), className: 'ms-r', onClick: () => toggle(s) },
+            h('span', { className: 'ms-b' }, picked.includes(s) ? '✓' : ''), s)))
+      )
+    )
+  );
+}
 
-<div class="blk"><div class="lab">// TAGS INPUT</div>
-<div class="tags">
-  <span class="tag-c">relay <i>✕</i></span>
-  <span class="tag-c c2">beacon <i>✕</i></span>
-  <span class="tag-c c3">vector <i>✕</i></span>
-  <span class="ph">add class…</span>
-</div>
-</div>
-
-<div class="blk"><div class="lab">// MULTISELECT</div>
-<div class="ms">
-  <div class="ms-h">sectors<b>2 / 5</b></div>
-  <div class="ms-r on"><span class="ms-b">✓</span>A1.2</div>
-  <div class="ms-r on"><span class="ms-b">✓</span>B6</div>
-  <div class="ms-r"><span class="ms-b"></span>X.06</div>
-  <div class="ms-r"><span class="ms-b"></span>D9</div>
-  <div class="ms-r"><span class="ms-b"></span>4R</div>
-</div>
-</div>
-
-</div>
-</div>
-<script src="../glitch.js"></script>
-  <script src="/nav-node.js" defer></script>
+Spec.mount(App);
+</script>
+<script src="/nav-node.js" defer></script>
 </body></html>
