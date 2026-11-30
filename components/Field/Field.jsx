@@ -32,7 +32,23 @@ function vars(s, hue, invalid) {
   };
 }
 
-/* Label + control + help, with the seeded hue as the focus ring. */
+/* A DOM-safe id that is stable across renders. React 18+ has useId; the
+   counter is the fallback for older Reacts (the branch is fixed per runtime,
+   so hook order never changes). */
+let fieldSeq = 0;
+function useFieldId() {
+  const fromReact = React.useId ? React.useId() : null;
+  const ref = React.useRef(null);
+  if (fromReact) return 'dd-f' + fromReact.replace(/[^\w-]/g, '');
+  if (ref.current == null) ref.current = 'dd-f' + (++fieldSeq);
+  return ref.current;
+}
+
+/* Label + control + help, with the seeded hue as the focus ring.
+   A single control child is wired to the label and the help/error text
+   (aria-labelledby / aria-describedby), so screen readers announce both.
+   `id` stays a hue seed only — it is never written to the DOM, because the
+   same seed may legitimately appear on several components on one page. */
 export function Field({
   label, hint, help, error, children, id, accent, surface = 'black',
   geometry = 'sharp', required = false, className = '', style
@@ -40,16 +56,29 @@ export function Field({
   const s = surfaceOf(surface);
   const hue = hueOf({ accent, id, label, surface });
   const msg = error || help;
+  const uid = useFieldId();
+  const labelId = label ? uid + '-lab' : undefined;
+  const msgId = msg ? uid + '-msg' : undefined;
+  let control = children;
+  if (React.Children.count(children) === 1 && React.isValidElement(children)) {
+    const own = children.props;
+    const wire = {};   // only keys we actually set — never overwrite a prop with undefined
+    if (labelId && !own['aria-labelledby'] && !own['aria-label']) wire['aria-labelledby'] = labelId;
+    if (msgId) wire['aria-describedby'] = own['aria-describedby'] ? own['aria-describedby'] + ' ' + msgId : msgId;
+    if (required && own['aria-required'] === undefined) wire['aria-required'] = true;
+    if (error && own['aria-invalid'] === undefined && !own.invalid) wire['aria-invalid'] = true;
+    control = React.cloneElement(children, wire);
+  }
   return (
     <div className={'dd-field ' + className} style={{ ...vars(s, hue, !!error), color: s.fg, ...style }}>
       {label ? (
         <p className="dd-field-lab" style={{ color: s.dim }}>
-          <span>{label}{required ? <span style={{ color: hue.fill }}> *</span> : null}</span>
+          <span id={labelId}>{label}{required ? <span aria-hidden="true" style={{ color: hue.fill }}> *</span> : null}</span>
           {hint ? <span style={{ color: s.faint, letterSpacing: '.1em' }}>{hint}</span> : null}
         </p>
       ) : null}
-      {children}
-      {msg ? <p className="dd-help" style={{ color: error ? DANGER.fill : s.dim }}>{msg}</p> : null}
+      {control}
+      {msg ? <p id={msgId} className="dd-help" style={{ color: error ? DANGER.fill : s.dim }}>{msg}</p> : null}
     </div>
   );
 }
