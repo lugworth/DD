@@ -15,6 +15,7 @@ export interface AccordionProps {
   allowMultiple?: boolean;
 }
 
+/** Planned — props reserved, no implementation exported yet (spec-only in preview/). */
 export interface CollapsibleProps {
   title: string;
   children: React.ReactNode;
@@ -33,8 +34,11 @@ export interface TreeViewProps {
   data: TreeNode[];
   selectedId?: string;
   onSelect?: (id: string) => void;
+  /** Ids of branch nodes expanded on first render. */
+  defaultExpanded?: string[];
 }
 
+/** Planned — props reserved, no implementation exported yet (spec-only in preview/). */
 export interface DrawerProps {
   open: boolean;
   onClose: () => void;
@@ -42,3 +46,6 @@ export interface DrawerProps {
   children: React.ReactNode;
   width?: number | string;
 }
+
+export declare function Accordion(props: AccordionProps): React.ReactElement;
+export declare function TreeView(props: TreeViewProps): React.ReactElement;

@@ -47,3 +47,10 @@ export interface PaginationProps {
   onPageChange: (page: number) => void;
   totalItems?: number;
 }
+
+export declare function TopBar(props: TopBarProps): React.ReactElement;
+export declare function NavItem(props: NavItemProps): React.ReactElement;
+export declare function Tabs(props: TabsProps): React.ReactElement;
+export declare function Breadcrumbs(props: BreadcrumbProps): React.ReactElement;
+export declare function Stepper(props: StepperProps): React.ReactElement;
+export declare function Pagination(props: PaginationProps): React.ReactElement;

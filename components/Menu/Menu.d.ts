@@ -16,6 +16,8 @@ export interface DropdownMenuProps {
   trigger: React.ReactNode;
   items: Array<MenuItem | { header: string } | { divider: true }>;
   align?: 'left' | 'right';
+  /** Start with the panel open (uncontrolled). */
+  defaultOpen?: boolean;
 }
 
 export interface PopoverProps {
@@ -26,6 +28,7 @@ export interface PopoverProps {
   onOpenChange?: (open: boolean) => void;
 }
 
+/** Planned — props reserved, no implementation exported yet (spec-only in preview/). */
 export interface ComboboxProps {
   options: Array<{ id: string; label: string; tag?: string }>;
   value?: string;
@@ -33,9 +36,13 @@ export interface ComboboxProps {
   placeholder?: string;
 }
 
+/** Planned — props reserved, no implementation exported yet (spec-only in preview/). */
 export interface TagsInputProps {
   tags: string[];
   onChange: (tags: string[]) => void;
   placeholder?: string;
   maxTags?: number;
 }
+
+export declare function DropdownMenu(props: DropdownMenuProps): React.ReactElement;
+export declare function Popover(props: PopoverProps): React.ReactElement;

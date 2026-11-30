@@ -6,10 +6,11 @@ injectCSS('dd-overlay', `
 .dd-modal { width: 100%; max-width: 440px; background: #111110; border: 1px solid #2d6cff; box-shadow: 0 16px 48px rgba(0,0,0,.9); font-family: ${MONO}; display: flex; flex-direction: column; }
 .dd-modal-hd { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
 .dd-modal-title { font-family: 'Space Grotesk', sans-serif; font-weight: 900; font-size: 16px; text-transform: uppercase; letter-spacing: -0.01em; margin: 0; }
-.dd-modal-x { cursor: pointer; color: rgba(255,255,255,.4); font-size: 14px; padding: 4px; transition: color 100ms; background: none; border: none; }
+.dd-modal-x { cursor: pointer; color: rgba(255,255,255,.4); font-family: inherit; font-size: 14px; padding: 4px; transition: color 100ms; background: none; border: none; }
 .dd-modal-x:hover { color: #fff; }
 .dd-modal-bd { padding: 16px; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,.7); }
 .dd-modal-ft { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid rgba(255,255,255,.1); }
+.dd-modal-ft button { font-family: inherit; letter-spacing: .12em; text-transform: uppercase; }
 .dd-toast-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 360px; font-family: ${MONO}; }
 .dd-toast { background: #0a0a0a; border: 1px solid rgba(255,255,255,.12); border-left-width: 4px; display: flex; gap: 12px; padding: 12px 14px; align-items: flex-start; }
 .dd-toast.ok { border-left-color: #39ff6a; }
@@ -33,10 +34,10 @@ export function Modal({ open, onClose, title, children, primaryAction, secondary
   if (!open) return null;
   return (
     <div className="dd-scrim" onClick={onClose}>
-      <div className="dd-modal" style={{ borderColor: accentColor }} onClick={e => e.stopPropagation()}>
+      <div className="dd-modal" role="dialog" aria-modal="true" aria-label={title} style={{ borderColor: accentColor }} onClick={e => e.stopPropagation()}>
         <div className="dd-modal-hd">
           <h3 className="dd-modal-title">{title}</h3>
-          <button type="button" className="dd-modal-x" onClick={onClose}>✕</button>
+          <button type="button" className="dd-modal-x" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <div className="dd-modal-bd">{children}</div>
         {(primaryAction || secondaryAction) && (
@@ -79,7 +80,8 @@ export function Toast({ status = 'ok', title, message, onDismiss, id }) {
         <button
           type="button"
           onClick={() => onDismiss(id)}
-          style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,.3)', cursor: 'pointer', fontSize: 11 }}
+          aria-label="Dismiss"
+          style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,.3)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 11 }}
         >
           ✕
         </button>
@@ -88,8 +90,8 @@ export function Toast({ status = 'ok', title, message, onDismiss, id }) {
   );
 }
 
-export function Tooltip({ content, position = 'top', children, accent = '#2d6cff' }) {
-  const [show, setShow] = useState(false);
+export function Tooltip({ content, position = 'top', children, accent = '#2d6cff', defaultOpen = false }) {
+  const [show, setShow] = useState(defaultOpen);
   return (
     <div
       className="dd-tt-wrapper"

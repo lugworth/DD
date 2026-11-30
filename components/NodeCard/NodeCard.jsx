@@ -120,7 +120,7 @@ export function SectorCard({
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
         {breakdown.map(([k, c], i) => (
-          <b key={i} style={{ background: '#000', color: fillFor(k), fontSize: 8, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', padding: '2px 6px' }}>
+          <b key={i} style={{ background: '#000', color: (STATUS[k] || STATUS.nominal).dim ? 'rgba(255,255,255,.55)' : fillFor(k), fontSize: 8, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', padding: '2px 6px' }}>
             {c} {(STATUS[k] || STATUS.nominal).text}
           </b>
         ))}

@@ -3,7 +3,7 @@ import { MONO, injectCSS } from '../core.js';
 
 injectCSS('dd-data', `
 .dd-datagrid { width: 100%; border-collapse: collapse; font-family: ${MONO}; font-size: 11px; border: 1px solid rgba(255,255,255,.12); }
-.dd-datagrid th { text-align: left; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.4); padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.14); background: #080808; font-weight: 700; }
+.dd-datagrid th { text-align: left; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.14); background: #080808; font-weight: 700; }
 .dd-datagrid td { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.07); font-variant-numeric: tabular-nums; }
 .dd-datagrid tr:last-child td { border-bottom: none; }
 .dd-datagrid tr.selectable { cursor: pointer; transition: background 100ms; }
@@ -59,7 +59,7 @@ export function MetricTile({ label, value, unit, delta, deltaType = 'pos', accen
   const deltaCol = deltaType === 'pos' ? '#39ff6a' : deltaType === 'neg' ? '#ff0066' : 'rgba(255,255,255,.5)';
   return (
     <div className="dd-metrictile">
-      <div style={{ fontSize: 9, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,.4)' }}>
+      <div style={{ fontSize: 9, letterSpacing: '.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,.55)' }}>
         {label}
       </div>
       <div className="dd-metrictile-val" style={{ color: accent }}>
@@ -112,7 +112,7 @@ export function EmptyState({ title, description, actionText, onAction, icon = 'â
         <button
           type="button"
           onClick={onAction}
-          style={{ padding: '7px 16px', background: '#2d6cff', border: 'none', color: '#000', fontSize: 10, fontWeight: 700, letterSpacing: '.12em', cursor: 'pointer', textTransform: 'uppercase' }}
+          style={{ padding: '7px 16px', background: '#2d6cff', border: 'none', color: '#000', fontFamily: 'inherit', fontSize: 10, fontWeight: 700, letterSpacing: '.12em', cursor: 'pointer', textTransform: 'uppercase' }}
         >
           {actionText}
         </button>

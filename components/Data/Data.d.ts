@@ -46,3 +46,9 @@ export interface EmptyStateProps {
   onAction?: () => void;
   icon?: string;
 }
+
+export declare function DataGrid<T = Record<string, unknown>>(props: DataGridProps<T>): React.ReactElement;
+export declare function MetricTile(props: MetricTileProps): React.ReactElement;
+export declare function KeyValueList(props: KeyValueListProps): React.ReactElement;
+export declare function Avatar(props: AvatarProps): React.ReactElement;
+export declare function EmptyState(props: EmptyStateProps): React.ReactElement;

@@ -33,7 +33,7 @@ export function Progress({
       {label || note || showValue ? (
         <p className="dd-prog-hd" style={{ color: s.dim }}>
           <span>{label}</span>
-          <span style={{ color: s.faint, fontVariantNumeric: 'tabular-nums' }}>{note != null ? note : showValue ? pct + '%' : null}</span>
+          <span style={{ color: s.dim, fontVariantNumeric: 'tabular-nums' }}>{note != null ? note : showValue ? pct + '%' : null}</span>
         </p>
       ) : null}
       <div
@@ -71,7 +71,7 @@ export function ProgressSegments({
       {label ? (
         <p className="dd-prog-hd" style={{ color: s.dim }}>
           <span>{label}</span>
-          <span style={{ color: s.faint, fontVariantNumeric: 'tabular-nums' }}>{n}/{total}</span>
+          <span style={{ color: s.dim, fontVariantNumeric: 'tabular-nums' }}>{n}/{total}</span>
         </p>
       ) : null}
       <div className="dd-prog-seg" role="progressbar" aria-valuenow={n} aria-valuemin={0} aria-valuemax={total} aria-label={label} style={{ height: h }} {...rest}>
@@ -94,7 +94,7 @@ export function ProgressStack({
 
   return (
     <div className={'dd-prog ' + className} style={{ color: s.fg, ...style }}>
-      {label ? <p className="dd-prog-hd" style={{ color: s.dim }}><span>{label}</span><span style={{ color: s.faint }}>{total}</span></p> : null}
+      {label ? <p className="dd-prog-hd" style={{ color: s.dim }}><span>{label}</span><span style={{ color: s.dim }}>{total}</span></p> : null}
       <div className="dd-prog-track" style={{ height: h, background: s.faint }} {...rest}>
         {parts.map(([name, count, accent], i) => (
           <span key={i} style={{ width: `${(count / total) * 100}%`, background: hueOf({ accent, label: name, surface }).fill }}></span>

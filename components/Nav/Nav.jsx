@@ -24,13 +24,15 @@ injectCSS('dd-nav', `
 .dd-bc-item.current { color: #00d9ff; font-weight: 700; cursor: default; }
 .dd-bc-sep { color: rgba(255,255,255,.25); }
 .dd-stepper { display: flex; align-items: center; gap: 12px; font-family: ${MONO}; }
-.dd-step { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+.dd-step { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .dd-step-num { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.2); font-size: 10px; }
 .dd-step.active { color: #00d9ff; }
 .dd-step.active .dd-step-num { background: #00d9ff; color: #000; border-color: #00d9ff; font-weight: 900; }
 .dd-step.done { color: #39ff6a; }
 .dd-step.done .dd-step-num { border-color: #39ff6a; color: #39ff6a; }
 .dd-pagination { display: flex; align-items: center; gap: 6px; font-family: ${MONO}; }
+.dd-topbar button, .dd-tabs button, .dd-pagination button { font-family: inherit; }
+.dd-bc-item[role="button"]:focus-visible { outline: 2px solid #2d6cff; outline-offset: 2px; }
 .dd-pg-btn { min-width: 28px; height: 28px; padding: 0 6px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.18); background: transparent; color: rgba(255,255,255,.7); font-size: 11px; cursor: pointer; transition: all 100ms; }
 .dd-pg-btn:hover:not(:disabled) { border-color: #00d9ff; color: #fff; }
 .dd-pg-btn.active { background: #00d9ff; color: #000; border-color: #00d9ff; font-weight: 700; }
@@ -57,7 +59,7 @@ export function TopBar({ brand, children, statusText = 'SYS_NOMINAL', ctaText = 
           type="button"
           onClick={onCtaClick}
           style={{
-            display: 'flex', alignItems: 'center', padding: '0 16px', background: '#ff2d87', color: '#000',
+            display: 'flex', alignItems: 'center', flexShrink: 0, whiteSpace: 'nowrap', padding: '0 16px', background: '#ff2d87', color: '#000',
             font: '700 11px/1 "Geist Mono", monospace', letterSpacing: '.16em', textTransform: 'uppercase',
             border: 'none', cursor: 'pointer'
           }}
@@ -76,7 +78,7 @@ export function NavItem({ label, code, active, onClick, glitch = true }) {
       className={`dd-navitem ${active ? 'active' : ''}`}
       onClick={onClick}
     >
-      {code && <span style={{ fontSize: 9, opacity: 0.6, marginRight: 4 }}>[{code}]</span>}
+      {code && <span style={{ fontSize: 9, marginRight: 4 }}>[{code}]</span>}
       <span>{label}</span>
     </button>
   );
@@ -97,7 +99,7 @@ export function Tabs({ items, activeId, onChange, variant = 'pill' }) {
           >
             {it.label}
             {it.count !== undefined && (
-              <span style={{ marginLeft: 6, fontSize: 9, opacity: isActive ? 0.8 : 0.4 }}>
+              <span style={{ marginLeft: 6, fontSize: 9, opacity: isActive ? 0.8 : 1 }}>
                 ({it.count})
               </span>
             )}
@@ -118,7 +120,10 @@ export function Breadcrumbs({ items, separator = '/', onSelect }) {
             <span
               className={`dd-bc-item ${isLast ? 'current' : ''}`}
               onClick={() => !isLast && onSelect && onSelect(it.id)}
+              onKeyDown={e => { if (!isLast && onSelect && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelect(it.id); } }}
               role={isLast ? undefined : 'button'}
+              tabIndex={isLast ? undefined : 0}
+              aria-current={isLast ? 'page' : undefined}
             >
               {it.label}
             </span>
@@ -187,7 +192,7 @@ export function Pagination({ currentPage, totalPages, onPageChange, totalItems }
         ▶
       </button>
       {totalItems && (
-        <span style={{ marginLeft: 12, fontSize: 10, color: 'rgba(255,255,255,.4)', letterSpacing: '.1em' }}>
+        <span style={{ marginLeft: 12, fontSize: 10, color: 'rgba(255,255,255,.55)', letterSpacing: '.1em' }}>
           PAGE {currentPage} OF {totalPages} // {totalItems} NODES
         </span>
       )}
