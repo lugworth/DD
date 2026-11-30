@@ -65,8 +65,11 @@
       `;
       document.body.appendChild(overlay);
 
-      // Trigger animation if first load in session
-      if (!sessionStorage.getItem('digi_booted')) {
+      // Trigger animation if first load in session — never under reduced motion
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let booted = true;
+      try { booted = reduceMotion || !!sessionStorage.getItem('digi_booted'); } catch { /* storage blocked */ }
+      if (!booted) {
         overlay.classList.add('is-active');
         const lines = overlay.querySelectorAll('.boot-line');
         lines.forEach((line, i) => {
@@ -77,7 +80,7 @@
         });
         setTimeout(() => {
           overlay.classList.remove('is-active');
-          sessionStorage.setItem('digi_booted', 'true');
+          try { sessionStorage.setItem('digi_booted', 'true'); } catch { /* storage blocked */ }
           synth.chord(400, [1, 1.25, 1.5, 2]);
         }, 1800);
       }

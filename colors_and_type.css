@@ -49,7 +49,9 @@
   /* ─── THE 7 HEROES (sampled from refs) ──────────────────── */
 
   /* ELECTRIC COBALT — primary action, focus ring, hero fill.
-     4.70:1 on black; black OR white label text both clear AA on it. */
+     4.70:1 on pure black (4.43 on #0a0a0a — so as TEXT, #000 only).
+     Ink on a cobalt fill is black (4.70:1). White ink is 4.47:1 —
+     under AA for body copy, large labels only (≥19px bold / ≥24px). */
   --cobalt:       #2d6cff;
   --cobalt-deep:  #1f52d6;   /* pressed / active */
 

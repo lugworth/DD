@@ -7,8 +7,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
-const HOST = '0.0.0.0';
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
+
+// Resolve a request path inside the project root, or null if it escapes it.
+function inRoot(...parts) {
+  const full = path.resolve(__dirname, ...parts);
+  return full === __dirname || full.startsWith(__dirname + path.sep) ? full : null;
+}
+const isFile = p => p && fs.existsSync(p) && fs.statSync(p).isFile();
 
 // Helper to serve HTML with nav-node.js injected
 function sendHtmlWithNav(filePath, res) {
@@ -42,23 +49,19 @@ app.get(['/components', '/components/'], (req, res) => {
 // Intercept any direct HTML file requests
 app.use((req, res, next) => {
   if (req.method === 'GET') {
-    const rawPath = req.path;
+    let rawPath;
+    try { rawPath = decodeURIComponent(req.path); } catch { return next(); }
+    const rel = '.' + rawPath;
     if (rawPath.endsWith('.html')) {
-      const fullPath = path.join(__dirname, rawPath);
-      if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
-        return sendHtmlWithNav(fullPath, res);
-      }
+      const fullPath = inRoot(rel);
+      if (isFile(fullPath)) return sendHtmlWithNav(fullPath, res);
     }
     // Check if directory with index.html
-    const dirIndexPath = path.join(__dirname, rawPath, 'index.html');
-    if (fs.existsSync(dirIndexPath) && fs.statSync(dirIndexPath).isFile()) {
-      return sendHtmlWithNav(dirIndexPath, res);
-    }
+    const dirIndexPath = inRoot(rel, 'index.html');
+    if (isFile(dirIndexPath)) return sendHtmlWithNav(dirIndexPath, res);
     // Check if clean URL without .html extension matches an HTML file
-    const cleanHtmlPath = path.join(__dirname, `${rawPath}.html`);
-    if (fs.existsSync(cleanHtmlPath) && fs.statSync(cleanHtmlPath).isFile()) {
-      return sendHtmlWithNav(cleanHtmlPath, res);
-    }
+    const cleanHtmlPath = inRoot(`${rel}.html`);
+    if (isFile(cleanHtmlPath)) return sendHtmlWithNav(cleanHtmlPath, res);
   }
   next();
 });

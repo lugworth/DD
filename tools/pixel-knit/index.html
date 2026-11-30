@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d4cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -202,7 +202,7 @@ footer .fill{flex:1;border-right:0;text-align:right}
 
         <div class="sect">
           <div class="sect-head"><h2>1 · Texture plate</h2><span class="coord">S.00</span></div>
-          <div class="slot" id="slotTex" tabindex="0" role="button" aria-label="upload texture image">
+          <div class="slot" id="slotTex" tabindex="0" role="button">
             <div class="ph"><b>Drop / click — texture image</b>colour &amp; material source · jpg png webp</div>
             <input type="file" id="fileTex" accept="image/*">
           </div>
@@ -211,14 +211,14 @@ footer .fill{flex:1;border-right:0;text-align:right}
 
         <div class="sect">
           <div class="sect-head"><h2>2 · Subject mask</h2><span class="coord">S.01</span></div>
-          <div class="slot" id="slotSub" tabindex="0" role="button" aria-label="upload subject video or image">
+          <div class="slot" id="slotSub" tabindex="0" role="button">
             <div class="ph"><b>Drop / click — subject clip</b>mp4 webm mov · or a still image</div>
             <input type="file" id="fileSub" accept="video/*,image/*">
           </div>
           <div class="sect-note">The clip is centre-cropped, binarised, and pixelated into the knit grid — it becomes the shape the texture shows through.</div>
           <div class="param" id="scrubRow" hidden>
-            <div class="lab"><span class="name">Frame</span><span class="val" id="scrubTag">—</span></div>
-            <input type="range" id="scrub" min="0" max="1000" step="1" value="0">
+            <div class="lab"><span class="name" id="scrub-lab">Frame</span><span class="val" id="scrubTag">—</span></div>
+            <input aria-labelledby="scrub-lab" type="range" id="scrub" min="0" max="1000" step="1" value="0">
             <div class="seg" id="segStep" role="group" aria-label="frame step" style="margin-top:8px">
               <button data-step="-10">⏮ 10</button>
               <button data-step="-1">◀ 1</button>
@@ -231,20 +231,20 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Matrix</h2><span class="coord">S.02</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Grid density</span><span class="val" data-val="grid"></span></div>
-            <input type="range" id="grid" min="9" max="64" step="1" value="21">
+            <div class="lab"><span class="name" id="grid-lab">Grid density</span><span class="val" data-val="grid"></span></div>
+            <input aria-labelledby="grid-lab" type="range" id="grid" min="9" max="64" step="1" value="21">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Threshold</span><span class="val" data-val="thresh"></span></div>
-            <input type="range" id="thresh" min="1" max="254" step="1" value="150">
+            <div class="lab"><span class="name" id="thresh-lab">Threshold</span><span class="val" data-val="thresh"></span></div>
+            <input aria-labelledby="thresh-lab" type="range" id="thresh" min="1" max="254" step="1" value="150">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Stitch gap</span><span class="val" data-val="gap"></span></div>
-            <input type="range" id="gap" min="0" max="60" step="1" value="8">
+            <div class="lab"><span class="name" id="gap-lab">Stitch gap</span><span class="val" data-val="gap"></span></div>
+            <input aria-labelledby="gap-lab" type="range" id="gap" min="0" max="60" step="1" value="8">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Stitch round</span><span class="val" data-val="round"></span></div>
-            <input type="range" id="round" min="0" max="100" step="1" value="0">
+            <div class="lab"><span class="name" id="round-lab">Stitch round</span><span class="val" data-val="round"></span></div>
+            <input aria-labelledby="round-lab" type="range" id="round" min="0" max="100" step="1" value="0">
           </div>
           <div class="checks">
             <label class="chk"><input type="checkbox" id="invert"> Invert fg/bg</label>
@@ -266,16 +266,16 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Sheet</h2><span class="coord">S.04</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Motif scale</span><span class="val" data-val="scale"></span></div>
-            <input type="range" id="scale" min="20" max="100" step="1" value="62">
+            <div class="lab"><span class="name" id="scale-lab">Motif scale</span><span class="val" data-val="scale"></span></div>
+            <input aria-labelledby="scale-lab" type="range" id="scale" min="20" max="100" step="1" value="62">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Texture zoom</span><span class="val" data-val="zoom"></span></div>
-            <input type="range" id="zoom" min="100" max="320" step="1" value="118">
+            <div class="lab"><span class="name" id="zoom-lab">Texture zoom</span><span class="val" data-val="zoom"></span></div>
+            <input aria-labelledby="zoom-lab" type="range" id="zoom" min="100" max="320" step="1" value="118">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Clip speed</span><span class="val" data-val="speed"></span></div>
-            <input type="range" id="speed" min="10" max="200" step="5" value="100">
+            <div class="lab"><span class="name" id="speed-lab">Clip speed</span><span class="val" data-val="speed"></span></div>
+            <input aria-labelledby="speed-lab" type="range" id="speed" min="10" max="200" step="5" value="100">
           </div>
           <div class="param">
             <div class="lab"><span class="name">Layout</span></div>
@@ -308,10 +308,10 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Caption</h2><span class="coord">S.05</span></div>
           <div class="param">
-            <input type="text" id="cap1" value="DIGIDELIC // KNIT MATRIX — CHROMATIC TEXTURE MATRIX">
+            <input type="text" id="cap1" aria-label="Caption line 1" value="DIGIDELIC // KNIT MATRIX — CHROMATIC TEXTURE MATRIX">
           </div>
           <div class="param">
-            <input type="text" id="cap2" value="ELECTRO-SYNTHETIC WEAVE · COLORWAY: CYBERPUNK HIGH-VOLT">
+            <input type="text" id="cap2" aria-label="Caption line 2" value="ELECTRO-SYNTHETIC WEAVE · COLORWAY: CYBERPUNK HIGH-VOLT">
           </div>
         </div>
 

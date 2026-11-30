@@ -216,10 +216,10 @@
 
 /* Night-garden infrared photography (uploads, 07-2026) — hero backdrops.
    Use as cover images behind dark scrims, not blend-textures. */
-.bg-night-1 { background-image: url('assets/photo-night-01.png'); background-size: cover; background-position: center; }
-.bg-night-2 { background-image: url('assets/photo-night-02.png'); background-size: cover; background-position: center; }
-.bg-night-4 { background-image: url('assets/photo-night-04.png'); background-size: cover; background-position: center; }
-.bg-night-6 { background-image: url('assets/photo-night-06.png'); background-size: cover; background-position: center; }
+.bg-night-1 { background-image: url('assets/photo-night-01.jpg'); background-size: cover; background-position: center; }
+.bg-night-2 { background-image: url('assets/photo-night-02.jpg'); background-size: cover; background-position: center; }
+.bg-night-4 { background-image: url('assets/photo-night-04.jpg'); background-size: cover; background-position: center; }
+.bg-night-6 { background-image: url('assets/photo-night-06.jpg'); background-size: cover; background-position: center; }
 .bg-night-9 { background-image: url('assets/photo-night-09.png'); background-size: cover; background-position: center; }
 /* dark scrim so type stays legible on the photos */
 .night-scrim { position: absolute; inset: 0; pointer-events: none;

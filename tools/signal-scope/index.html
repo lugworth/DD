@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d4cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -183,44 +183,44 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Signal</h2><span class="coord">S.01</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Freq X</span><span class="val" data-val="freqx"></span></div>
-            <input type="range" id="freqx" min="1" max="12" step="1" value="3">
+            <div class="lab"><span class="name" id="freqx-lab">Freq X</span><span class="val" data-val="freqx"></span></div>
+            <input aria-labelledby="freqx-lab" type="range" id="freqx" min="1" max="12" step="1" value="3">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Freq Y</span><span class="val" data-val="freqy"></span></div>
-            <input type="range" id="freqy" min="1" max="12" step="1" value="4">
+            <div class="lab"><span class="name" id="freqy-lab">Freq Y</span><span class="val" data-val="freqy"></span></div>
+            <input aria-labelledby="freqy-lab" type="range" id="freqy" min="1" max="12" step="1" value="4">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Detune</span><span class="val" data-val="detune"></span></div>
-            <input type="range" id="detune" min="-100" max="100" step="1" value="18">
+            <div class="lab"><span class="name" id="detune-lab">Detune</span><span class="val" data-val="detune"></span></div>
+            <input aria-labelledby="detune-lab" type="range" id="detune" min="-100" max="100" step="1" value="18">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Harmonics</span><span class="val" data-val="harm"></span></div>
-            <input type="range" id="harm" min="0" max="100" step="1" value="30">
+            <div class="lab"><span class="name" id="harm-lab">Harmonics</span><span class="val" data-val="harm"></span></div>
+            <input aria-labelledby="harm-lab" type="range" id="harm" min="0" max="100" step="1" value="30">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">FM wobble</span><span class="val" data-val="fm"></span></div>
-            <input type="range" id="fm" min="0" max="100" step="1" value="25">
+            <div class="lab"><span class="name" id="fm-lab">FM wobble</span><span class="val" data-val="fm"></span></div>
+            <input aria-labelledby="fm-lab" type="range" id="fm" min="0" max="100" step="1" value="25">
           </div>
         </div>
 
         <div class="sect">
           <div class="sect-head"><h2>Beam</h2><span class="coord">S.02</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Persistence</span><span class="val" data-val="trail"></span></div>
-            <input type="range" id="trail" min="0" max="100" step="1" value="62">
+            <div class="lab"><span class="name" id="trail-lab">Persistence</span><span class="val" data-val="trail"></span></div>
+            <input aria-labelledby="trail-lab" type="range" id="trail" min="0" max="100" step="1" value="62">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Beam width</span><span class="val" data-val="beam"></span></div>
-            <input type="range" id="beam" min="0.5" max="4" step="0.1" value="1.4">
+            <div class="lab"><span class="name" id="beam-lab">Beam width</span><span class="val" data-val="beam"></span></div>
+            <input aria-labelledby="beam-lab" type="range" id="beam" min="0.5" max="4" step="0.1" value="1.4">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Glow</span><span class="val" data-val="glow"></span></div>
-            <input type="range" id="glow" min="0" max="100" step="1" value="55">
+            <div class="lab"><span class="name" id="glow-lab">Glow</span><span class="val" data-val="glow"></span></div>
+            <input aria-labelledby="glow-lab" type="range" id="glow" min="0" max="100" step="1" value="55">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Sweep speed</span><span class="val" data-val="speed"></span></div>
-            <input type="range" id="speed" min="1" max="100" step="1" value="40">
+            <div class="lab"><span class="name" id="speed-lab">Sweep speed</span><span class="val" data-val="speed"></span></div>
+            <input aria-labelledby="speed-lab" type="range" id="speed" min="1" max="100" step="1" value="40">
           </div>
         </div>
 

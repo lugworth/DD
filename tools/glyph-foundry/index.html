@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --cobalt:#2d6cff; --pink:#ff2d87; --green:#39ff6a; --blue:#2d6cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -181,40 +181,40 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Glyph</h2><span class="coord">S.01</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Complexity</span><span class="val" data-val="complexity"></span></div>
-            <input type="range" id="complexity" min="0" max="100" step="1" value="55">
+            <div class="lab"><span class="name" id="complexity-lab">Complexity</span><span class="val" data-val="complexity"></span></div>
+            <input aria-labelledby="complexity-lab" type="range" id="complexity" min="0" max="100" step="1" value="55">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Curvature</span><span class="val" data-val="curvature"></span></div>
-            <input type="range" id="curvature" min="0" max="100" step="1" value="45">
+            <div class="lab"><span class="name" id="curvature-lab">Curvature</span><span class="val" data-val="curvature"></span></div>
+            <input aria-labelledby="curvature-lab" type="range" id="curvature" min="0" max="100" step="1" value="45">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Diacritics</span><span class="val" data-val="diacritics"></span></div>
-            <input type="range" id="diacritics" min="0" max="100" step="1" value="50">
+            <div class="lab"><span class="name" id="diacritics-lab">Diacritics</span><span class="val" data-val="diacritics"></span></div>
+            <input aria-labelledby="diacritics-lab" type="range" id="diacritics" min="0" max="100" step="1" value="50">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Solid shapes</span><span class="val" data-val="shapes"></span></div>
-            <input type="range" id="shapes" min="0" max="100" step="1" value="35">
+            <div class="lab"><span class="name" id="shapes-lab">Solid shapes</span><span class="val" data-val="shapes"></span></div>
+            <input aria-labelledby="shapes-lab" type="range" id="shapes" min="0" max="100" step="1" value="35">
           </div>
         </div>
 
         <div class="sect">
           <div class="sect-head"><h2>Sheet</h2><span class="coord">S.02</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Columns</span><span class="val" data-val="cols"></span></div>
-            <input type="range" id="cols" min="4" max="14" step="1" value="8">
+            <div class="lab"><span class="name" id="cols-lab">Columns</span><span class="val" data-val="cols"></span></div>
+            <input aria-labelledby="cols-lab" type="range" id="cols" min="4" max="14" step="1" value="8">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Annotations</span><span class="val" data-val="notes"></span></div>
-            <input type="range" id="notes" min="0" max="100" step="1" value="60">
+            <div class="lab"><span class="name" id="notes-lab">Annotations</span><span class="val" data-val="notes"></span></div>
+            <input aria-labelledby="notes-lab" type="range" id="notes" min="0" max="100" step="1" value="60">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Accents</span><span class="val" data-val="accents"></span></div>
-            <input type="range" id="accents" min="0" max="100" step="1" value="40">
+            <div class="lab"><span class="name" id="accents-lab">Accents</span><span class="val" data-val="accents"></span></div>
+            <input aria-labelledby="accents-lab" type="range" id="accents" min="0" max="100" step="1" value="40">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Jitter</span><span class="val" data-val="jitter"></span></div>
-            <input type="range" id="jitter" min="0" max="100" step="1" value="25">
+            <div class="lab"><span class="name" id="jitter-lab">Jitter</span><span class="val" data-val="jitter"></span></div>
+            <input aria-labelledby="jitter-lab" type="range" id="jitter" min="0" max="100" step="1" value="25">
           </div>
         </div>
 
@@ -255,12 +255,12 @@ footer .fill{flex:1;border-right:0;text-align:right}
             </div>
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Ink weight</span><span class="val" data-val="stroke"></span></div>
-            <input type="range" id="stroke" min="0.5" max="3" step="0.1" value="1.6">
+            <div class="lab"><span class="name" id="stroke-lab">Ink weight</span><span class="val" data-val="stroke"></span></div>
+            <input aria-labelledby="stroke-lab" type="range" id="stroke" min="0.5" max="3" step="0.1" value="1.6">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Margin</span><span class="val" data-val="margin"></span></div>
-            <input type="range" id="margin" min="0" max="90" step="1" value="30">
+            <div class="lab"><span class="name" id="margin-lab">Margin</span><span class="val" data-val="margin"></span></div>
+            <input aria-labelledby="margin-lab" type="range" id="margin" min="0" max="90" step="1" value="30">
           </div>
         </div>
 

@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#181816;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --cobalt:#2d6cff; --pink:#ff2d87; --green:#39ff6a; --cyan:#00d9ff; --lime:#c8ff4d; --signal:#c8ff4d; --orange:#ff6050;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -361,7 +361,7 @@ footer .fill{flex:1;border-right:0;text-align:right}
             <span class="coord">S.04</span>
           </div>
           <div class="ctl">
-            <label><span class="nm">Aspect Ratio</span></label>
+            <label for="aspect"><span class="nm">Aspect Ratio</span></label>
             <select id="aspect">
               <option value="0.5625">Phone — 9:16</option>
               <option value="0.75">Portrait — 3:4</option>
@@ -380,7 +380,7 @@ footer .fill{flex:1;border-right:0;text-align:right}
             <span class="coord">S.05</span>
           </div>
           <div class="ctl">
-            <label><span class="nm">Starting pattern</span></label>
+            <label for="seedMode"><span class="nm">Starting pattern</span></label>
             <select id="seedMode">
               <option value="0">Scattered dots</option>
               <option value="1">Organic patches</option>
@@ -395,11 +395,11 @@ footer .fill{flex:1;border-right:0;text-align:right}
           <!-- Text Panel -->
           <div id="textPanel" class="sub" hidden>
             <div class="ctl">
-              <label><span class="nm">Words</span><span class="val">↵ for newline</span></label>
+              <label for="textInput"><span class="nm">Words</span><span class="val">↵ for newline</span></label>
               <textarea id="textInput" rows="2" spellcheck="false">DIFFUSE</textarea>
             </div>
             <div class="ctl">
-              <label><span class="nm">Typeface</span></label>
+              <label for="textFont"><span class="nm">Typeface</span></label>
               <select id="textFont">
                 <option value='"Space Grotesk","Helvetica Neue",sans-serif'>Space Grotesk</option>
                 <option value='ui-monospace,"Geist Mono","SF Mono",Menlo,monospace'>Geist Mono</option>
@@ -408,7 +408,7 @@ footer .fill{flex:1;border-right:0;text-align:right}
               </select>
             </div>
             <div class="ctl">
-              <label><span class="nm">Weight</span></label>
+              <label for="textWeight"><span class="nm">Weight</span></label>
               <select id="textWeight">
                 <option value="300">Light</option>
                 <option value="400">Regular</option>
@@ -417,7 +417,7 @@ footer .fill{flex:1;border-right:0;text-align:right}
               </select>
             </div>
             <div class="ctl">
-              <label><span class="nm">Surrounding Field</span></label>
+              <label for="textBg"><span class="nm">Surrounding Field</span></label>
               <select id="textBg">
                 <option value="0">Leave empty</option>
                 <option value="1">Scattered dots</option>

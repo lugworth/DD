@@ -15,7 +15,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d6cff; --cyan:#00d9ff;
   --grad-blue-pink:linear-gradient(90deg, #2d6cff 0%, #ff2d87 100%);
   --grad-blue-pink-135:linear-gradient(135deg, #2d6cff 0%, #a82fff 50%, #ff2d87 100%);
@@ -41,7 +41,7 @@ body::after{
 /* Ambient Hard-Light ASCII Grid Layer */
 .ambient-ascii{
   position:fixed; inset:0; pointer-events:none; z-index:0;
-  background-image:url('/assets/tex-ascii-dense.png');
+  background-image:url('/assets/tex-ascii-dense-tile.png');
   background-size:480px; background-repeat:repeat;
   mix-blend-mode:hard-light; opacity:0.055;
   filter:contrast(180%) brightness(120%);
@@ -115,7 +115,7 @@ header > *{position:relative;z-index:2}
 }
 .bar::before{
   content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
-  background-image:url('/assets/tex-ascii-dense.png');background-size:400px;
+  background-image:url('/assets/tex-ascii-dense-tile.png');background-size:400px;
   mix-blend-mode:hard-light;opacity:0.06;filter:contrast(170%);
 }
 .bar > *{position:relative;z-index:2}
@@ -184,7 +184,7 @@ main{padding:24px;position:relative;z-index:2}
 .card .shot{position:relative;display:block;border-bottom:1px solid var(--border);background:#000;overflow:hidden}
 .card .shot::after{
   content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
-  background-image:url('/assets/tex-ascii-dense.png');background-size:260px;
+  background-image:url('/assets/tex-ascii-dense-tile.png');background-size:260px;
   mix-blend-mode:hard-light;opacity:0.14;filter:contrast(180%) brightness(120%);
 }
 .card canvas{display:block;width:100%;aspect-ratio:16/9;background:#000;position:relative;z-index:1}
@@ -350,7 +350,7 @@ footer .fill{flex:1;border-right:0;text-align:right}
 .emblem-showcase-subcode {
   font-size: 8.5px;
   letter-spacing: .14em;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.55);
 }
 .emblem-showcase-stage {
   flex-shrink: 0;
@@ -857,6 +857,7 @@ TOOLS.forEach((tool,i)=>{
   links.appendChild(open);
   const sa=document.createElement('a');
   sa.href=standalone(tool.slug); sa.textContent='Standalone';
+  sa.dataset.standalone='';
   links.appendChild(sa);
   const rm=readme(tool.slug);
   if(rm){ const rl=document.createElement('a'); rl.href=rm; rl.textContent='Readme'; links.appendChild(rl); }
@@ -867,6 +868,14 @@ TOOLS.forEach((tool,i)=>{
 
   cards.push({tool,card,cv,ctx:cv.getContext('2d'),visible:true});
 });
+/* The single-file builds only exist where `npm run build` has run (Vercel
+   does; a bare `npm run dev` checkout doesn't). Probe one and drop the
+   Standalone links rather than leave thirteen 404s behind them. */
+if(!IN_DIST && location.protocol!=='file:'){
+  fetch(standalone(TOOLS[0].slug),{method:'HEAD'})
+    .then(r=>{ if(!r.ok) throw 0; })
+    .catch(()=>document.querySelectorAll('a[data-standalone]').forEach(a=>a.remove()));
+}
 document.getElementById('toolCount').textContent=TOOLS.length;
 document.getElementById('footCount').textContent=TOOLS.length;
 

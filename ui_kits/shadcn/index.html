@@ -17,8 +17,8 @@
   --primary:#2d6cff; --primary-foreground:#000000;
   --secondary:#1a1a18; --secondary-foreground:#ffffff;
   --muted:#1a1a18; --muted-foreground:rgba(255,255,255,.55);
-  --accent:#202020; --accent-foreground:#2d6cff;
-  --destructive:#ff0066; --destructive-foreground:#ffffff;
+  --accent:#232321; --accent-foreground:#ffffff;
+  --destructive:#ff0066; --destructive-foreground:#000000;
   --border:rgba(120,90,160,.16); --input:rgba(255,255,255,.14); --ring:#2d6cff;
   --chart-1:#2d6cff; --chart-2:#00d9ff; --chart-3:#ff2d87; --chart-4:#0a84e0; --chart-5:#12b39b;
   /* dd extensions */
@@ -41,7 +41,7 @@ a{color:var(--sky);text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
 .chk{height:8px;background-color:var(--coral);background-image:linear-gradient(45deg,var(--sky) 25%,transparent 25%,transparent 75%,var(--sky) 75%),linear-gradient(45deg,var(--sky) 25%,transparent 25%,transparent 75%,var(--sky) 75%);background-size:16px 16px;background-position:0 0,8px 8px}
 header{padding:0;border-bottom:1px solid var(--border);margin-bottom:28px;position:relative;overflow:hidden}
-header .tex{position:absolute;inset:0;background-image:url('../../assets/photo-night-01.png');background-size:cover;background-position:center;opacity:.5;pointer-events:none}
+header .tex{position:absolute;inset:0;background-image:url('../../assets/photo-night-01.jpg');background-size:cover;background-position:center;opacity:.5;pointer-events:none}
 header .night-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.82))}
 header .inner{max-width:1080px;margin:0 auto;position:relative;z-index:2;padding:28px 20px 22px}
 .swirl{position:absolute;pointer-events:none;border-radius:50%;opacity:.14;mix-blend-mode:screen;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 7px,currentColor 7px 7.6px,transparent 7.6px 15px);-webkit-mask:radial-gradient(circle at 50% 50%,#000 56%,transparent 72%);mask:radial-gradient(circle at 50% 50%,#000 56%,transparent 72%)}
@@ -339,7 +339,7 @@ code{background:var(--secondary);border:1px solid var(--border);padding:1px 5px;
       <div class="stack" style="gap:14px">
         <div><label class="label">Sector ID</label><input class="input" placeholder="ENTER SECTOR — e.g. A1.2"></div>
         <div><label class="label">Channel</label>
-          <select class="select"><option>SECTOR: A1.2</option><option>SECTOR: B6</option><option>SECTOR: X.06</option></select>
+          <select class="select" aria-label="Sector"><option>SECTOR: A1.2</option><option>SECTOR: B6</option><option>SECTOR: X.06</option></select>
         </div>
         <div><label class="label">Transmission</label><textarea class="textarea" placeholder="// compose message..."></textarea></div>
       </div>
@@ -437,7 +437,7 @@ code{background:var(--secondary);border:1px solid var(--border);padding:1px 5px;
     <div class="sec-h"><h2>Night Garden</h2><span class="ix">07 · photo backdrops · ascii textures</span><div class="ln"></div></div>
     <!-- full-bleed feature banner -->
     <div style="position:relative;overflow:hidden;border:1px solid var(--border);min-height:210px;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;margin-bottom:16px">
-      <div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-04.png');background-size:cover;background-position:center"></div>
+      <div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-04.jpg');background-size:cover;background-position:center"></div>
       <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.8))"></div>
       <span class="pinwheel spin-cw" style="width:240px;height:240px;top:-80px;right:-50px;color:var(--violet)"></span>
       <span class="swirl spin-ccw" style="width:180px;height:180px;bottom:-70px;left:26%;color:var(--blood)"></span>
@@ -456,11 +456,11 @@ code{background:var(--secondary);border:1px solid var(--border);padding:1px 5px;
     </div>
     <div class="cap">// backdrop library — cover photos behind a dark scrim</div>
     <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:4px">
-      <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-01.png');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-01</span></div>
-      <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-02.png');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-02</span></div>
-      <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-03.png');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-03</span></div>
+      <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-01.jpg');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-01</span></div>
+      <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-02.jpg');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-02</span></div>
+      <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-03.jpg');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-03</span></div>
       <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-05.png');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-05</span></div>
-      <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-06.png');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-06</span></div>
+      <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-06.jpg');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-06</span></div>
       <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border)"><div style="position:absolute;inset:0;background-image:url('../../assets/photo-night-07.jpeg');background-size:cover;background-position:center"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.7))"></div><span style="position:absolute;left:5px;bottom:5px;z-index:2;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)">n-07</span></div>
     </div>
     <div class="cap">// ascii data-textures — screen blend over black</div>

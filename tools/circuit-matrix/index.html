@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d4cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -186,20 +186,20 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Routing</h2><span class="coord">S.01</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Trace rate</span><span class="val" data-val="spawn"></span></div>
-            <input type="range" id="spawn" min="0" max="100" step="1" value="55">
+            <div class="lab"><span class="name" id="spawn-lab">Trace rate</span><span class="val" data-val="spawn"></span></div>
+            <input aria-labelledby="spawn-lab" type="range" id="spawn" min="0" max="100" step="1" value="55">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Straightness</span><span class="val" data-val="straight"></span></div>
-            <input type="range" id="straight" min="0" max="100" step="1" value="70">
+            <div class="lab"><span class="name" id="straight-lab">Straightness</span><span class="val" data-val="straight"></span></div>
+            <input aria-labelledby="straight-lab" type="range" id="straight" min="0" max="100" step="1" value="70">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Pads</span><span class="val" data-val="pads"></span></div>
-            <input type="range" id="pads" min="0" max="100" step="1" value="60">
+            <div class="lab"><span class="name" id="pads-lab">Pads</span><span class="val" data-val="pads"></span></div>
+            <input aria-labelledby="pads-lab" type="range" id="pads" min="0" max="100" step="1" value="60">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Modules</span><span class="val" data-val="modules"></span></div>
-            <input type="range" id="modules" min="0" max="100" step="1" value="45">
+            <div class="lab"><span class="name" id="modules-lab">Modules</span><span class="val" data-val="modules"></span></div>
+            <input aria-labelledby="modules-lab" type="range" id="modules" min="0" max="100" step="1" value="45">
           </div>
           <div class="param">
             <div class="lab"><span class="name">Terminal mode</span></div>
@@ -209,32 +209,32 @@ footer .fill{flex:1;border-right:0;text-align:right}
             </div>
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Turnover</span><span class="val" data-val="turnover"></span></div>
-            <input type="range" id="turnover" min="0" max="100" step="1" value="40">
+            <div class="lab"><span class="name" id="turnover-lab">Turnover</span><span class="val" data-val="turnover"></span></div>
+            <input aria-labelledby="turnover-lab" type="range" id="turnover" min="0" max="100" step="1" value="40">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Keep-out zones</span><span class="val" data-val="zones"></span></div>
-            <input type="range" id="zones" min="0" max="100" step="1" value="20">
+            <div class="lab"><span class="name" id="zones-lab">Keep-out zones</span><span class="val" data-val="zones"></span></div>
+            <input aria-labelledby="zones-lab" type="range" id="zones" min="0" max="100" step="1" value="20">
           </div>
         </div>
 
         <div class="sect">
           <div class="sect-head"><h2>Panel</h2><span class="coord">S.02</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Grid</span><span class="val" data-val="grid"></span></div>
-            <input type="range" id="grid" min="48" max="128" step="8" value="80">
+            <div class="lab"><span class="name" id="grid-lab">Grid</span><span class="val" data-val="grid"></span></div>
+            <input aria-labelledby="grid-lab" type="range" id="grid" min="48" max="128" step="8" value="80">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Glow</span><span class="val" data-val="glow"></span></div>
-            <input type="range" id="glow" min="0" max="100" step="1" value="55">
+            <div class="lab"><span class="name" id="glow-lab">Glow</span><span class="val" data-val="glow"></span></div>
+            <input aria-labelledby="glow-lab" type="range" id="glow" min="0" max="100" step="1" value="55">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Dot size</span><span class="val" data-val="dotsize"></span></div>
-            <input type="range" id="dotsize" min="40" max="100" step="1" value="78">
+            <div class="lab"><span class="name" id="dotsize-lab">Dot size</span><span class="val" data-val="dotsize"></span></div>
+            <input aria-labelledby="dotsize-lab" type="range" id="dotsize" min="40" max="100" step="1" value="78">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Clock</span><span class="val" data-val="speed"></span></div>
-            <input type="range" id="speed" min="2" max="30" step="1" value="14">
+            <div class="lab"><span class="name" id="speed-lab">Clock</span><span class="val" data-val="speed"></span></div>
+            <input aria-labelledby="speed-lab" type="range" id="speed" min="2" max="30" step="1" value="14">
           </div>
         </div>
 
@@ -821,7 +821,12 @@ function flashStatus(msg){
 }
 
 function applyState(s) {
-  state.seed=s.seed; state.palette=s.palette; state.format=s.format;
+  // Permalinks and saved projects arrive from outside — ignore malformed ones
+  // instead of throwing (a throw here would stop the boot before the first frame).
+  if (!s || typeof s !== 'object' || !s.vals) return false;
+  if (Number.isFinite(s.seed)) state.seed = s.seed >>> 0;
+  if (PALETTES[s.palette]) state.palette = s.palette;
+  if (s.format) state.format = s.format;
   sliders.forEach(id=>{
     if(s.vals[id]===undefined) return;
     const el=document.getElementById(id);
@@ -835,6 +840,7 @@ function applyState(s) {
   reseed(params());
   if (rack) rack.updateSeedDisplay();
   saveProject('circuit-matrix', { seed: state.seed, settings: s.vals, schemaVersion: 1, toolId: 'circuit-matrix' });
+  return true;
 }
 
 const history = createHistoryManager(
@@ -904,8 +910,9 @@ const rack = createParameterRack({
     dirty=true;
     document.getElementById('btnPlay').textContent=state.playing?'❚❚ Pause':'▶ Play';
   },
-  applyStateCb: (s) => {
-    // history-manager already handles applying state internally
+  applyStateCb: () => {
+    // no-op: the Boot block at the end of this module applies the permalink
+    // once `rack` exists (applying it here would touch `rack` before init).
   },
   encodeStateCb: () => history.encodeState({ seed: state.seed, palette: state.palette, format: state.format, vals: getSliderVals() }),
   decodeStateCb: (str) => history.decodeState(str),
@@ -1047,8 +1054,8 @@ initAccessibility();
 // Boot
 {
   const fromLink = location.hash ? history.decodeState(location.hash.slice(1)) : null;
-  if (fromLink) {
-    applyState(fromLink);
+  if (fromLink && applyState(fromLink)) {
+    history.push();
   } else {
     loadProject('circuit-matrix').then(proj => {
       if (proj && proj.settings) {
@@ -1056,6 +1063,7 @@ initAccessibility();
         sliders.forEach(id => {
           if (proj.settings[id] !== undefined) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.value = proj.settings[id];
             rack.syncSlider(el);
           }

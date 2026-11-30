@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d4cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -188,16 +188,16 @@ footer .fill{flex:1;border-right:0;text-align:right}
             <textarea id="text" spellcheck="false" aria-label="headline copy">PRESS AND HOLD THE SURFACE UNTIL THE WORDS BEGIN TO GIVE WAY BENEATH YOU</textarea>
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Type size</span><span class="val" data-val="tsize"></span></div>
-            <input type="range" id="tsize" min="24" max="130" step="1" value="62">
+            <div class="lab"><span class="name" id="tsize-lab">Type size</span><span class="val" data-val="tsize"></span></div>
+            <input aria-labelledby="tsize-lab" type="range" id="tsize" min="24" max="130" step="1" value="62">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Tracking</span><span class="val" data-val="track"></span></div>
-            <input type="range" id="track" min="0" max="40" step="1" value="14">
+            <div class="lab"><span class="name" id="track-lab">Tracking</span><span class="val" data-val="track"></span></div>
+            <input aria-labelledby="track-lab" type="range" id="track" min="0" max="40" step="1" value="14">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Column</span><span class="val" data-val="col"></span></div>
-            <input type="range" id="col" min="40" max="96" step="1" value="72">
+            <div class="lab"><span class="name" id="col-lab">Column</span><span class="val" data-val="col"></span></div>
+            <input aria-labelledby="col-lab" type="range" id="col" min="40" max="96" step="1" value="72">
           </div>
           <div class="checks">
             <label class="chk"><input type="checkbox" id="upper" checked> Uppercase</label>
@@ -226,44 +226,44 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Physics</h2><span class="coord">S.02</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Flow</span><span class="val" data-val="flow"></span></div>
-            <input type="range" id="flow" min="10" max="100" step="1" value="52">
+            <div class="lab"><span class="name" id="flow-lab">Flow</span><span class="val" data-val="flow"></span></div>
+            <input aria-labelledby="flow-lab" type="range" id="flow" min="10" max="100" step="1" value="52">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Droplet</span><span class="val" data-val="drop"></span></div>
-            <input type="range" id="drop" min="10" max="90" step="1" value="38">
+            <div class="lab"><span class="name" id="drop-lab">Droplet</span><span class="val" data-val="drop"></span></div>
+            <input aria-labelledby="drop-lab" type="range" id="drop" min="10" max="90" step="1" value="38">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Gravity</span><span class="val" data-val="grav"></span></div>
-            <input type="range" id="grav" min="0" max="100" step="1" value="34">
+            <div class="lab"><span class="name" id="grav-lab">Gravity</span><span class="val" data-val="grav"></span></div>
+            <input aria-labelledby="grav-lab" type="range" id="grav" min="0" max="100" step="1" value="34">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Viscosity</span><span class="val" data-val="visc"></span></div>
-            <input type="range" id="visc" min="0" max="100" step="1" value="58">
+            <div class="lab"><span class="name" id="visc-lab">Viscosity</span><span class="val" data-val="visc"></span></div>
+            <input aria-labelledby="visc-lab" type="range" id="visc" min="0" max="100" step="1" value="58">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Surface tension</span><span class="val" data-val="tension"></span></div>
-            <input type="range" id="tension" min="20" max="100" step="1" value="58">
+            <div class="lab"><span class="name" id="tension-lab">Surface tension</span><span class="val" data-val="tension"></span></div>
+            <input aria-labelledby="tension-lab" type="range" id="tension" min="20" max="100" step="1" value="58">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Dwell</span><span class="val" data-val="dwell"></span></div>
-            <input type="range" id="dwell" min="10" max="100" step="1" value="46">
+            <div class="lab"><span class="name" id="dwell-lab">Dwell</span><span class="val" data-val="dwell"></span></div>
+            <input aria-labelledby="dwell-lab" type="range" id="dwell" min="10" max="100" step="1" value="46">
           </div>
         </div>
 
         <div class="sect">
           <div class="sect-head"><h2>Give way</h2><span class="coord">S.03</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Sag</span><span class="val" data-val="sag"></span></div>
-            <input type="range" id="sag" min="0" max="100" step="1" value="34">
+            <div class="lab"><span class="name" id="sag-lab">Sag</span><span class="val" data-val="sag"></span></div>
+            <input aria-labelledby="sag-lab" type="range" id="sag" min="0" max="100" step="1" value="34">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Recovery</span><span class="val" data-val="recover"></span></div>
-            <input type="range" id="recover" min="0" max="100" step="1" value="42">
+            <div class="lab"><span class="name" id="recover-lab">Recovery</span><span class="val" data-val="recover"></span></div>
+            <input aria-labelledby="recover-lab" type="range" id="recover" min="0" max="100" step="1" value="42">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Isolines</span><span class="val" data-val="lines"></span></div>
-            <input type="range" id="lines" min="1" max="6" step="1" value="4">
+            <div class="lab"><span class="name" id="lines-lab">Isolines</span><span class="val" data-val="lines"></span></div>
+            <input aria-labelledby="lines-lab" type="range" id="lines" min="1" max="6" step="1" value="4">
           </div>
         </div>
 

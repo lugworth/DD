@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- @dsCard group="UI Kit — Pantry" name="PANTRY.EXE" subtitle="Windows desktop app — recipes, grocery inventory, meal planner, receipt scanner" viewport="1440x900" -->
-<html><head><meta charset="UTF-8"><title>PANTRY.EXE</title>
+<html lang="en"><head><meta charset="UTF-8"><title>PANTRY.EXE</title>
 <style>
 @font-face{font-family:'Geist Mono';src:url('../../fonts/GeistMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:swap}
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;900&display=swap');
@@ -74,7 +74,7 @@ function App() {
         <Lab style={{color:'rgba(255,255,255,.25)'}}>v0.9 // HOME KITCHEN OS</Lab>
         <span style={{flex:1}}></span>
         <Lab c={C.cyan}>TEX</Lab>
-        <input type="range" min="0" max="1" step="0.05" value={texop} onChange={e=>setTexop(+e.target.value)} style={{width:80, accentColor:C.cyan}}/>
+        <input type="range" aria-label="Texture opacity" min="0" max="1" step="0.05" value={texop} onChange={e=>setTexop(+e.target.value)} style={{width:80, accentColor:C.cyan}}/>
         <Toggle on={compact} onClick={()=>setCompact(!compact)}>compact</Toggle>
         <div style={{display:'flex', gap:6, marginLeft:8}}>
           {['\u2500','\u25A1'].map(g => <button key={g} className="db" style={{width:26, height:22, fontFamily:'inherit', background:'transparent', border:`1px solid ${C.line}`, color:C.dim, cursor:'pointer', fontSize:10}}>{g}</button>)}

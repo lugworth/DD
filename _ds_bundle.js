@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"DigidelicDesignSystem_da5439","components":[{"name":"Badge","sourcePath":"components/Badge/Badge.jsx"},{"name":"BadgeCount","sourcePath":"components/Badge/Badge.jsx"},{"name":"BadgeRow","sourcePath":"components/Badge/Badge.jsx"},{"name":"Button","sourcePath":"components/Button/Button.jsx"},{"name":"ButtonRow","sourcePath":"components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/Card/Card.jsx"},{"name":"CardSection","sourcePath":"components/Card/Card.jsx"},{"name":"CardGrid","sourcePath":"components/Card/Card.jsx"},{"name":"Field","sourcePath":"components/Field/Field.jsx"},{"name":"Input","sourcePath":"components/Field/Field.jsx"},{"name":"Select","sourcePath":"components/Field/Field.jsx"},{"name":"Checkbox","sourcePath":"components/Field/Field.jsx"},{"name":"NodeCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"SectorCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"StatCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"NodeMeter","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"Progress","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressSegments","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressStack","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressAscii","sourcePath":"components/Progress/Progress.jsx"},{"name":"Spinner","sourcePath":"components/Progress/Progress.jsx"},{"name":"MONO","sourcePath":"components/core.js"},{"name":"RAMP","sourcePath":"components/core.js"},{"name":"SECOND_SET","sourcePath":"components/core.js"},{"name":"DANGER","sourcePath":"components/core.js"},{"name":"SURFACES","sourcePath":"components/core.js"},{"name":"GEOMETRY","sourcePath":"components/core.js"},{"name":"TEXTURES","sourcePath":"components/core.js"},{"name":"MOTION","sourcePath":"components/core.js"},{"name":"ANIMATIONS","sourcePath":"components/core.js"},{"name":"MOTION_CSS","sourcePath":"components/core.js"},{"name":"BLOCKS","sourcePath":"components/core.js"},{"name":"BOX","sourcePath":"components/core.js"},{"name":"SPINNER_FRAMES","sourcePath":"components/core.js"},{"name":"PULSE_FRAMES","sourcePath":"components/core.js"},{"name":"LABEL_CSS","sourcePath":"components/core.js"}],"sourceHashes":{"components/Badge/Badge.jsx":"eb82d18bd174","components/Button/Button.jsx":"edc904e4c6fa","components/Card/Card.jsx":"612f273ccc6d","components/Field/Field.jsx":"86f8467417c5","components/NodeCard/NodeCard.jsx":"ce2a26aca7e3","components/Progress/Progress.jsx":"b76baea2ac8e","components/core.js":"dfffff862d94","glitch.js":"6808173b5415","tailwind.config.js":"9fe3bdfa79f1","tweaks-panel.jsx":"d259e3a86f73","ui_kits/pantry/data.js":"07ead0798fde","ui_kits/pantry/ui.jsx":"0b0ce058fc0b","ui_kits/pantry/views-a.jsx":"1b226f594cb0","ui_kits/pantry/views-b.jsx":"a75a066a8393"},"inlinedExternals":[],"unexposedExports":[{"name":"animationStyle","sourcePath":"components/core.js"},{"name":"asciiBar","sourcePath":"components/core.js"},{"name":"asciiTexture","sourcePath":"components/core.js"},{"name":"checkerFill","sourcePath":"components/core.js"},{"name":"geometryStyle","sourcePath":"components/core.js"},{"name":"glitchAttrs","sourcePath":"components/core.js"},{"name":"glitchClass","sourcePath":"components/core.js"},{"name":"hueOf","sourcePath":"components/core.js"},{"name":"injectCSS","sourcePath":"components/core.js"},{"name":"rampFor","sourcePath":"components/core.js"},{"name":"signalFilter","sourcePath":"components/core.js"},{"name":"stopIndex","sourcePath":"components/core.js"},{"name":"surfaceOf","sourcePath":"components/core.js"},{"name":"textureFill","sourcePath":"components/core.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"DigidelicDesignSystem_da5439","components":[{"name":"Badge","sourcePath":"components/Badge/Badge.jsx"},{"name":"BadgeCount","sourcePath":"components/Badge/Badge.jsx"},{"name":"BadgeRow","sourcePath":"components/Badge/Badge.jsx"},{"name":"Button","sourcePath":"components/Button/Button.jsx"},{"name":"ButtonRow","sourcePath":"components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/Card/Card.jsx"},{"name":"CardSection","sourcePath":"components/Card/Card.jsx"},{"name":"CardGrid","sourcePath":"components/Card/Card.jsx"},{"name":"Field","sourcePath":"components/Field/Field.jsx"},{"name":"Input","sourcePath":"components/Field/Field.jsx"},{"name":"Select","sourcePath":"components/Field/Field.jsx"},{"name":"Checkbox","sourcePath":"components/Field/Field.jsx"},{"name":"NodeCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"SectorCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"StatCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"NodeMeter","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"Progress","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressSegments","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressStack","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressAscii","sourcePath":"components/Progress/Progress.jsx"},{"name":"Spinner","sourcePath":"components/Progress/Progress.jsx"},{"name":"MONO","sourcePath":"components/core.js"},{"name":"RAMP","sourcePath":"components/core.js"},{"name":"SECOND_SET","sourcePath":"components/core.js"},{"name":"DANGER","sourcePath":"components/core.js"},{"name":"SURFACES","sourcePath":"components/core.js"},{"name":"GEOMETRY","sourcePath":"components/core.js"},{"name":"TEXTURES","sourcePath":"components/core.js"},{"name":"MOTION","sourcePath":"components/core.js"},{"name":"ANIMATIONS","sourcePath":"components/core.js"},{"name":"MOTION_CSS","sourcePath":"components/core.js"},{"name":"BLOCKS","sourcePath":"components/core.js"},{"name":"BOX","sourcePath":"components/core.js"},{"name":"SPINNER_FRAMES","sourcePath":"components/core.js"},{"name":"PULSE_FRAMES","sourcePath":"components/core.js"},{"name":"LABEL_CSS","sourcePath":"components/core.js"}],"sourceHashes":{"components/Badge/Badge.jsx":"eb82d18bd174","components/Button/Button.jsx":"edc904e4c6fa","components/Card/Card.jsx":"612f273ccc6d","components/Field/Field.jsx":"9084d5a75ef7","components/NodeCard/NodeCard.jsx":"ce2a26aca7e3","components/Progress/Progress.jsx":"b76baea2ac8e","components/core.js":"dfffff862d94","glitch.js":"6808173b5415","tailwind.config.js":"16f4554e8127","tweaks-panel.jsx":"d259e3a86f73","ui_kits/pantry/data.js":"07ead0798fde","ui_kits/pantry/ui.jsx":"0b0ce058fc0b","ui_kits/pantry/views-a.jsx":"1b226f594cb0","ui_kits/pantry/views-b.jsx":"a75a066a8393"},"inlinedExternals":[],"unexposedExports":[{"name":"animationStyle","sourcePath":"components/core.js"},{"name":"asciiBar","sourcePath":"components/core.js"},{"name":"asciiTexture","sourcePath":"components/core.js"},{"name":"checkerFill","sourcePath":"components/core.js"},{"name":"geometryStyle","sourcePath":"components/core.js"},{"name":"glitchAttrs","sourcePath":"components/core.js"},{"name":"glitchClass","sourcePath":"components/core.js"},{"name":"hueOf","sourcePath":"components/core.js"},{"name":"injectCSS","sourcePath":"components/core.js"},{"name":"rampFor","sourcePath":"components/core.js"},{"name":"signalFilter","sourcePath":"components/core.js"},{"name":"stopIndex","sourcePath":"components/core.js"},{"name":"surfaceOf","sourcePath":"components/core.js"},{"name":"textureFill","sourcePath":"components/core.js"}]} */
 
 (() => {
 
@@ -955,7 +955,23 @@ function vars(s, hue, invalid) {
   };
 }
 
-/* Label + control + help, with the seeded hue as the focus ring. */
+/* A DOM-safe id that is stable across renders. React 18+ has useId; the
+   counter is the fallback for older Reacts (the branch is fixed per runtime,
+   so hook order never changes). */
+let fieldSeq = 0;
+function useFieldId() {
+  const fromReact = React.useId ? React.useId() : null;
+  const ref = React.useRef(null);
+  if (fromReact) return 'dd-f' + fromReact.replace(/[^\w-]/g, '');
+  if (ref.current == null) ref.current = 'dd-f' + ++fieldSeq;
+  return ref.current;
+}
+
+/* Label + control + help, with the seeded hue as the focus ring.
+   A single control child is wired to the label and the help/error text
+   (aria-labelledby / aria-describedby), so screen readers announce both.
+   `id` stays a hue seed only — it is never written to the DOM, because the
+   same seed may legitimately appear on several components on one page. */
 function Field({
   label,
   hint,
@@ -978,6 +994,19 @@ function Field({
     surface
   });
   const msg = error || help;
+  const uid = useFieldId();
+  const labelId = label ? uid + '-lab' : undefined;
+  const msgId = msg ? uid + '-msg' : undefined;
+  let control = children;
+  if (React.Children.count(children) === 1 && React.isValidElement(children)) {
+    const own = children.props;
+    const wire = {}; // only keys we actually set — never overwrite a prop with undefined
+    if (labelId && !own['aria-labelledby'] && !own['aria-label']) wire['aria-labelledby'] = labelId;
+    if (msgId) wire['aria-describedby'] = own['aria-describedby'] ? own['aria-describedby'] + ' ' + msgId : msgId;
+    if (required && own['aria-required'] === undefined) wire['aria-required'] = true;
+    if (error && own['aria-invalid'] === undefined && !own.invalid) wire['aria-invalid'] = true;
+    control = React.cloneElement(children, wire);
+  }
   return /*#__PURE__*/React.createElement("div", {
     className: 'dd-field ' + className,
     style: {
@@ -990,7 +1019,10 @@ function Field({
     style: {
       color: s.dim
     }
-  }, /*#__PURE__*/React.createElement("span", null, label, required ? /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
+    id: labelId
+  }, label, required ? /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
     style: {
       color: hue.fill
     }
@@ -999,7 +1031,8 @@ function Field({
       color: s.faint,
       letterSpacing: '.1em'
     }
-  }, hint) : null) : null, children, msg ? /*#__PURE__*/React.createElement("p", {
+  }, hint) : null) : null, control, msg ? /*#__PURE__*/React.createElement("p", {
+    id: msgId,
     className: "dd-help",
     style: {
       color: error ? __ds_scope.DANGER.fill : s.dim
@@ -1939,8 +1972,9 @@ try { (() => {
  *   module.exports = digidelic;
  *
  * Or copy the `theme.extend` block into your own config.
- * Pair with the @layer utilities in tailwind-utilities.css for
- * the checker / hazard / texture / glitch motifs.
+ * Values mirror colors_and_type.css / textures.css / tokens.json —
+ * change them there first. For the checker / hazard / texture / glitch
+ * motif classes, load styles.css alongside Tailwind.
  */
 module.exports = {
   content: ['./**/*.{html,js,jsx,ts,tsx}'],
@@ -1984,9 +2018,9 @@ module.exports = {
         },
         blue: {
           DEFAULT: '#2d6cff',
-          deep: '#0018cc'
+          deep: '#1f52d6'
         },
-        // electric
+        // alias of cobalt, as in CSS
         magenta: {
           DEFAULT: '#c800ff'
         },
@@ -2004,6 +2038,28 @@ module.exports = {
         // was periwinkle
         teal: {
           DEFAULT: '#12b39b'
+        },
+        // night garden layer
+        night: '#150a1c',
+        violet: '#8a3fb0',
+        indigo: '#4653e8',
+        blood: '#e02020',
+        // the second set — plates and editorial grounds only, never seeded.
+        // (CSS calls the dark cyan `--teal`; here it is plate-teal so it
+        //  doesn't collide with the duotone teal above.)
+        plate: {
+          blush: '#d798a7',
+          oxblood: '#962c38',
+          botanical: '#3f6b45',
+          teal: '#03888c',
+          red: '#ff0026',
+          electric: '#0008ff'
+        },
+        // the third surface
+        cream: {
+          DEFAULT: '#e8e3d0',
+          panel: '#f2efe4',
+          fg: '#0a0a0a'
         }
       },
       // text-on-color always flips to black; expose as a util color
@@ -2050,13 +2106,19 @@ module.exports = {
         24: '96px'
       },
       transitionTimingFunction: {
-        flow: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        snap: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        flow: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        // --ease-flow, entrances
+        snap: 'cubic-bezier(0.2, 0, 0, 1)',
+        // --ease-snap, hovers/taps
+        step: 'steps(6, end)',
+        // --ease-step, digital reveals
         linear: 'linear'
       },
       transitionDuration: {
-        fast: '80ms',
-        base: '140ms'
+        instant: '60ms',
+        fast: '100ms',
+        base: '160ms',
+        slow: '260ms'
       },
       backgroundImage: {
         // motif gradients

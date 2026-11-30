@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --cobalt:#2d6cff; --pink:#ff2d87; --green:#39ff6a; --blue:#2d6cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -228,40 +228,40 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Structure</h2><span class="coord">S.01</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Columns</span><span class="val" data-val="cols"></span></div>
-            <input type="range" id="cols" min="3" max="16" step="1" value="9">
+            <div class="lab"><span class="name" id="cols-lab">Columns</span><span class="val" data-val="cols"></span></div>
+            <input aria-labelledby="cols-lab" type="range" id="cols" min="3" max="16" step="1" value="9">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Rows</span><span class="val" data-val="rows"></span></div>
-            <input type="range" id="rows" min="3" max="14" step="1" value="7">
+            <div class="lab"><span class="name" id="rows-lab">Rows</span><span class="val" data-val="rows"></span></div>
+            <input aria-labelledby="rows-lab" type="range" id="rows" min="3" max="14" step="1" value="7">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Fragmentation</span><span class="val" data-val="frag"></span></div>
-            <input type="range" id="frag" min="0" max="100" step="1" value="45">
+            <div class="lab"><span class="name" id="frag-lab">Fragmentation</span><span class="val" data-val="frag"></span></div>
+            <input aria-labelledby="frag-lab" type="range" id="frag" min="0" max="100" step="1" value="45">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Seam strips</span><span class="val" data-val="seams"></span></div>
-            <input type="range" id="seams" min="0" max="6" step="1" value="3">
+            <div class="lab"><span class="name" id="seams-lab">Seam strips</span><span class="val" data-val="seams"></span></div>
+            <input aria-labelledby="seams-lab" type="range" id="seams" min="0" max="6" step="1" value="3">
           </div>
         </div>
 
         <div class="sect">
           <div class="sect-head"><h2>Ink</h2><span class="coord">S.02</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Fill density</span><span class="val" data-val="density"></span></div>
-            <input type="range" id="density" min="0" max="100" step="1" value="55">
+            <div class="lab"><span class="name" id="density-lab">Fill density</span><span class="val" data-val="density"></span></div>
+            <input aria-labelledby="density-lab" type="range" id="density" min="0" max="100" step="1" value="55">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Stripe rate</span><span class="val" data-val="stripes"></span></div>
-            <input type="range" id="stripes" min="0" max="100" step="1" value="50">
+            <div class="lab"><span class="name" id="stripes-lab">Stripe rate</span><span class="val" data-val="stripes"></span></div>
+            <input aria-labelledby="stripes-lab" type="range" id="stripes" min="0" max="100" step="1" value="50">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Line detail</span><span class="val" data-val="lines"></span></div>
-            <input type="range" id="lines" min="0" max="100" step="1" value="60">
+            <div class="lab"><span class="name" id="lines-lab">Line detail</span><span class="val" data-val="lines"></span></div>
+            <input aria-labelledby="lines-lab" type="range" id="lines" min="0" max="100" step="1" value="60">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Tear noise</span><span class="val" data-val="tear"></span></div>
-            <input type="range" id="tear" min="0" max="100" step="1" value="30">
+            <div class="lab"><span class="name" id="tear-lab">Tear noise</span><span class="val" data-val="tear"></span></div>
+            <input aria-labelledby="tear-lab" type="range" id="tear" min="0" max="100" step="1" value="30">
           </div>
         </div>
 
@@ -286,12 +286,12 @@ footer .fill{flex:1;border-right:0;text-align:right}
             </div>
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Stroke weight</span><span class="val" data-val="stroke"></span></div>
-            <input type="range" id="stroke" min="0.5" max="3" step="0.1" value="1.2">
+            <div class="lab"><span class="name" id="stroke-lab">Stroke weight</span><span class="val" data-val="stroke"></span></div>
+            <input aria-labelledby="stroke-lab" type="range" id="stroke" min="0.5" max="3" step="0.1" value="1.2">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Margin</span><span class="val" data-val="margin"></span></div>
-            <input type="range" id="margin" min="0" max="90" step="1" value="24">
+            <div class="lab"><span class="name" id="margin-lab">Margin</span><span class="val" data-val="margin"></span></div>
+            <input aria-labelledby="margin-lab" type="range" id="margin" min="0" max="90" step="1" value="24">
           </div>
         </div>
 
@@ -304,8 +304,8 @@ footer .fill{flex:1;border-right:0;text-align:right}
             </div>
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Pulse Speed</span><span class="val" data-val="speed">50%</span></div>
-            <input type="range" id="speed" min="10" max="100" step="1" value="50">
+            <div class="lab"><span class="name" id="speed-lab">Pulse Speed</span><span class="val" data-val="speed">50%</span></div>
+            <input aria-labelledby="speed-lab" type="range" id="speed" min="10" max="100" step="1" value="50">
           </div>
           <div class="param">
             <div class="lab"><span class="name">Screen Texture</span></div>

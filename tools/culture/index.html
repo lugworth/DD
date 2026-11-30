@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d4cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -210,28 +210,28 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Growth</h2><span class="coord">S.00</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Blob size</span><span class="val" data-val="blob"></span></div>
-            <input type="range" id="blob" min="4" max="100" step="1" value="27">
+            <div class="lab"><span class="name" id="blob-lab">Blob size</span><span class="val" data-val="blob"></span></div>
+            <input aria-labelledby="blob-lab" type="range" id="blob" min="4" max="100" step="1" value="27">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Excitability</span><span class="val" data-val="excite"></span></div>
-            <input type="range" id="excite" min="0" max="100" step="1" value="95">
+            <div class="lab"><span class="name" id="excite-lab">Excitability</span><span class="val" data-val="excite"></span></div>
+            <input aria-labelledby="excite-lab" type="range" id="excite" min="0" max="100" step="1" value="95">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Inflation</span><span class="val" data-val="inflate"></span></div>
-            <input type="range" id="inflate" min="0" max="100" step="1" value="0">
+            <div class="lab"><span class="name" id="inflate-lab">Inflation</span><span class="val" data-val="inflate"></span></div>
+            <input aria-labelledby="inflate-lab" type="range" id="inflate" min="0" max="100" step="1" value="0">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Stiffness</span><span class="val" data-val="stiff"></span></div>
-            <input type="range" id="stiff" min="0" max="100" step="1" value="30">
+            <div class="lab"><span class="name" id="stiff-lab">Stiffness</span><span class="val" data-val="stiff"></span></div>
+            <input aria-labelledby="stiff-lab" type="range" id="stiff" min="0" max="100" step="1" value="30">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Chaos</span><span class="val" data-val="chaos"></span></div>
-            <input type="range" id="chaos" min="0" max="100" step="1" value="18">
+            <div class="lab"><span class="name" id="chaos-lab">Chaos</span><span class="val" data-val="chaos"></span></div>
+            <input aria-labelledby="chaos-lab" type="range" id="chaos" min="0" max="100" step="1" value="18">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Speed</span><span class="val" data-val="speed"></span></div>
-            <input type="range" id="speed" min="0" max="100" step="1" value="50">
+            <div class="lab"><span class="name" id="speed-lab">Speed</span><span class="val" data-val="speed"></span></div>
+            <input aria-labelledby="speed-lab" type="range" id="speed" min="0" max="100" step="1" value="50">
           </div>
           <div class="sect-note">
             <b>Excitability</b> drives division and node insertion ·
@@ -244,12 +244,12 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Brush</h2><span class="coord">S.01</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Brush size</span><span class="val" data-val="brush"></span></div>
-            <input type="range" id="brush" min="10" max="260" step="1" value="70">
+            <div class="lab"><span class="name" id="brush-lab">Brush size</span><span class="val" data-val="brush"></span></div>
+            <input aria-labelledby="brush-lab" type="range" id="brush" min="10" max="260" step="1" value="70">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Line weight</span><span class="val" data-val="weight"></span></div>
-            <input type="range" id="weight" min="1" max="14" step="0.5" value="3">
+            <div class="lab"><span class="name" id="weight-lab">Line weight</span><span class="val" data-val="weight"></span></div>
+            <input aria-labelledby="weight-lab" type="range" id="weight" min="1" max="14" step="0.5" value="3">
           </div>
         </div>
 

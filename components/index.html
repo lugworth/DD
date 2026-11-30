@@ -31,7 +31,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: url('/assets/tex-ascii-dense.png');
+  background-image: url('/assets/tex-ascii-dense-tile.png');
   background-size: 480px;
   background-repeat: repeat;
   mix-blend-mode: hard-light;
@@ -136,7 +136,7 @@ h1 em {
   font-size: 9px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.42);
+  color: rgba(255,255,255,0.6);
   margin: 0;
   display: flex;
   align-items: center;
@@ -172,7 +172,7 @@ h1 em {
 .comp-card-exports {
   font-size: 9.5px;
   letter-spacing: 0.04em;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.6);
   margin: 0;
 }
 .comp-card-exports b {
@@ -199,7 +199,7 @@ h1 em {
 
 /* Digidelic bundle styles */
 .p { font-size: 11px; line-height: 1.7; margin: 0 0 12px; opacity: 0.72; }
-.exports { font-size: 9.5px; letter-spacing: .05em; color: rgba(255,255,255,.4); margin: 0; }
+.exports { font-size: 9.5px; letter-spacing: .05em; color: rgba(255,255,255,.6); margin: 0; }
 .exports b { color: rgba(255,255,255,.7); font-weight: 400; }
 .go {
   font-size: 9px;
@@ -237,7 +237,7 @@ code { color: #00d9ff; }
   <div class="chk"></div>
   <div class="chk-accent"></div>
   <h1>Components <em>// Spec</em></h1>
-  <p class="sub">Thirteen source files, fifty-two exports. Each card opens that component's own demo page — every variant, surface and state, standalone.</p>
+  <p class="sub">Thirteen source files, fifty exports. Each card opens that component's own demo page — every variant, surface and state, standalone.</p>
 
   <div id="root">
     <!-- Resilient zero-flash static card grid matching the live design system -->
@@ -371,8 +371,8 @@ code { color: #00d9ff; }
             <span class="comp-card-code">0xOV</span>
           </div>
           <h2 class="comp-card-title">Overlay</h2>
-          <p class="comp-card-desc">Modal dialogs, elevated toast alert stacks, directional tooltips and HUD command palette.</p>
-          <p class="comp-card-exports"><b>Modal</b> · <b>Toast</b> · <b>Tooltip</b> · <b>CommandPalette</b></p>
+          <p class="comp-card-desc">Modal dialogs, elevated toast alert stacks and directional tooltips.</p>
+          <p class="comp-card-exports"><b>Modal</b> · <b>Toast</b> · <b>Tooltip</b></p>
           <div class="comp-card-go">view Overlay →</div>
         </div>
       </a>
@@ -386,8 +386,8 @@ code { color: #00d9ff; }
             <span class="comp-card-code">0xMN</span>
           </div>
           <h2 class="comp-card-title">Menu</h2>
-          <p class="comp-card-desc">Action dropdowns, popover callouts, typeahead comboboxes, tags input and multiselect.</p>
-          <p class="comp-card-exports"><b>DropdownMenu</b> · <b>Popover</b> · <b>Combobox</b> · <b>TagsInput</b></p>
+          <p class="comp-card-desc">Action dropdowns and popover callouts.</p>
+          <p class="comp-card-exports"><b>DropdownMenu</b> · <b>Popover</b></p>
           <div class="comp-card-go">view Menu →</div>
         </div>
       </a>
@@ -416,8 +416,8 @@ code { color: #00d9ff; }
             <span class="comp-card-code">0xDC</span>
           </div>
           <h2 class="comp-card-title">Disclosure</h2>
-          <p class="comp-card-desc">Multi-panel accordions, collapsible telemetry blocks, hierarchical tree views and drawers.</p>
-          <p class="comp-card-exports"><b>Accordion</b> · <b>Collapsible</b> · <b>TreeView</b> · <b>Drawer</b></p>
+          <p class="comp-card-desc">Multi-panel accordions and hierarchical tree views.</p>
+          <p class="comp-card-exports"><b>Accordion</b> · <b>TreeView</b></p>
           <div class="comp-card-go">view Disclosure →</div>
         </div>
       </a>
@@ -432,7 +432,7 @@ code { color: #00d9ff; }
           </div>
           <h2 class="comp-card-title">Chart &amp; Data Viz</h2>
           <p class="comp-card-desc">Non-standard visualizers: waterfall spectrograms, phase-space cosmoradars, braided horizon scopes, and hatched sector treemaps.</p>
-          <p class="comp-card-exports"><b>WaterfallSpectrogram</b> · <b>CosmoRadar</b> · <b>BraidedHorizon</b> · <b>SectorTreemap</b> · <b>SignalFluxChord</b> · <b>RadialTachometer</b></p>
+          <p class="comp-card-exports"><b>WaterfallSpectrogram</b> · <b>CosmoRadar</b> · <b>BraidedHorizon</b> · <b>SectorTreemap</b> · <b>SignalFluxChord</b> · <b>AsciiSparkline</b> · <b>RadialTachometer</b></p>
           <div class="comp-card-go">view Chart &amp; Data Viz →</div>
         </div>
       </a>
@@ -451,11 +451,11 @@ code { color: #00d9ff; }
     { slug: 'NodeCard', code: '0xNC', ramp: 'pink', hex: '#ff2d87', blurb: 'The signature form — node panels, sector roll-ups, stat tiles, ASCII meters.', exports: ['NodeCard', 'SectorCard', 'StatCard', 'NodeMeter'] },
     { slug: 'Progress', code: '0xPG', ramp: 'magenta', hex: '#c800ff', blurb: 'Solid bars, discrete segments, stacked breakdowns, ASCII meters and stepped spinners.', exports: ['Progress', 'ProgressSegments', 'ProgressStack', 'ProgressAscii', 'Spinner'] },
     { slug: 'Nav', code: '0xNV', ramp: 'coral', hex: '#ff6050', blurb: 'Top bar, side rails, segmented tabs, breadcrumb trails, steppers and pagination.', exports: ['TopBar', 'NavItem', 'Tabs', 'Breadcrumbs', 'Stepper', 'Pagination'] },
-    { slug: 'Overlay', code: '0xOV', ramp: 'indigo', hex: '#4653e8', blurb: 'Modal dialogs, elevated toast alert stacks, directional tooltips and HUD command palette.', exports: ['Modal', 'Toast', 'Tooltip', 'CommandPalette'] },
-    { slug: 'Menu', code: '0xMN', ramp: 'violet', hex: '#8a3fb0', blurb: 'Action dropdowns, popover callouts, typeahead comboboxes, tags input and multiselect.', exports: ['DropdownMenu', 'Popover', 'Combobox', 'TagsInput'] },
+    { slug: 'Overlay', code: '0xOV', ramp: 'indigo', hex: '#4653e8', blurb: 'Modal dialogs, elevated toast alert stacks and directional tooltips.', exports: ['Modal', 'Toast', 'Tooltip'] },
+    { slug: 'Menu', code: '0xMN', ramp: 'violet', hex: '#8a3fb0', blurb: 'Action dropdowns and popover callouts.', exports: ['DropdownMenu', 'Popover'] },
     { slug: 'Data', code: '0xDT', ramp: 'teal', hex: '#03888c', blurb: 'Tabular data grid, telemetry HUD metric tiles, key-value inspectors and status avatars.', exports: ['DataGrid', 'MetricTile', 'KeyValueList', 'Avatar', 'EmptyState'] },
-    { slug: 'Disclosure', code: '0xDC', ramp: 'electric', hex: '#0008ff', blurb: 'Multi-panel accordions, collapsible telemetry blocks, hierarchical tree views and drawers.', exports: ['Accordion', 'Collapsible', 'TreeView', 'Drawer'] },
-    { slug: 'Chart', code: '0xVZ', ramp: 'cyan', hex: '#00d9ff', blurb: 'Waterfall spectrograms, phase-space cosmoradars, braided horizon scopes, and hatched sector treemaps.', exports: ['WaterfallSpectrogram', 'CosmoRadar', 'BraidedHorizon', 'SectorTreemap', 'SignalFluxChord', 'RadialTachometer'] },
+    { slug: 'Disclosure', code: '0xDC', ramp: 'electric', hex: '#0008ff', blurb: 'Multi-panel accordions and hierarchical tree views.', exports: ['Accordion', 'TreeView'] },
+    { slug: 'Chart', code: '0xVZ', ramp: 'cyan', hex: '#00d9ff', blurb: 'Waterfall spectrograms, phase-space cosmoradars, braided horizon scopes, and hatched sector treemaps.', exports: ['WaterfallSpectrogram', 'CosmoRadar', 'BraidedHorizon', 'SectorTreemap', 'SignalFluxChord', 'AsciiSparkline', 'RadialTachometer'] },
   ];
 
   function openComponent(slug) {

@@ -15,7 +15,7 @@ Machine-readable tokens: [tokens.json](tokens.json) (W3C DTCG format — colors,
 
 ## Foundations
 
-- [Accessibility](preview/foundations-accessibility.html): every computed contrast pairing with its ratio and verdict, the muted-text floor, focus ring spec, target sizes, motion policy, keyboard contract. **`--blue #2d6cff` is a fill color, not a text color (3.59:1).** Informational text never goes below `rgba(255,255,255,.55)` (6.25:1).
+- [Accessibility](preview/foundations-accessibility.html): every computed contrast pairing with its ratio and verdict, the muted-text floor, focus ring spec, target sizes, motion policy, keyboard contract. **Cobalt `#2d6cff` is 4.70:1 on pure black but 4.43:1 on `#0a0a0a` — use it as text on `#000` only, otherwise as a fill, rule or focus ring; ink on a cobalt fill is black.** Informational text never goes below `rgba(255,255,255,.55)` (6.25:1).
 - [Component States](preview/foundations-states.html): the single global reference for rest / hover / focus / active / disabled / loading / error across button, input, nav item, and card. Read a column to learn a state, a row to learn a component.
 - [Anatomy](preview/foundations-anatomy.html): labeled subpart breakdowns for button, data card, input, and nav item.
 - [Colors](preview/colors-palette.html), [Surfaces](preview/colors-surfaces.html), [Display type](preview/type-display.html), [Mono type](preview/type-mono.html), [Spacing & radius](preview/spacing-radius.html).
@@ -23,6 +23,8 @@ Machine-readable tokens: [tokens.json](tokens.json) (W3C DTCG format — colors,
 ## Components
 
 Importable React components live in `components/<Name>/`, each a `.jsx` + `.d.ts` pair compiled onto `window.DigidelicDesignSystem_da5439`. Every one takes the same prop vocabulary: `id`/`accent` (hue), `surface`, `signal`, `geometry`, `glitch`, and where meaningful `texture` and `animation`.
+
+Thirteen source files, fifty exports. Every component has its own demo page at `components/<Name>/<Name>.html`, and [components/index.html](components/index.html) is the hub.
 
 | Component | Also exports | Notes |
 | --- | --- | --- |
@@ -32,6 +34,15 @@ Importable React components live in `components/<Name>/`, each a `.jsx` + `.d.ts
 | **NodeCard** | `SectorCard`, `StatCard`, `NodeMeter` | The signature form — code header, tabular rows, status line |
 | **Field** | `Input`, `Select`, `Checkbox` | Seeded focus ring, validation override |
 | **Progress** | `ProgressSegments`, `ProgressStack`, `ProgressAscii`, `Spinner` | Bars, discrete segments, stacks, block-ramp meters |
+| **Nav** | `TopBar`, `NavItem`, `Tabs`, `Breadcrumbs`, `Stepper`, `Pagination` | Top bar, rails, segmented tabs, steppers |
+| **Overlay** | `Modal`, `Toast`, `Tooltip` | Dialogs, toast stacks, directional tooltips |
+| **Menu** | `DropdownMenu`, `Popover` | Action dropdowns and popover callouts |
+| **Disclosure** | `Accordion`, `TreeView` | Multi-panel accordions, hierarchical trees |
+| **Data** | `DataGrid`, `MetricTile`, `KeyValueList`, `Avatar`, `EmptyState` | Tables, HUD metric tiles, inspectors |
+| **Chart** | `WaterfallSpectrogram`, `CosmoRadar`, `BraidedHorizon`, `SectorTreemap`, `SignalFluxChord`, `AsciiSparkline`, `RadialTachometer` | Non-standard visualizers on d3 |
+| **Emblem** | `EmblemBadge`, `EmblemCluster`, `EmblemGrid` | Cosmogram rosettes, armillaries, stepped code emblems |
+
+`_ds_bundle.js` / `_ds_manifest.json` are the compiled bundle of these sources. They are generated — rebuild them after editing a `.jsx` rather than editing them by hand.
 
 ### Seeded hue
 
@@ -43,7 +54,7 @@ Three grounds: `black`, `night` `#150a1c`, `cream` `#e8e3d0`. The ramp rotates t
 
 ### Spec cards
 
-The older documentation cards — navigation, overlays, disclosure, menus, log rows, and the remaining data displays — live under `preview/components-*.html` and are not yet extracted into components.
+The documentation cards under `preview/components-*.html` predate the components and are kept as visual specs. Log rows (`components-log.html`) are the one pattern there with no component yet.
 
 ## Color tokens
 
@@ -52,13 +63,15 @@ The older documentation cards — navigation, overlays, disclosure, menus, log r
 | `--cobalt` | `#2d6cff` | Primary action, hero fill, focus ring | 4.70:1 |
 | `--green` | `#39ff6a` | Success, live | 15.69:1 |
 | `--cyan` | `#00d9ff` | Data readout, links | 12.37:1 |
-| `--teal` | `#12b39b` | Duotone third | 7.95:1 |
+| `teal`† | `#12b39b` | Duotone third | 7.95:1 |
 | `--coral` / `--red` | `#ff6050` | Checkerboard, dividers | 7.04:1 |
 | `--pink` | `#ff2d87` | Alerts, notifications | 5.98:1 |
 | `--pink-hot` | `#ff0066` | Critical errors | 5.44:1 |
 | `--sky` | `#0a84e0` | Zine ground, tickers | 5.39:1 |
 | `--magenta` | `#c800ff` | Glitch overlay | 4.90:1 |
 | `--orange` | `#ff5a00` | Warning, hazard | 6.71:1 |
+
+† In CSS, `--teal` is the second-set `#03888c` (defined in `textures.css`). The duotone `#12b39b` exists as Tailwind `teal` and token `color.duotone.teal` only — two hues share one name, so pick explicitly.
 
 `--blue` is an alias of `--cobalt`. The former `#2d4cff` was visually indistinguishable from cobalt and failed AA for body text (3.59:1), so the two merged — the system has one blue.
 
@@ -104,12 +117,35 @@ Canonical mark is the **monogram lockup**: a solid cobalt tile with a lowercase 
 
 No icon library. Unicode geometry only: `▶ ◀ ■ □ ◈ ▣ × + ✕ ▓ ░ ╋ ┼ ≡ ▸`.
 
+## Tools
+
+Thirteen generative instruments under `tools/<slug>/`, indexed at [tools/index.html](tools/index.html) (the site root). Each is a single HTML file with a README, shares the shell in `tools/shared/` (HUD, tool switcher, export, undo/redo, permalinks), and is baked into a self-contained file in `dist/` by `npm run build`.
+
+| Tool | What it does |
+| --- | --- |
+| Patchwork Generator | Recursive patch grid — stripes, checkers, arcs and dots, reshuffled from a seed |
+| Cosmogram Generator | Orbital diagram — bodies on rings, circuit combs and glyph borders |
+| Glyph Foundry | Specimen sheets of invented letterforms; exports TrueType |
+| Diffusion Field (`reaction-field`) | Gray-Scott reaction–diffusion, CPU or WebGL2 |
+| Colony Display | Life colonies on a phosphor dot matrix |
+| Signal Scope | Dual-beam harmonograph — detuned Lissajous figures you can hear |
+| Circuit Matrix | Self-routing LED panel with keep-out zones and SVG export |
+| Pixel Echo | Chromatic echo compositor up a colour ramp |
+| Pixel Knit | Video binarised into a knit grid a texture shows through |
+| Surface Tension | Press and hold — a metaball pool pushes letters aside |
+| Culture | Differential growth — cells divide into foam and labyrinths |
+| Readout | Drop an image, get a numeric character mosaic back |
+| Overprint | Riso press — eight plate engines through misregistered halftones |
+
+`tools/diffusion-field/` is a redirect to `reaction-field`, kept for old links.
+
 ## UI kits
 
 - `ui_kits/digidelic/` — full React app prototype (node-grid mission control)
 - `ui_kits/digidelic-tailwind/` — Tailwind CDN build + usage docs; `tailwind.config.js` at root
 - `ui_kits/shadcn/` — shadcn/ui variable theme (`globals.css`)
 - `ui_kits/daisyui/` — drop-in daisyUI theme (`daisyui-digidelic.css`)
+- `ui_kits/pantry/` — PANTRY.EXE, a desktop-app demo (recipes, inventory, meal planner) built from the system
 
 ## Files
 
@@ -120,13 +156,31 @@ textures.css            — second set, cream surface, flat .t-* primitives
 glitch.css / glitch.js  — glitch layer, texture overlays, psychedelia engine
 tokens.json             — W3C DTCG machine-readable tokens
 tailwind.config.js      — Tailwind drop-in config
-thumbnail.html          — project tile
-components/             — importable React components (.jsx + .d.ts + card)
+llms.txt                — condensed rules for AI coding tools
+components/             — importable React components (.jsx + .d.ts + demo page)
 preview/                — design system cards
-ui_kits/                — four consumable kits
-fonts/ assets/ research/
+ui_kits/                — consumable kits (React app, Tailwind, shadcn, daisyUI, Pantry)
+tools/                  — the generative instrument rack + shared shell
+tools/build-standalone.mjs — bakes any page into one self-contained file
+nav-node.js             — floating site navigator, injected into every page
+server.js               — local dev server (mirrors vercel.json routing)
+scripts/                — build (nav injection) and check (repo integrity)
+fonts/ assets/ research/ vendor/
+uploads/ scraps/        — raw working material; not linked, not deployed
 ```
+
+## Develop
+
+```sh
+npm install          # express for the dev server, playwright-core for the standalone builder
+npm run dev          # http://localhost:3000 — same routes as production
+npm run check        # broken links/assets, kit colours vs tokens, tool registry, page basics
+npm run build        # nav injection + single-file tool builds into dist/ (what Vercel runs)
+npm run build:standalone -- preview/brand-zine.html   # bake any other page
+```
+
+The standalone builder downsizes large images and prunes unused CSS assets when it can launch Chromium (`$CHROMIUM_PATH`, a Playwright-installed Chromium, or system Chrome). Without one it still works but inlines every asset at full size.
 
 ---
 
-*v2.5 — 08-2026. Contrast-audited, states-documented, anatomy-labeled. Six importable components, three surfaces, flat texture layer.*
+*v2.5 — 11-2026. Contrast-audited, states-documented, anatomy-labeled. Thirteen importable components, thirteen tools, three surfaces, flat texture layer.*
