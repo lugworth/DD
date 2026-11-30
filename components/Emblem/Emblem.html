@@ -6,22 +6,20 @@
 <title>Emblem Badges // Digidelic Design System</title>
 <meta name="description" content="Twelve vector cosmogram rosettes and planetary armillary badges with stepped hover mechanics, registration marks, radial rim stencils, and psychedelic fluid melt.">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
 <script src="/vendor/react.production.min.js"></script>
 <script>if (!window.React) document.write('<script src="https://unpkg.com/react@18/umd/react.production.min.js"><\\/script>');</script>
 <script src="/vendor/react-dom.production.min.js"></script>
 <script>if (!window.ReactDOM) document.write('<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\\/script>');</script>
 <script src="/components/Emblem/Emblem.js"></script>
 <style>
-:root{
-  --bg-primary:#0a0a0c;--bg-secondary:#121216;--bg-tertiary:#18181f;
-  --border-subtle:rgba(255,255,255,0.08);--border-active:#00d9ff;
-  --text-primary:#f0f0f4;--text-secondary:#8a8a9a;--accent-cyan:#00d9ff;
-  --accent-pink:#ff2d87;--accent-lime:#c6ff3a;--accent-orange:#ff5a00;
-}
+/* tokens from tokens.css; local names below alias them */
+:root{ --bg-primary:var(--black-soft); --bg-secondary:var(--black-panel); --bg-tertiary:var(--black-raised); --border-subtle:var(--border); --border-active:var(--cyan); --text-primary:var(--fg); --text-secondary:var(--fg-dim); --accent-cyan:var(--cyan); --accent-pink:var(--pink); --accent-lime:var(--lime); --accent-orange:var(--orange); }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   background:var(--bg-primary);color:var(--text-primary);
-  font-family:'Geist Mono','Red Hat Mono',monospace;
+  font-family:var(--font-mono);
   min-height:100vh;padding:40px 24px 100px;
 }
 .page-wrap{max-width:1200px;margin:0 auto;position:relative}
@@ -30,9 +28,8 @@ body{
   background-image:radial-gradient(rgba(255,255,255,0.08) 1px, transparent 0);
   background-size:16px 16px;pointer-events:none;z-index:0;opacity:0.6;
 }
-.chk{height:4px;background:repeating-linear-gradient(90deg,#00d9ff 0 8px,#ff2d87 8px 16px,#c6ff3a 16px 24px,#ff5a00 24px 32px,#121216 32px 40px);margin-bottom:28px}
 .chk-accent{height:1px;background:rgba(255,255,255,0.12);margin-bottom:36px}
-h1{font-size:28px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#fff;line-height:1.2}
+h1{font-size:28px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--white);line-height:1.2}
 h1 em{color:var(--accent-cyan);font-style:normal}
 p.sub{font-size:12px;color:var(--text-secondary);max-width:760px;line-height:1.6;margin-top:10px}
 .sec{margin-top:54px}
@@ -61,29 +58,36 @@ p.note{font-size:11px;color:var(--text-secondary);line-height:1.55;max-width:720
 }
 .code-box{
   background:#070709;border:1px solid rgba(255,255,255,0.1);padding:14px;
-  font-size:10px;line-height:1.6;color:#00d9ff;overflow-x:auto;white-space:pre-wrap;margin-top:10px;
+  font-size:10px;line-height:1.6;color:var(--cyan);overflow-x:auto;white-space:pre-wrap;margin-top:10px;
 }
 .swatch-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .swatch{width:24px;height:24px;border:1px solid rgba(255,255,255,0.25);position:relative;cursor:pointer;transition:transform 80ms}
-.swatch:hover{transform:scale(1.15);border-color:#fff}
-.swatch.is-selected{border:2px solid #00d9ff;box-shadow:0 0 0 1px #000, 2px 2px 0px #ff2d87}
+.swatch:hover{transform:scale(1.15);border-color:var(--white)}
+.swatch.is-selected{border:2px solid var(--cyan);box-shadow:0 0 0 1px var(--black), 2px 2px 0px var(--pink)}
 .swatch-label{font-size:8.5px;letter-spacing:0.1em;opacity:0.6;margin-top:2px;text-align:center}
 .ramp-grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .ramp-chip{width:18px;height:18px;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:transform 60ms}
-.ramp-chip:hover{transform:scale(1.2);border-color:#fff;z-index:2}
+.ramp-chip:hover{transform:scale(1.2);border-color:var(--white);z-index:2}
 .colorway-chip{
   padding:4px 8px;font-size:9px;border:1px solid var(--border-subtle);background:rgba(255,255,255,0.04);
   cursor:pointer;font-family:inherit;color:inherit;letter-spacing:0.1em;transition:all 70ms;
 }
 .colorway-chip:hover{border-color:var(--accent-lime);color:var(--accent-lime)}
-.colorway-chip.is-active{background:var(--accent-pink);color:#fff;border-color:var(--accent-pink);font-weight:700}
+.colorway-chip.is-active{background:var(--accent-pink);color:var(--white);border-color:var(--accent-pink);font-weight:700}
+
+/* site chrome bleeds edge to edge across the page padding */
+dd-site-header{margin:-40px -24px 30px}
+dd-site-footer{margin:56px -24px -100px}
 </style>
 </head>
 <body>
 <div class="ambient-ascii" aria-hidden="true"></div>
+<dd-site-header section="components">
+  <p class="dd-site-h">Components</p>
+  <p class="sub">emblem · 3 exports</p>
+</dd-site-header>
 <div class="page-wrap">
-  <div class="chk"></div>
-  <div class="chk-accent"></div>
+
   
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap">
     <div>
@@ -551,6 +555,8 @@ function DemoApp() {
 
 ReactDOM.createRoot(document.getElementById('root')).render(h(DemoApp));
 </script>
+<dd-site-footer><span class="cell"><a href="/components/">all components</a></span><span class="cell">source <a href="/components/Emblem/Emblem.jsx">Emblem.jsx</a> · <a href="/components/Emblem/Emblem.d.ts">Emblem.d.ts</a></span></dd-site-footer>
+
 <script src="/nav-node.js" defer></script>
 </body>
 </html>

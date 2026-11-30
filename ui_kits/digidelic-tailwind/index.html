@@ -10,44 +10,33 @@
 @font-face{font-family:'Geist Mono';src:url('../../fonts/GeistMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:swap}
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
 </style>
+<!-- The real tailwind.config.js — not a copy — so this kit can never drift from it. -->
+<script>window.module = { exports: {} };</script>
+<script src="../../tailwind.config.js"></script>
 <script>
-// ── digidelic tailwind config (inline mirror of tailwind.config.js) ──
-tailwind.config = {
-  theme: {
-    borderRadius: { none:'0', DEFAULT:'0', sm:'0', md:'0', lg:'0', xl:'0', full:'0' },
-    extend: {
-      colors: {
-        void:'#000000', soft:'#0a0a0a', panel:'#111110', raised:'#1a1a18',
-        cobalt:{DEFAULT:'#2d6cff',dim:'#1f52d6'},
-        pink:{DEFAULT:'#ff2d87',hot:'#ff0066'},
-        green:{DEFAULT:'#39ff6a',dim:'#00d93d'},
-        lime:{DEFAULT:'#c6ff3a',dim:'#a0e600'},
-        cyan:{DEFAULT:'#00d9ff'},
-        blue:{DEFAULT:'#2d6cff',deep:'#0018cc'},
-        magenta:{DEFAULT:'#c800ff'},
-        orange:{DEFAULT:'#ff5a00'},
-        coral:{DEFAULT:'#ff6050'}, sky:{DEFAULT:'#0a84e0'}, teal:{DEFAULT:'#12b39b'},
-        night:'#150a1c', violet:'#8a3fb0', indigo:'#4653e8', blood:'#e02020',
-        ink:'#000000',
-      },
-      fontFamily: {
-        mono:['Geist Mono','Red Hat Mono','ui-monospace','monospace'],
-        display:['Space Grotesk','system-ui','sans-serif'],
-      },
-      letterSpacing:{tight:'-0.02em',wide:'0.06em',wider:'0.12em',widest:'0.22em'},
-      transitionTimingFunction:{flow:'cubic-bezier(0.22,1,0.36,1)'},
-      backgroundImage:{
-        'tex-crossgrid':"url('../../assets/tex-crossgrid.png')",
-        'tex-flower':"url('../../assets/tex-flower-duotone.png')",
-        'tex-halftone':"url('../../assets/tex-halftone-portrait.png')",
-        'tex-ascii':"url('../../assets/tex-ascii-01.png')",
-        'tex-ascii-b':"url('../../assets/tex-ascii-04.png')",
-        'photo-night':"url('../../assets/photo-night-01.jpg')",
-        'photo-night-b':"url('../../assets/photo-night-09.png')",
+{
+  const dd = window.module.exports; delete window.module;
+  const ext = dd.theme.extend;
+  tailwind.config = {
+    theme: {
+      ...dd.theme,
+      extend: {
+        ...ext,
+        colors: { ...ext.colors, ink: '#000000' },          // bg-ink as well as text-ink
+        backgroundImage: {                                    // asset paths relative to this kit
+          ...ext.backgroundImage,
+          'tex-crossgrid': "url('../../assets/tex-crossgrid.png')",
+          'tex-flower':    "url('../../assets/tex-flower-duotone.png')",
+          'tex-halftone':  "url('../../assets/tex-halftone-portrait.png')",
+          'tex-ascii':     "url('../../assets/tex-ascii-01.png')",
+          'tex-ascii-b':   "url('../../assets/tex-ascii-04.png')",
+          'photo-night':   "url('../../assets/photo-night-01.jpg')",
+          'photo-night-b': "url('../../assets/photo-night-09.png')",
+        },
       },
     },
-  },
-};
+  };
+}
 </script>
 <style type="text/tailwindcss">
   @layer utilities {
@@ -80,11 +69,14 @@ tailwind.config = {
   }
 </style>
 <link id="gfont-Space-Grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../site/site.css">
+<script src="../../site/site.js" defer></script>
 </head>
 <body class="bg-soft text-white font-mono min-h-screen" style="background-color: rgb(22, 22, 22); font-family: &quot;Space Grotesk&quot;; font-size: 8px">
 
 <!-- top checker strip -->
-<div class="chk chk-strip w-full"></div>
+<dd-site-header section="system"><p class="dd-site-h">System</p><p class="sub">kit · tailwind config</p></dd-site-header>
 
 <div class="max-w-5xl mx-auto px-5 py-6">
 
@@ -314,6 +306,7 @@ tailwind.config = {
   </section>
 
 </div>
+<dd-site-footer><span class="cell"><a href="/system/">all kits</a></span></dd-site-footer>
   <script src="/nav-node.js" defer></script>
 </body>
 </html>

@@ -17,6 +17,9 @@
 
   if (window.__DIGIDELIC_NAV_NODE_MOUNTED__) return;
   window.__DIGIDELIC_NAV_NODE_MOUNTED__ = true;
+  // A page embedded in another (the System hub's live tiles, card renderers)
+  // never gets its own navigator — the outer page already has one.
+  try { if (window.self !== window.top) return; } catch (_) { return; }
 
   // Safe storage wrappers to prevent SecurityError in sandboxes/iframes
   function safeStorageGet(key, fallback) {
@@ -48,38 +51,45 @@
   // Navigation catalog of all digidelic tools, components, and kits
   const DESTINATIONS = [
     // Primary Hubs
-    { id: 'hub-tools', cat: 'tools', name: 'TOOLS RACK', desc: 'Generative instrument suite (13 builds)', path: '/tools/index.html', code: '0xTL' },
+    { id: 'hub-tools', cat: 'tools', name: 'TOOLS RACK', desc: 'Generative instrument suite (14 builds)', path: '/tools/index.html', code: '0xTL' },
     { id: 'hub-comps', cat: 'comps', name: 'COMPONENTS HUB', desc: 'Design system exports & demos', path: '/components/index.html', code: '0xCP' },
     { id: 'hub-pantry', cat: 'kits', name: 'PANTRY.EXE', desc: 'Desktop mission OS UI Kit demo', path: '/ui_kits/pantry/index.html', code: '0xOS' },
     { id: 'hub-digidelic', cat: 'kits', name: 'MISSION CONTROL', desc: 'Digidelic interactive node grid', path: '/ui_kits/digidelic/index.html', code: '0xMC' },
     { id: 'hub-tailwind', cat: 'kits', name: 'TAILWIND KIT', desc: 'Tailwind CDN UI system', path: '/ui_kits/digidelic-tailwind/index.html', code: '0xTW' },
 
-    // Generative Tools
-    { id: 'tool-patchwork', cat: 'tools', name: 'PATCHWORK GENERATOR', desc: 'Recursive patch grid parameter rack', path: '/tools/patchwork-generator/index.html', code: '0x01' },
-    { id: 'tool-cosmogram', cat: 'tools', name: 'COSMOGRAM GENERATOR', desc: 'Orbital diagram & glyph borders', path: '/tools/cosmogram-generator/index.html', code: '0x02' },
-    { id: 'tool-reaction', cat: 'tools', name: 'REACTION FIELD', desc: 'Gray-Scott 3D relief diffusion', path: '/tools/reaction-field/index.html', code: '0x03' },
-    { id: 'tool-glyph', cat: 'tools', name: 'GLYPH FOUNDRY', desc: 'Specimens of invented letterforms', path: '/tools/glyph-foundry/index.html', code: '0x04' },
-    { id: 'tool-colony', cat: 'tools', name: 'COLONY DISPLAY', desc: 'Dot-matrix life colonies & phosphor', path: '/tools/colony-display/index.html', code: '0x05' },
-    { id: 'tool-circuit', cat: 'tools', name: 'CIRCUIT MATRIX', desc: 'Acid circuit-patch layout generator', path: '/tools/circuit-matrix/index.html', code: '0x06' },
-    { id: 'tool-readout', cat: 'tools', name: 'TELEMETRY READOUT', desc: 'Stream analysis & signal monitors', path: '/tools/readout/index.html', code: '0x07' },
-    { id: 'tool-echo', cat: 'tools', name: 'PIXEL ECHO', desc: 'Temporal feedback & video dither', path: '/tools/pixel-echo/index.html', code: '0x08' },
-    { id: 'tool-knit', cat: 'tools', name: 'PIXEL KNIT', desc: 'Jacquard textile pattern generator', path: '/tools/pixel-knit/index.html', code: '0x09' },
-    { id: 'tool-scope', cat: 'tools', name: 'SIGNAL SCOPE', desc: 'Oscilloscope audio-visual harmonics', path: '/tools/signal-scope/index.html', code: '0x0A' },
-    { id: 'tool-tension', cat: 'tools', name: 'SURFACE TENSION', desc: 'Interactive fluid simulation', path: '/tools/surface-tension/index.html', code: '0x0B' },
-    { id: 'tool-culture', cat: 'tools', name: 'CULTURE DISH', desc: 'Petri dish bacterial colony growth', path: '/tools/culture/index.html', code: '0x0C' },
-    { id: 'tool-overprint', cat: 'tools', name: 'OVERPRINT RISOGRAPH', desc: 'CMYK ink duotone offset plate', path: '/tools/overprint/index.html', code: '0x0D' },
+    // Generative Tools — names and codes match tools/shared/digi-shell.js (npm run check enforces)
+    { id: 'tool-patchwork', cat: 'tools', name: 'PATCHWORK GENERATOR', desc: 'Recursive patch grid from a seed', path: '/tools/patchwork-generator/index.html', code: '0x01' },
+    { id: 'tool-cosmogram', cat: 'tools', name: 'COSMOGRAM GENERATOR', desc: 'Orbital diagrams & glyph borders', path: '/tools/cosmogram-generator/index.html', code: '0x02' },
+    { id: 'tool-glyph', cat: 'tools', name: 'GLYPH FOUNDRY', desc: 'Specimens of invented letterforms', path: '/tools/glyph-foundry/index.html', code: '0x03' },
+    { id: 'tool-reaction', cat: 'tools', name: 'DIFFUSION FIELD', desc: 'Gray-Scott reaction–diffusion', path: '/tools/reaction-field/index.html', code: '0x04' },
+    { id: 'tool-colony', cat: 'tools', name: 'COLONY DISPLAY', desc: 'Life colonies on a phosphor matrix', path: '/tools/colony-display/index.html', code: '0x05' },
+    { id: 'tool-scope', cat: 'tools', name: 'SIGNAL SCOPE', desc: 'Harmonograph you can hear', path: '/tools/signal-scope/index.html', code: '0x06' },
+    { id: 'tool-circuit', cat: 'tools', name: 'CIRCUIT MATRIX', desc: 'Self-routing LED panel', path: '/tools/circuit-matrix/index.html', code: '0x07' },
+    { id: 'tool-echo', cat: 'tools', name: 'PIXEL ECHO', desc: 'Chromatic echo compositor', path: '/tools/pixel-echo/index.html', code: '0x08' },
+    { id: 'tool-knit', cat: 'tools', name: 'PIXEL KNIT', desc: 'Video binarised into a knit grid', path: '/tools/pixel-knit/index.html', code: '0x09' },
+    { id: 'tool-tension', cat: 'tools', name: 'SURFACE TENSION', desc: 'Metaball pool that moves letters', path: '/tools/surface-tension/index.html', code: '0x0A' },
+    { id: 'tool-culture', cat: 'tools', name: 'CULTURE', desc: 'Differential growth studio', path: '/tools/culture/index.html', code: '0x0B' },
+    { id: 'tool-readout', cat: 'tools', name: 'READOUT', desc: 'Image → numeric character mosaic', path: '/tools/readout/index.html', code: '0x0C' },
+    { id: 'tool-overprint', cat: 'tools', name: 'OVERPRINT', desc: 'Riso press, eight plate engines', path: '/tools/overprint/index.html', code: '0x0D' },
+    { id: 'tool-bloom', cat: 'tools', name: 'PIXEL BLOOM', desc: 'Living field of pixel glyphs', path: '/tools/pixel-bloom/index.html', code: '0x0E' },
 
-    // Components
-    { id: 'comp-emblem', cat: 'comps', name: 'EMBLEM BADGES', desc: 'Graphic category rosettes & cosmograms', path: '/components/Emblem/Emblem.html', code: '0xEM' },
-    { id: 'comp-nodecard', cat: 'comps', name: 'NODECARD SPEC', desc: 'Node panels & tabular readouts', path: '/components/NodeCard/NodeCard.html', code: '0xNC' },
-    { id: 'comp-button', cat: 'comps', name: 'BUTTON SPEC', desc: 'Variants, sizes & flat textures', path: '/components/Button/Button.html', code: '0xBT' },
-    { id: 'comp-card', cat: 'comps', name: 'CARD SPEC', desc: 'Panel, raised, checker trim', path: '/components/Card/Card.html', code: '0xCD' },
-    { id: 'comp-field', cat: 'comps', name: 'FIELD SPEC', desc: 'Inputs, selects, checkboxes', path: '/components/Field/Field.html', code: '0xFD' },
-    { id: 'comp-badge', cat: 'comps', name: 'BADGE SPEC', desc: 'Status chips & coordinate tags', path: '/components/Badge/Badge.html', code: '0xBG' },
-    { id: 'comp-progress', cat: 'comps', name: 'PROGRESS SPEC', desc: 'Bars, segments & block ramps', path: '/components/Progress/Progress.html', code: '0xPG' },
+    // Components — codes match the components hub
+    { id: 'comp-badge', cat: 'comps', name: 'BADGE', desc: 'Status chips & seeded labels', path: '/components/Badge/Badge.html', code: '0xBG' },
+    { id: 'comp-emblem', cat: 'comps', name: 'EMBLEM', desc: 'Rosettes, armillaries, code emblems', path: '/components/Emblem/Emblem.html', code: '0xEM' },
+    { id: 'comp-button', cat: 'comps', name: 'BUTTON', desc: 'Variants, sizes & flat textures', path: '/components/Button/Button.html', code: '0xBT' },
+    { id: 'comp-card', cat: 'comps', name: 'CARD', desc: 'Panel, raised, checker trim', path: '/components/Card/Card.html', code: '0xCD' },
+    { id: 'comp-field', cat: 'comps', name: 'FIELD', desc: 'Inputs, selects, checkboxes', path: '/components/Field/Field.html', code: '0xFD' },
+    { id: 'comp-nodecard', cat: 'comps', name: 'NODECARD', desc: 'Node panels & tabular readouts', path: '/components/NodeCard/NodeCard.html', code: '0xNC' },
+    { id: 'comp-progress', cat: 'comps', name: 'PROGRESS', desc: 'Bars, segments & block ramps', path: '/components/Progress/Progress.html', code: '0xPG' },
+    { id: 'comp-nav', cat: 'comps', name: 'NAVIGATION', desc: 'Top bar, tabs, steppers, pagination', path: '/components/Nav/Nav.html', code: '0xNV' },
+    { id: 'comp-overlay', cat: 'comps', name: 'OVERLAY', desc: 'Modals, toasts, tooltips', path: '/components/Overlay/Overlay.html', code: '0xOV' },
+    { id: 'comp-menu', cat: 'comps', name: 'MENU', desc: 'Dropdowns & popovers', path: '/components/Menu/Menu.html', code: '0xMN' },
+    { id: 'comp-data', cat: 'comps', name: 'DATA DISPLAY', desc: 'Grid, metric tiles, inspectors', path: '/components/Data/Data.html', code: '0xDT' },
+    { id: 'comp-disclosure', cat: 'comps', name: 'DISCLOSURE', desc: 'Accordions & tree views', path: '/components/Disclosure/Disclosure.html', code: '0xDC' },
     { id: 'comp-chart', cat: 'comps', name: 'CHART & DATA VIZ', desc: 'Waterfall, cosmoradar, horizon, treemap', path: '/components/Chart/Chart.html', code: '0xVZ' },
 
     // Foundations & Docs
+    { id: 'hub-system', cat: 'docs', name: 'SYSTEM HUB', desc: 'Foundations, colour, type, brand, kits', path: '/system/index.html', code: '0xSY' },
     { id: 'fnd-motifs', cat: 'docs', name: 'MOTIFS & TEXTURES', desc: 'Stripes, checker, dither, ASCII', path: '/preview/brand-motifs.html', code: '0xMT' },
     { id: 'fnd-palette', cat: 'docs', name: 'COLOR PALETTE', desc: 'Cobalt hero + neon spectrum', path: '/preview/colors-palette.html', code: '0xPL' },
     { id: 'fnd-access', cat: 'docs', name: 'ACCESSIBILITY AUDIT', desc: 'Verified contrast pairings', path: '/preview/foundations-accessibility.html', code: '0xAA' },
@@ -101,14 +111,6 @@
     const p = window.location.pathname || '';
     const match = DESTINATIONS.find(d => isCurrentPath(d.path));
     if (match) return match;
-    if (p.includes('/patchwork-generator')) return { name: 'PATCHWORK', code: '0x01' };
-    if (p.includes('/cosmogram-generator')) return { name: 'COSMOGRAM', code: '0x02' };
-    if (p.includes('/reaction-field')) return { name: 'REACTION FIELD', code: '0x03' };
-    if (p.includes('/glyph-foundry')) return { name: 'GLYPH FOUNDRY', code: '0x04' };
-    if (p.includes('/colony-display')) return { name: 'COLONY DISPLAY', code: '0x05' };
-    if (p.includes('/circuit-matrix')) return { name: 'CIRCUIT MATRIX', code: '0x06' };
-    if (p.includes('/components/Chart')) return { name: 'CHART SPEC', code: '0xVZ' };
-    if (p.includes('/components/Emblem')) return { name: 'EMBLEM BADGE', code: '0xEM' };
     if (p.includes('/components')) return { name: 'COMPONENTS', code: '0xCP' };
     if (p.includes('/tools')) return { name: 'TOOLS RACK', code: '0xTL' };
     return { name: 'DIGIDELIC', code: '0xSYS' };
@@ -131,6 +133,7 @@
       '0x0B': { base: '#ff2d87', accent: '#ff9bc2', core: '#00d9ff' },
       '0x0C': { base: '#4653e8', accent: '#00d9ff', core: '#c6ff3a' },
       '0x0D': { base: '#ff2d87', accent: '#00d9ff', core: '#ff5a00' },
+      '0x0E': { base: '#22c96c', accent: '#ec2f76', core: '#fff' },
       '0xEM': { base: '#8cb498', accent: '#ff2d87', core: '#fff' },
       '0xTL': { base: '#ff5a00', accent: '#7bc5ff', core: '#fff' },
       '0xCP': { base: '#c6ff3a', accent: '#1f8b3c', core: '#ff2d87' },
@@ -971,10 +974,11 @@
             <div class="dd-nav-rack-chips">
               <a href="/tools/patchwork-generator/index.html" class="dd-nav-chip" title="Patchwork Generator">PATCH</a>
               <a href="/tools/cosmogram-generator/index.html" class="dd-nav-chip" title="Cosmogram Generator">COSMO</a>
-              <a href="/tools/reaction-field/index.html" class="dd-nav-chip" title="Reaction Field">REACT</a>
+              <a href="/tools/reaction-field/index.html" class="dd-nav-chip" title="Diffusion Field">DIFFUSE</a>
               <a href="/tools/glyph-foundry/index.html" class="dd-nav-chip" title="Glyph Foundry">GLYPH</a>
               <a href="/tools/colony-display/index.html" class="dd-nav-chip" title="Colony Display">COLONY</a>
               <a href="/tools/circuit-matrix/index.html" class="dd-nav-chip" title="Circuit Matrix">CIRCUIT</a>
+              <a href="/tools/pixel-bloom/index.html" class="dd-nav-chip" title="Pixel Bloom">BLOOM</a>
             </div>
           </div>
 

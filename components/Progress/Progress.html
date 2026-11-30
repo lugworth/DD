@@ -5,30 +5,38 @@
 <meta charset="UTF-8">
 <title>Progress</title>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
 <script src="/vendor/react.production.min.js"></script>
 <script>if (!window.React) document.write('<script src="https://unpkg.com/react@18/umd/react.production.min.js"><\\/script>');</script>
 <script src="/vendor/react-dom.production.min.js"></script>
 <script>if (!window.ReactDOM) document.write('<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\\/script>');</script>
 <script src="/_ds_bundle.js"></script>
 <style>
-body{margin:0;background:#000;color:#fff;font-family:'Geist Mono','Red Hat Mono',monospace;padding:34px 38px 46px}
-a{color:#eaff00}a:hover{color:#ff2d87}
-h1{font-family:'Space Grotesk',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:34px;margin:0 0 6px}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-mono);padding:34px 38px 46px}
+a{color:var(--lime)}a:hover{color:var(--pink)}
+h1{font-family:var(--font-display);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:34px;margin:0 0 6px}
 .sub{color:rgba(255,255,255,.55);font-size:12px;line-height:1.6;max-width:66ch;margin:0 0 30px}
 .lab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 0 12px}
 .sec{border-top:1px solid rgba(255,255,255,.22);padding-top:13px;margin-top:32px}
 .note{font-size:11px;line-height:1.7;color:rgba(255,255,255,.55);max-width:74ch;margin:0 0 14px}
-.night{background:#150a1c;padding:20px 22px;margin-top:14px}
-.cream{background:#e8e3d0;color:#0a0a0a;padding:20px 22px;margin-top:14px}
+.night{background:var(--night);padding:20px 22px;margin-top:14px}
+.cream{background:var(--cream);color:var(--cream-fg);padding:20px 22px;margin-top:14px}
 .cream .lab{color:rgba(10,10,10,.62)}
-.chk{height:7px;background-color:#ff6050;background-image:linear-gradient(45deg,#eaff00 25%,transparent 25%,transparent 75%,#eaff00 75%),linear-gradient(45deg,#eaff00 25%,transparent 25%,transparent 75%,#eaff00 75%);background-size:14px 14px;background-position:0 0,7px 7px;margin:0 0 26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px 30px}
 .stack{display:grid;gap:18px}
-code{color:#eaff00}
+code{color:var(--lime)}
+
+/* site chrome bleeds edge to edge across the page padding */
+dd-site-header{margin:-34px -38px 30px}
+dd-site-footer{margin:56px -38px -46px}
 </style>
 </head>
 <body>
-<div class="chk"></div>
+<dd-site-header section="components">
+  <p class="dd-site-h">Components</p>
+  <p class="sub">progress · 5 exports</p>
+</dd-site-header>
 <h1>Progress</h1>
 <p class="sub">Four forms, chosen by what the number actually is. A fraction gets a solid bar; a countable total gets discrete segments — fourteen of twenty nodes is not seventy percent. Breakdowns stack. Anything terminal-flavoured gets the block ramp, which is one of the three jobs ASCII is allowed to do.</p>
 <div id="root"></div>
@@ -112,6 +120,8 @@ function Demo() {
 }
 ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
 </script>
+<dd-site-footer><span class="cell"><a href="/components/">all components</a></span><span class="cell">source <a href="/components/Progress/Progress.jsx">Progress.jsx</a> · <a href="/components/Progress/Progress.d.ts">Progress.d.ts</a></span></dd-site-footer>
+
   <script src="/nav-node.js" defer></script>
 </body>
 </html>

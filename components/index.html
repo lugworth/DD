@@ -6,22 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>digidelic — components</title>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
 <script src="/vendor/react.production.min.js"></script>
 <script>if (!window.React) document.write('<script src="https://unpkg.com/react@18/umd/react.production.min.js"><\\/script>');</script>
 <script src="/vendor/react-dom.production.min.js"></script>
 <script>if (!window.ReactDOM) document.write('<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\\/script>');</script>
 <script src="/_ds_bundle.js"></script>
 <style>
-:root {
-  --grad-blue-pink: linear-gradient(90deg, #2d6cff 0%, #ff2d87 100%);
-  --grad-blue-pink-135: linear-gradient(135deg, #2d6cff 0%, #a82fff 50%, #ff2d87 100%);
-}
+:root { --grad-blue-pink-135: var(--grad-blue-pink-diag); }
 body {
   margin: 0;
-  background: #050505;
-  color: #fff;
-  font-family: 'Geist Mono', 'Red Hat Mono', monospace;
-  padding: 34px 38px 46px;
+  background: var(--black);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  padding: 0;
   position: relative;
   min-height: 100vh;
   box-sizing: border-box;
@@ -43,6 +42,7 @@ body {
   z-index: 1;
   max-width: 1320px;
   margin: 0 auto;
+  padding: 28px 38px 46px;
 }
 a {
   color: #00d9ff;
@@ -73,21 +73,6 @@ h1 em {
   max-width: 64ch;
   margin: 0 0 24px;
 }
-.chk {
-  height: 7px;
-  background-color: #ff6050;
-  background-image: linear-gradient(45deg, #2d6cff 25%, transparent 25%, transparent 75%, #2d6cff 75%),
-                    linear-gradient(45deg, #2d6cff 25%, transparent 25%, transparent 75%, #2d6cff 75%);
-  background-size: 14px 14px;
-  background-position: 0 0, 7px 7px;
-  margin: 0 0 0;
-}
-.chk-accent {
-  height: 2px;
-  background: var(--grad-blue-pink);
-  margin: 0 0 24px;
-}
-
 /* Static fallback & React card styling */
 .comp-grid {
   display: grid;
@@ -144,7 +129,7 @@ h1 em {
   width: 100%;
 }
 .comp-card-code {
-  color: var(--card-accent, #2d6cff);
+  color: var(--card-ink, var(--card-accent, #2d6cff));
   font-weight: 700;
   font-size: 9px;
   letter-spacing: 0.12em;
@@ -183,7 +168,7 @@ h1 em {
   font-size: 9.5px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--card-accent, #2d6cff);
+  color: var(--card-ink, var(--card-accent, #2d6cff));
   font-weight: 700;
   margin-top: auto;
   padding-top: 8px;
@@ -233,11 +218,12 @@ code { color: #00d9ff; }
 </head>
 <body>
 <div class="ambient-ascii" aria-hidden="true"></div>
+<dd-site-header section="components">
+  <h1>Components</h1>
+  <p class="sub">react source + demo pages · 13 files · 50 exports</p>
+</dd-site-header>
 <div class="page-content">
-  <div class="chk"></div>
-  <div class="chk-accent"></div>
-  <h1>Components <em>// Spec</em></h1>
-  <p class="sub">Thirteen source files, fifty exports. Each card opens that component's own demo page — every variant, surface and state, standalone.</p>
+  <p class="sub">Each card opens that component's own demo page — every variant, surface and state, standalone. The same components render the spec cards under System.</p>
 
   <div id="root">
     <!-- Resilient zero-flash static card grid matching the live design system -->
@@ -363,7 +349,7 @@ code { color: #00d9ff; }
       </a>
 
       <!-- Overlay -->
-      <a href="/components/Overlay/Overlay.html" class="comp-card" id="card-Overlay" style="--card-accent: #4653e8;">
+      <a href="/components/Overlay/Overlay.html" class="comp-card" id="card-Overlay" style="--card-accent: #4653e8; --card-ink: var(--white-soft);">
         <div class="comp-card-strip" aria-hidden="true"></div>
         <div class="comp-card-body">
           <div class="comp-card-lab">
@@ -378,7 +364,7 @@ code { color: #00d9ff; }
       </a>
 
       <!-- Menu -->
-      <a href="/components/Menu/Menu.html" class="comp-card" id="card-Menu" style="--card-accent: #8a3fb0;">
+      <a href="/components/Menu/Menu.html" class="comp-card" id="card-Menu" style="--card-accent: #8a3fb0; --card-ink: var(--white-soft);">
         <div class="comp-card-strip" aria-hidden="true"></div>
         <div class="comp-card-body">
           <div class="comp-card-lab">
@@ -393,7 +379,7 @@ code { color: #00d9ff; }
       </a>
 
       <!-- Data -->
-      <a href="/components/Data/Data.html" class="comp-card" id="card-Data" style="--card-accent: #03888c;">
+      <a href="/components/Data/Data.html" class="comp-card" id="card-Data" style="--card-accent: #ff5a00;">
         <div class="comp-card-strip" aria-hidden="true"></div>
         <div class="comp-card-body">
           <div class="comp-card-lab">
@@ -408,7 +394,7 @@ code { color: #00d9ff; }
       </a>
 
       <!-- Disclosure -->
-      <a href="/components/Disclosure/Disclosure.html" class="comp-card" id="card-Disclosure" style="--card-accent: #0008ff;">
+      <a href="/components/Disclosure/Disclosure.html" class="comp-card" id="card-Disclosure" style="--card-accent: #ff2d87;">
         <div class="comp-card-strip" aria-hidden="true"></div>
         <div class="comp-card-body">
           <div class="comp-card-lab">
@@ -453,10 +439,15 @@ code { color: #00d9ff; }
     { slug: 'Nav', code: '0xNV', ramp: 'coral', hex: '#ff6050', blurb: 'Top bar, side rails, segmented tabs, breadcrumb trails, steppers and pagination.', exports: ['TopBar', 'NavItem', 'Tabs', 'Breadcrumbs', 'Stepper', 'Pagination'] },
     { slug: 'Overlay', code: '0xOV', ramp: 'indigo', hex: '#4653e8', blurb: 'Modal dialogs, elevated toast alert stacks and directional tooltips.', exports: ['Modal', 'Toast', 'Tooltip'] },
     { slug: 'Menu', code: '0xMN', ramp: 'violet', hex: '#8a3fb0', blurb: 'Action dropdowns and popover callouts.', exports: ['DropdownMenu', 'Popover'] },
-    { slug: 'Data', code: '0xDT', ramp: 'teal', hex: '#03888c', blurb: 'Tabular data grid, telemetry HUD metric tiles, key-value inspectors and status avatars.', exports: ['DataGrid', 'MetricTile', 'KeyValueList', 'Avatar', 'EmptyState'] },
-    { slug: 'Disclosure', code: '0xDC', ramp: 'electric', hex: '#0008ff', blurb: 'Multi-panel accordions and hierarchical tree views.', exports: ['Accordion', 'TreeView'] },
+    { slug: 'Data', code: '0xDT', ramp: 'orange', hex: '#ff5a00', blurb: 'Tabular data grid, telemetry HUD metric tiles, key-value inspectors and status avatars.', exports: ['DataGrid', 'MetricTile', 'KeyValueList', 'Avatar', 'EmptyState'] },
+    { slug: 'Disclosure', code: '0xDC', ramp: 'pink', hex: '#ff2d87', blurb: 'Multi-panel accordions and hierarchical tree views.', exports: ['Accordion', 'TreeView'] },
     { slug: 'Chart', code: '0xVZ', ramp: 'cyan', hex: '#00d9ff', blurb: 'Waterfall spectrograms, phase-space cosmoradars, braided horizon scopes, and hatched sector treemaps.', exports: ['WaterfallSpectrogram', 'CosmoRadar', 'BraidedHorizon', 'SectorTreemap', 'SignalFluxChord', 'AsciiSparkline', 'RadialTachometer'] },
   ];
+
+  // accent as text only when it clears 4.5:1 on the card ground
+  const lin = c => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  const readable = hex => { const [r, g, b] = [1, 3, 5].map(i => lin(parseInt(hex.substr(i, 2), 16))); return (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05) / 0.0569 >= 4.5; };
+  const ink = hex => readable(hex) ? hex : 'var(--white-soft)';
 
   function openComponent(slug) {
     window.location.href = '/components/' + slug + '/' + slug + '.html';
@@ -477,7 +468,7 @@ code { color: #00d9ff; }
               id: 'card-' + c.slug,
               label: h('span', { className: 'comp-card-lab' },
                 h('span', null, 'COMPONENT'),
-                h('span', { className: 'comp-card-code', style: { color: c.hex, borderColor: c.hex } }, c.code)
+                h('span', { className: 'comp-card-code', style: { color: ink(c.hex), borderColor: c.hex } }, c.code)
               ),
               title: c.slug,
               interactive: true,
@@ -492,7 +483,7 @@ code { color: #00d9ff; }
             },
               h('p', { className: 'p' }, c.blurb),
               h('p', { className: 'exports' }, c.exports.map((e, i) => h(Fragment, { key: e }, i > 0 ? ' · ' : '', h('b', null, e)))),
-              h('div', { className: 'go', style: { color: c.hex } }, 'view ' + c.slug + ' →')
+              h('div', { className: 'go', style: { color: ink(c.hex) } }, 'view ' + c.slug + ' →')
             ))
           );
         }
@@ -508,6 +499,7 @@ code { color: #00d9ff; }
   }
 })();
 </script>
+<dd-site-footer><span class="cell">index <b>13</b> components</span></dd-site-footer>
 <script src="/nav-node.js" defer></script>
 </body>
 </html>
