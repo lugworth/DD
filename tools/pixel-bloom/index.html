@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Tools" name="Pixel Bloom" subtitle="Living field of pixel glyphs — regions drift, palettes swap, streaks glitch" viewport="1280x720" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>digidelic — pixel bloom</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../shared/digi-shell.css">
+<link rel="stylesheet" href="../shared/rack.css">
+<style>
+/* Pixel Bloom's rack accent follows whichever palette is on screen (set from JS);
+   --accent-text is the same colour when it clears 4.5:1 on black, white-soft when not. */
+:root{ --accent:#22c96c; --accent-text:#22c96c; }
+
+header{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--border);background:var(--black);flex:none}
+.brand{display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid var(--border)}
+.brand .mark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
+.title-block h1{font-family:var(--font-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;line-height:1}
+.head-coords{margin-left:auto;display:flex;align-items:center;gap:20px;padding:0 20px;color:var(--white-dim);font-size:10px;letter-spacing:.18em}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
+
+/* ── STAGE: the field runs edge to edge, nothing drawn over it ── */
+.stage{flex:1;min-width:0;position:relative;background:var(--black);overflow:hidden}
+canvas#art{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.stage .corner{z-index:2;background:rgba(0,0,0,.72);padding:2px 6px}
+.stage:fullscreen{width:100%;height:100%}
+.stage .exit{position:absolute;top:12px;right:12px;z-index:3;display:none;background:var(--black)}
+body.focus .stage{position:fixed;inset:0;z-index:15}
+body.focus .stage .exit,.stage:fullscreen .exit{display:inline-flex;align-items:center}
+
+/* ── RACK ── */
+.rack{width:352px;flex:none;border-left:1px solid var(--border);background:var(--black);display:flex;flex-direction:column;min-height:0}
+.sect-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sect-head h2{font-family:var(--font-display);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.2em}
+.sect-note{color:var(--white-dim);font-size:9px;letter-spacing:.1em;margin-top:8px;line-height:1.7}
+
+button{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;color:var(--white);border:1px solid var(--border-hi);
+  height:36px;padding:0 14px;cursor:pointer;
+  transition:color var(--d-fast) var(--e-snap),background var(--d-fast) var(--e-snap),border-color var(--d-fast) var(--e-snap);
+}
+button:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+button.primary{background:var(--accent);color:var(--black);border-color:var(--accent);font-weight:600}
+button.primary:hover{background:var(--white);border-color:var(--white)}
+
+.seed-row{display:flex;gap:8px}
+.seed-read{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--border);padding:0 12px;height:36px;background:var(--black-panel)}
+.seed-read label{color:var(--white-dim);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.seed-read input{flex:1;min-width:0;height:100%;background:transparent;border:0;color:var(--cyan);font:12px var(--font-mono);letter-spacing:.08em;text-align:right;font-variant-numeric:tabular-nums}
+.seed-read input:focus{outline:none}
+.seed-read:focus-within{border-color:var(--focus-ring)}
+
+.param .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.param .lab .val{font-size:11px;color:var(--accent-text);letter-spacing:.06em;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.param.dim{opacity:.4}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-5px;background:var(--white);border:0}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{background:var(--accent)}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p))}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--white);border:0;border-radius:0}
+input[type=range]:hover::-moz-range-thumb{background:var(--accent)}
+
+.seg{display:flex;border:1px solid var(--border-hi);margin-bottom:12px}
+.seg button{flex:1;border:0;border-right:1px solid var(--border);height:32px;font-size:10px;letter-spacing:.16em;padding:0 6px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--black);font-weight:600}
+.seg.wrap{flex-wrap:wrap;border-right:0;border-bottom:0}
+.seg.wrap button{flex:1 1 33.33%;border-right:1px solid var(--border);border-bottom:1px solid var(--border-hi)}
+
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-bottom:14px}
+.swatches label{display:grid;gap:5px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--white-dim)}
+input[type=color]{width:100%;height:32px;padding:3px;border:1px solid var(--border-hi);background:var(--black-panel);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:0}
+input[type=color]::-moz-color-swatch{border:0;border-radius:0}
+
+.glyphs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.glyph{height:auto;display:grid;justify-items:center;gap:4px;padding:7px 2px 6px;font-size:9px;letter-spacing:.12em;color:var(--white-dim)}
+.glyph canvas{width:28px;height:28px;image-rendering:pixelated}
+.glyph[aria-pressed="true"]{border-color:var(--accent);color:var(--white)}
+.glyph[aria-pressed="false"] canvas{opacity:.3}
+.glyph:hover{background:var(--black-raised);color:var(--white);border-color:var(--white)}
+
+textarea{width:100%;min-height:96px;background:var(--black-panel);border:1px solid var(--border);color:var(--white-soft);font:11px/1.5 var(--font-mono);letter-spacing:.04em;padding:8px 10px;resize:vertical;word-break:break-all}
+.row-btns{display:flex;gap:8px;margin-top:8px}
+.row-btns button{flex:1}
+.msg{min-height:16px;color:var(--white-dim);font-size:9px;letter-spacing:.12em;margin-top:8px}
+
+.actions{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;padding:16px 18px;border-top:1px solid var(--border);background:var(--black)}
+.actions button{height:42px;padding:0 8px}
+footer .cell b{color:var(--white-soft);font-weight:400}
+
+@media (max-width:860px){
+  body{overflow:auto}
+  main{flex-direction:column}
+  .rack{width:100%;border-left:0;border-top:1px solid var(--border)}
+  .stage{height:min(64dvh,780px);min-height:320px;flex:none}
+  .head-coords span:not(.live){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="mark">digi<em>delic</em></span></div>
+    <div class="title-block">
+      <h1>Pixel Bloom</h1>
+      <div class="sub">living glyph field · palette swap · glitch streaks</div>
+    </div>
+    <div class="head-coords">
+      <span>A1.2</span><span>X.0E</span><span id="hdGrid">—</span><span class="live">live</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage" id="stage">
+      <canvas id="art" role="img" aria-label="Animated generative field of pixel glyphs"></canvas>
+      <span class="corner tl">FIELD ▶ OUT</span>
+      <span class="corner tr" id="cornerMode">ALT</span>
+      <span class="corner bl" id="cornerSeed">seed —</span>
+      <span class="corner br" id="cornerGrid">— × —</span>
+      <button class="exit" id="exit" type="button">× Exit full screen</button>
+    </div>
+
+    <aside class="rack" aria-label="Parameter rack">
+      <div class="rack-scroll">
+        <div class="sect">
+          <div class="sect-head"><h2>Seed</h2><span class="coord">S.00</span></div>
+          <div class="seed-row">
+            <div class="seed-read"><label for="seed">seed</label><input type="number" id="seed" inputmode="numeric"></div>
+            <button id="shuffle" type="button" title="new seed (space)">⟳ Reseed</button>
+          </div>
+          <div class="seg wrap" id="presets" role="group" aria-label="Presets" style="margin-top:12px;margin-bottom:0"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Shape</h2><span class="coord">S.01</span></div>
+          <div id="g-shape"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Motion</h2><span class="coord">S.02</span></div>
+          <div id="g-motion"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Colour</h2><span class="coord">S.03</span></div>
+          <div class="seg" role="group" aria-label="Palette mode">
+            <button type="button" data-mode="a">A only</button><button type="button" data-mode="alt">Alternate</button><button type="button" data-mode="b">B only</button>
+          </div>
+          <div class="swatches">
+            <label>Palette A<input type="color" id="c-colA"></label>
+            <label>Palette B<input type="color" id="c-colB"></label>
+            <label>Voids<input type="color" id="c-voidc"></label>
+            <label>Accent 1<input type="color" id="c-acc1"></label>
+            <label>Accent 2<input type="color" id="c-acc2"></label>
+            <label>Accent 3<input type="color" id="c-acc3"></label>
+          </div>
+          <div id="g-colour"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Glyphs</h2><span class="coord">S.04</span></div>
+          <div class="glyphs" id="glyphs"></div>
+          <div class="sect-note">Tap a tile shape to switch it on or off — regions pick from the ones that are on.</div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Glitch</h2><span class="coord">S.05</span></div>
+          <div id="g-glitch"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Settings</h2><span class="coord">S.06</span></div>
+          <label for="code" class="sect-note" style="display:block;margin:0 0 8px">Settings code — copy it to keep a look, or paste one and apply.</label>
+          <textarea id="code" spellcheck="false"></textarea>
+          <div class="row-btns">
+            <button id="copy" type="button">Copy code</button>
+            <button id="apply" type="button">Apply</button>
+            <button id="link" type="button">Copy link</button>
+          </div>
+          <div class="row-btns"><button id="reset" type="button">Reset all</button></div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="sect-note">keys · space new seed · p play/pause · e export png · f full screen · esc exit</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="play" type="button"></button>
+        <button id="export" type="button" title="export PNG (e)">▣ PNG</button>
+        <button id="full" type="button" title="full screen (f)">⛶ Full</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="cell">sys <b>pixelbloom v1.0</b></div>
+    <div class="cell">grid <b id="statGrid">—</b></div>
+    <div class="cell">rate <b id="statFps">—</b></div>
+    <div class="cell fill" id="statLine" aria-live="polite">field online · awaiting input_</div>
+  </footer>
+</div>
+
+<script>
+'use strict';
+{
+const $=id=>document.getElementById(id), root=document.documentElement;
+const cv=$('art'),ctx=cv.getContext('2d'),stage=$('stage');
+const KEY='pixel-bloom-v1';
+
+/* ═══════════════════ GLYPH SHAPES (unit box) ═══════════════════ */
+const grid=(n,fn)=>{const a=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(fn(i,j))a.push([i/n,j/n,1/n,1/n]);return a};
+const GL=[
+  ['Solid',[[0,0,1,1]]],
+  ['Bars',[[0,0,.26,1],[.37,0,.26,1],[.74,0,.26,1]]],
+  ['Rows',[[0,0,1,.26],[0,.37,1,.26],[0,.74,1,.26]]],
+  ['Quad',[[0,0,.43,.43],[.57,0,.43,.43],[0,.57,.43,.43],[.57,.57,.43,.43]]],
+  ['Rise',grid(4,(i,j)=>(i+j)%4<2)],
+  ['Fall',grid(4,(i,j)=>(i-j+4)%4<2)],
+  ['Dot',[[.28,.28,.44,.44]]],
+  ['Check',grid(3,(i,j)=>(i+j)%2==0)],
+  ['Frame',[[0,0,1,.24],[0,.76,1,.24],[0,0,.24,1],[.76,0,.24,1]]],
+  ['Half',[[0,0,1,.46]]]
+];
+
+/* ═══════════════════ PARAMETERS ═══════════════════ */
+const DEF={seed:2401,cell:innerWidth>=900?8:5,gap:20,scale:42,warp:60,big:18,speed:35,fps:18,churn:18,mode:'alt',period:4,spread:35,mix:10,voids:18,accent:14,shades:60,glitch:22,slen:16,
+  colA:'#22c96c',colB:'#ec2f76',voidc:'#040405',acc1:'#e8d64a',acc2:'#6b4cf2',acc3:'#f3f1e8',glyphs:'1111111111'};
+const SL={
+  shape:[['cell','Cell size',3,28,1,'px'],['gap','Grout',0,45,1,'%'],['scale','Region size',0,100,1,''],['warp','Warp',0,100,1,''],['big','Big tiles',0,100,1,'%']],
+  motion:[['speed','Speed',0,100,1,''],['fps','Frame rate',4,60,1,'fps'],['churn','Sparkle',0,100,1,'']],
+  colour:[['period','Switch every',1,20,.5,'s'],['spread','Transition',0,100,1,'%'],['mix','Cross patches',0,100,1,'%'],['voids','Black voids',0,100,1,'%'],['accent','Accents',0,100,1,'%'],['shades','Shade range',0,100,1,'%']],
+  glitch:[['glitch','Streaks',0,100,1,''],['slen','Streak length',2,60,1,' cells']]
+};
+const RANGE={};for(const g in SL)for(const s of SL[g])RANGE[s[0]]=s;
+const COLS=['colA','colB','voidc','acc1','acc2','acc3'];
+const PRESETS={
+  Bloom:{},
+  Drift:{speed:12,warp:85,churn:4,glitch:0,scale:32,big:40,period:9,spread:85,fps:30},
+  Static:{speed:72,churn:62,glitch:75,slen:30,fps:24,voids:38,cell:5},
+  Coarse:{cell:16,big:45,gap:28,scale:62},
+  Ember:{colA:'#ff5a1f',colB:'#2f5bff',acc1:'#ffe14d',acc2:'#00d1c1',mix:20},
+  Ghost:{colA:'#d9dde3',colB:'#7d8794',acc1:'#ff3b3b',acc2:'#3b7bff',acc3:'#ffffff',accent:10,voids:40,shades:80}
+};
+function clean(o){
+  const p={...DEF};
+  for(const k in DEF){
+    const v=o?.[k];if(v==null)continue;
+    if(RANGE[k]||k==='seed'){const n=+v;if(!Number.isFinite(n))continue;p[k]=k==='seed'?Math.abs(Math.round(n))%1e9:Math.min(RANGE[k][3],Math.max(RANGE[k][2],n))}
+    else if(COLS.includes(k)){if(/^#[0-9a-f]{6}$/i.test(v))p[k]=v.toLowerCase()}
+    else if(k==='mode'){if(['a','alt','b'].includes(v))p[k]=v}
+    else if(k==='glyphs'){if(/^[01]{10}$/.test(v)&&v.includes('1'))p[k]=v}
+  }
+  return p;
+}
+/* permalink (#…) wins over the last session; both are validated by clean() */
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+let P;
+try{P=location.hash.length>1?clean(JSON.parse(unb64(location.hash.slice(1)))):clean(JSON.parse(localStorage.getItem(KEY)||'{}'))}
+catch(e){P={...DEF}}
+let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}},300)};
+
+/* ═══════════════════ SEEDED VALUE NOISE ═══════════════════ */
+const perm=new Uint8Array(512),val=new Float32Array(256);let seedH=0;
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function reseed(){
+  const r=mulberry(P.seed+1),p=[...Array(256).keys()];
+  for(let i=255;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+  for(let i=0;i<512;i++)perm[i]=p[i&255];for(let i=0;i<256;i++)val[i]=r();
+  seedH=Math.imul(P.seed,2654435761)|0;
+  $('cornerSeed').textContent='seed '+P.seed;
+}
+function vn(x,y,z){
+  const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);let u=x-X,v=y-Y,w=z-Z;
+  u=u*u*(3-2*u);v=v*v*(3-2*v);w=w*w*(3-2*w);
+  const h=(i,j,k)=>val[perm[(perm[(perm[(X+i)&255]+Y+j)&255]+Z+k)&255]];
+  const a=h(0,0,0),b=h(1,0,0),c=h(0,1,0),d=h(1,1,0),e=h(0,0,1),f=h(1,0,1),g=h(0,1,1),q=h(1,1,1);
+  const m0=a+(b-a)*u,m1=c+(d-c)*u,m2=e+(f-e)*u,m3=g+(q-g)*u,n0=m0+(m1-m0)*v,n1=m2+(m3-m2)*v;
+  return n0+(n1-n0)*w;
+}
+const fbm=(x,y,z)=>vn(x,y,z)*.62+vn(x*2.03+17,y*2.03+9,z*1.3+5)*.38;
+/* flatten noise to roughly uniform 0–1 so sliders behave like real percentages */
+const Q=[0,.05,.1,.2,.3,.4,.5,.6,.7,.8,.9,.95,1];
+function lut(qv){const L=new Float32Array(257);for(let i=0;i<=256;i++){const v=i/256;let k=1;while(k<qv.length-1&&qv[k]<v)k++;L[i]=Math.min(1,Math.max(0,Q[k-1]+(Q[k]-Q[k-1])*(v-qv[k-1])/(qv[k]-qv[k-1])))}return L}
+const UV=lut([0,.187,.249,.332,.395,.449,.5,.551,.604,.663,.735,.789,1]),UF=lut([0,.275,.321,.381,.425,.463,.499,.534,.572,.614,.67,.713,1]);
+const uv=v=>UV[(v*256)|0],uf=v=>UF[(v*256)|0],fr=v=>v-Math.floor(v);
+const hash=(a,b,c)=>{let h=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263)+Math.imul(c|0,1274126177))^seedH;h=Math.imul(h^h>>>13,1103515245);return((h^h>>>16)>>>0)/4294967296};
+
+/* ═══════════════════ TILE ATLAS — every glyph × every colour ═══════════════════ */
+const atlas=document.createElement('canvas'),actx=atlas.getContext('2d');
+let S=8,dpr=1,dirty=true,needDraw=true;
+function hsl(hex){const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+  let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+const css=(h,s,l)=>`hsl(${h.toFixed(1)} ${(Math.min(1,s)*100).toFixed(1)}% ${(Math.min(1,l)*100).toFixed(1)}%)`;
+function shadesOf(hex){const[h,s,l]=hsl(hex),a=P.shades/100;
+  return[css(h,s,l*(1-.62*a)),css(h,s,l*(1-.32*a)),css(h,s,l),css(h,s*.95,l+(1-l)*.3*a),css(h,s*.6,l+(1-l)*.66*a)]}
+function drawGlyph(c2,rects,x,y,I){for(const[a,b,w,h]of rects){const x0=Math.round(a*I),y0=Math.round(b*I),x1=Math.round((a+w)*I),y1=Math.round((b+h)*I);c2.fillRect(x+x0,y+y0,Math.max(1,x1-x0),Math.max(1,y1-y0))}}
+function buildAtlas(){
+  S=Math.max(2,Math.round(P.cell*dpr));
+  const colors=[...shadesOf(P.colA),...shadesOf(P.colB),P.acc1,P.acc2,P.acc3];
+  atlas.width=GL.length*S;atlas.height=colors.length*S;
+  actx.fillStyle=P.voidc;actx.fillRect(0,0,atlas.width,atlas.height);
+  const g=Math.min(S-1,Math.round(S*P.gap/100)),I=S-g,o=Math.floor(g/2);
+  colors.forEach((col,ci)=>{actx.fillStyle=col;GL.forEach(([,rs],gi)=>drawGlyph(actx,rs,gi*S+o,ci*S+o,I))});
+  dirty=false;lastCur=-1;
+}
+
+/* the rack accent follows the palette on screen; text only uses it when it reads */
+function lum(hex){return[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((s,c,i)=>s+c*[.2126,.7152,.0722][i],0)}
+function setAccent(hex){root.style.setProperty('--accent',hex);root.style.setProperty('--accent-text',(lum(hex)+.05)/.05>=4.5?hex:'var(--white-soft)')}
+
+/* ═══════════════════ THE FIELD ═══════════════════ */
+const SH=[0,1,1,2,2,2,2,3,3,4];
+let T=0,Z=0,tick=0,cols=0,rows=0,mask=new Uint8Array(0),streaks=[],lastCur=-1;
+function render(){
+  if(dirty)buildAtlas();
+  const W=cv.width,H=cv.height;cols=Math.ceil(W/S);rows=Math.ceil(H/S);
+  if(mask.length<cols*rows)mask=new Uint8Array(cols*rows);else mask.fill(0,0,cols*rows);
+  ctx.imageSmoothingEnabled=false;ctx.fillStyle=P.voidc;ctx.fillRect(0,0,W,H);
+  const f=.34*Math.pow(.1,P.scale/100),wa=P.warp/100*2.4,en=[];
+  for(let i=0;i<GL.length;i++)if(P.glyphs[i]==='1')en.push(i);
+  let cur=0,prev=0,prog=1,k=0;
+  if(P.mode==='b')cur=prev=1;
+  else if(P.mode==='alt'){k=Math.floor(T/P.period);cur=k%2;prev=1-cur;const d=P.spread/100*P.period*.7;prog=d<=0?1:Math.min(1,(T-k*P.period)/d)}
+  if(cur!==lastCur){lastCur=cur;setAccent(cur?P.colB:P.colA)}
+  const vT=P.voids/100*.62,aT=1-P.accent/100*.28,mT=1-P.mix/100*.45,bT=1-P.big/100*.55,ch=(P.churn/100)**2*.25;
+  const style=(c,r)=>{
+    const x=c*f,y=r*f;
+    const X=x+(vn(x*.45+31.7,y*.45+7.1,Z*.5)-.5)*wa,Y=y+(vn(x*.45+3.3,y*.45+51.9,Z*.5+3)-.5)*wa;
+    if(uf(fbm(X*1.5+101,Y*1.5+13,Z*.8))+(hash(c,r,7)-.5)*.06<vT)return -1;
+    let pal=cur;
+    if(prog<1&&uv(vn(c*.06+5,r*.06+9,k*7.3))*.85+hash(c,r,k)*.15>prog)pal=prev;
+    if(uv(vn(X*1.1+57,Y*1.1+23,Z*.9))>mT)pal=1-pal;
+    let gi=en[Math.min(en.length-1,(fr(uv(vn(X*.8,Y*.8,Z))*1.35+.13)*en.length)|0)];
+    let ci=pal*5+SH[(fr(uv(vn(X*1.3+11,Y*1.3+3,Z*1.1+9))*1.6)*SH.length)|0];
+    if(uv(vn(X*2.7+70,Y*2.7+40,Z*1.4+20))>aT)ci=10+Math.min(2,(uv(vn(X*.4+300,Y*.4,Z*.3))*3)|0);
+    if(ch&&hash(c,r,tick)<ch){gi=en[(hash(r,c,tick+7)*en.length)|0];ci=pal*5+((hash(c+3,r,tick)*5)|0)}
+    return ci*16+gi;
+  };
+  if(P.big>0)for(let r=0;r<rows;r+=2)for(let c=0;c<cols;c+=2){
+    if(uv(vn(c*f*.8+200,r*f*.8+77,Z*.6))<bT)continue;
+    mask[r*cols+c]=1;if(c+1<cols)mask[r*cols+c+1]=1;if(r+1<rows){mask[(r+1)*cols+c]=1;if(c+1<cols)mask[(r+1)*cols+c+1]=1}
+    const s=style(c+.5,r+.5);if(s>=0)ctx.drawImage(atlas,(s&15)*S,(s>>4)*S,S,S,c*S,r*S,2*S,2*S);
+  }
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    if(mask[r*cols+c])continue;const s=style(c,r);
+    if(s>=0)ctx.drawImage(atlas,(s&15)*S,(s>>4)*S,S,S,c*S,r*S,S,S);
+  }
+  /* glitch streaks: short traces that grow across the grid, then fade out */
+  if(Math.random()<P.glitch/100*.4&&streaks.length<80)streaks.push({c:(Math.random()*cols)|0,r:(Math.random()*rows)|0,h:Math.random()<.5,d:Math.random()<.5?1:-1,n:1,
+    max:2+((Math.random()*P.slen)|0),life:6+((Math.random()*26)|0),ci:Math.random()<.45?12:10+((Math.random()*3)|0),gi:Math.random()<.55?0:6});
+  streaks=streaks.filter(s=>s.life-->0);
+  for(const s of streaks){if(s.n<s.max)s.n=Math.min(s.max,s.n+1+((Math.random()*2)|0));
+    for(let i=0;i<s.n;i++)ctx.drawImage(atlas,s.gi*S,s.ci*S,S,S,(s.h?s.c+i*s.d:s.c)*S,(s.h?s.r:s.r+i*s.d)*S,S,S)}
+  const g=cols+' × '+rows;$('cornerGrid').textContent=g;$('statGrid').textContent=g;$('hdGrid').textContent=g;
+}
+
+/* ═══════════════════ LOOP ═══════════════════ */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing=!reduce,last=0,frames=0,fpsT=0;
+function loop(now){
+  requestAnimationFrame(loop);
+  if(!playing){last=now;if(needDraw){render();needDraw=false;showStat()}return}
+  if(now-last<1000/P.fps-3)return;
+  const dt=Math.min(.25,(now-last)/1000);last=now;
+  T+=dt;Z+=dt*(.03+P.speed/100*1.2);tick++;render();needDraw=false;frames++;
+  if(now-fpsT>1000){showStat(Math.round(frames*1000/(now-fpsT)));frames=0;fpsT=now}
+}
+function showStat(fps){
+  $('statFps').textContent=playing?(fps??P.fps)+' fps':'paused';
+  $('statLine').textContent=playing?'field live · '+({a:'palette a',alt:'alternating palettes',b:'palette b'})[P.mode]+'_'
+    :(reduce&&!T?'paused for reduced motion · press play to start_':'field paused_');
+}
+function setPlay(v){playing=v;$('play').textContent=v?'❚❚ Pause':'▶ Play';needDraw=true;showStat()}
+new ResizeObserver(()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(stage.clientWidth*dpr));cv.height=Math.max(1,Math.round(stage.clientHeight*dpr));dirty=true;needDraw=true}).observe(stage);
+
+/* ═══════════════════ RACK CONTROLS ═══════════════════ */
+const fmt=(v,u)=>(Number.isInteger(v)?v:v.toFixed(1))+u;
+for(const g in SL)$('g-'+g).innerHTML=SL[g].map(([k,l,mn,mx,st])=>
+  `<div class="param" id="r-${k}"><div class="lab"><span class="name" id="${k}-lab">${l}</span><span class="val" id="o-${k}"></span></div>`+
+  `<input aria-labelledby="${k}-lab" type="range" id="s-${k}" min="${mn}" max="${mx}" step="${st}"></div>`).join('');
+$('presets').innerHTML=Object.keys(PRESETS).map(n=>`<button type="button" data-preset="${n}" aria-pressed="false">${n}</button>`).join('');
+$('glyphs').innerHTML=GL.map(([n],i)=>`<button class="glyph" type="button" data-g="${i}"><canvas width="56" height="56" aria-hidden="true"></canvas>${n}</button>`).join('');
+function paintSlider(k){const el=$('s-'+k),[, ,mn,mx,,u]=RANGE[k];el.value=P[k];el.style.setProperty('--p',((P[k]-mn)/(mx-mn)*100)+'%');$('o-'+k).textContent=fmt(P[k],u)}
+function syncUI(){
+  for(const k in RANGE)paintSlider(k);
+  for(const k of COLS)$('c-'+k).value=P[k];
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===P.mode));
+  ['period','spread'].forEach(k=>$('r-'+k).classList.toggle('dim',P.mode!=='alt'));
+  $('cornerMode').textContent=({a:'PALETTE A',alt:'ALT',b:'PALETTE B'})[P.mode];
+  const ink=getComputedStyle(root).getPropertyValue('--accent').trim()||P.colA;
+  document.querySelectorAll('.glyph').forEach((b,i)=>{b.setAttribute('aria-pressed',P.glyphs[i]==='1');const c=b.querySelector('canvas').getContext('2d');
+    c.fillStyle=P.voidc;c.fillRect(0,0,56,56);c.fillStyle=ink;drawGlyph(c,GL[i][1],6,6,44)});
+  $('seed').value=P.seed;$('code').value=JSON.stringify(P);
+}
+function changed(rebuild){if(rebuild)dirty=true;needDraw=true;save();$('code').value=JSON.stringify(P);
+  document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'))}
+function setAll(p){P=p;reseed();dirty=true;streaks=[];syncUI();changed(true)}
+const msg=t=>{$('msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('msg').textContent='',3500)};
+const permalink=()=>location.href.split('#')[0]+'#'+b64(JSON.stringify(P));
+
+document.addEventListener('input',e=>{const t=e.target,id=t.id||'';
+  if(id.startsWith('s-')){const k=id.slice(2);P[k]=+t.value;paintSlider(k);changed(k==='cell'||k==='gap'||k==='shades')}
+  else if(id.startsWith('c-')){P[id.slice(2)]=t.value;changed(true);syncUI()}});
+$('seed').addEventListener('change',()=>{const n=Math.abs(parseInt($('seed').value,10));P.seed=Number.isFinite(n)?n%1e9:0;$('seed').value=P.seed;reseed();changed(false)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mode){P.mode=b.dataset.mode;T=0;lastCur=-1;syncUI();changed(false)}
+  else if(b.dataset.g){const i=+b.dataset.g,a=P.glyphs.split('');a[i]=a[i]==='1'?'0':'1';
+    if(!a.includes('1')){msg('keep at least one glyph on_');return}P.glyphs=a.join('');syncUI();changed(false)}
+  else if(b.dataset.preset){setAll(clean({...DEF,...PRESETS[b.dataset.preset],seed:P.seed}));b.setAttribute('aria-pressed','true')}
+});
+$('play').onclick=()=>setPlay(!playing);
+const newSeed=()=>{P.seed=(Math.random()*1e6)|0;reseed();streaks=[];syncUI();changed(false)};
+$('shuffle').onclick=newSeed;
+$('reset').onclick=()=>{setAll({...DEF});msg('back to the defaults_')};
+const copyText=(t,ok)=>(navigator.clipboard?.writeText(t)??Promise.reject()).then(()=>msg(ok)).catch(()=>{$('code').select();msg('copy blocked here — select the code and copy it by hand_')});
+$('copy').onclick=()=>copyText($('code').value,'settings copied_');
+$('link').onclick=()=>copyText(permalink(),'link copied_');
+$('apply').onclick=()=>{try{setAll(clean(JSON.parse($('code').value)));msg('settings applied_')}catch(e){msg('that code could not be read — paste the whole thing, braces included_')}};
+function exportPNG(){
+  if(needDraw||dirty)render();
+  cv.toBlob(blob=>{if(!blob){msg('export failed_');return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=`digidelic-pixel-bloom-${P.seed}.png`;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg('png exported_')},'image/png');
+}
+$('export').onclick=exportPNG;
+const exitFocus=()=>{document.body.classList.remove('focus');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})};
+const goFull=()=>{const fs=stage.requestFullscreen?stage.requestFullscreen():Promise.reject();fs.catch(()=>document.body.classList.add('focus'))};
+$('full').onclick=goFull;
+$('exit').onclick=exitFocus;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){exitFocus();return}
+  if(e.target.closest('input,textarea,select,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key===' '&&!e.target.closest('button')){e.preventDefault();newSeed()}
+  else if(e.key==='p')setPlay(!playing);
+  else if(e.key==='e')exportPNG();
+  else if(e.key==='f')goFull();
+});
+
+reseed();syncUI();setPlay(playing);requestAnimationFrame(loop);
+}
+</script>
+  <script src="../shared/digi-shell.js"></script>
+  <script src="/nav-node.js" defer></script>
+</body>
+</html>
