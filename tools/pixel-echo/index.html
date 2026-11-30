@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d4cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -188,44 +188,44 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Shapes</h2><span class="coord">S.01</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Shapes</span><span class="val" data-val="shapes"></span></div>
-            <input type="range" id="shapes" min="5" max="60" step="1" value="26">
+            <div class="lab"><span class="name" id="shapes-lab">Shapes</span><span class="val" data-val="shapes"></span></div>
+            <input aria-labelledby="shapes-lab" type="range" id="shapes" min="5" max="60" step="1" value="26">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Echo depth</span><span class="val" data-val="depth"></span></div>
-            <input type="range" id="depth" min="1" max="8" step="1" value="5">
+            <div class="lab"><span class="name" id="depth-lab">Echo depth</span><span class="val" data-val="depth"></span></div>
+            <input aria-labelledby="depth-lab" type="range" id="depth" min="1" max="8" step="1" value="5">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Echo offset</span><span class="val" data-val="offset"></span></div>
-            <input type="range" id="offset" min="0" max="100" step="1" value="50">
+            <div class="lab"><span class="name" id="offset-lab">Echo offset</span><span class="val" data-val="offset"></span></div>
+            <input aria-labelledby="offset-lab" type="range" id="offset" min="0" max="100" step="1" value="50">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Debris</span><span class="val" data-val="debris"></span></div>
-            <input type="range" id="debris" min="0" max="100" step="1" value="45">
+            <div class="lab"><span class="name" id="debris-lab">Debris</span><span class="val" data-val="debris"></span></div>
+            <input aria-labelledby="debris-lab" type="range" id="debris" min="0" max="100" step="1" value="45">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Spines</span><span class="val" data-val="spines"></span></div>
-            <input type="range" id="spines" min="0" max="3" step="1" value="1">
+            <div class="lab"><span class="name" id="spines-lab">Spines</span><span class="val" data-val="spines"></span></div>
+            <input aria-labelledby="spines-lab" type="range" id="spines" min="0" max="3" step="1" value="1">
           </div>
         </div>
 
         <div class="sect">
           <div class="sect-head"><h2>Motion</h2><span class="coord">S.02</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Breathe</span><span class="val" data-val="breathe"></span></div>
-            <input type="range" id="breathe" min="0" max="100" step="1" value="40">
+            <div class="lab"><span class="name" id="breathe-lab">Breathe</span><span class="val" data-val="breathe"></span></div>
+            <input aria-labelledby="breathe-lab" type="range" id="breathe" min="0" max="100" step="1" value="40">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Glitch rate</span><span class="val" data-val="glitch"></span></div>
-            <input type="range" id="glitch" min="0" max="100" step="1" value="30">
+            <div class="lab"><span class="name" id="glitch-lab">Glitch rate</span><span class="val" data-val="glitch"></span></div>
+            <input aria-labelledby="glitch-lab" type="range" id="glitch" min="0" max="100" step="1" value="30">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Spine scroll</span><span class="val" data-val="scroll"></span></div>
-            <input type="range" id="scroll" min="0" max="100" step="1" value="35">
+            <div class="lab"><span class="name" id="scroll-lab">Spine scroll</span><span class="val" data-val="scroll"></span></div>
+            <input aria-labelledby="scroll-lab" type="range" id="scroll" min="0" max="100" step="1" value="35">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Grid snap</span><span class="val" data-val="snap"></span></div>
-            <input type="range" id="snap" min="6" max="24" step="2" value="12">
+            <div class="lab"><span class="name" id="snap-lab">Grid snap</span><span class="val" data-val="snap"></span></div>
+            <input aria-labelledby="snap-lab" type="range" id="snap" min="6" max="24" step="2" value="12">
           </div>
         </div>
 

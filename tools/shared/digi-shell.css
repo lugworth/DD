@@ -6,7 +6,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d4cff; --cyan:#00d9ff; --cobalt:#2d6cff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -45,7 +45,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: url('/assets/tex-ascii-dense.png');
+  background-image: url('/assets/tex-ascii-dense-tile.png');
   background-size: 480px;
   background-repeat: repeat;
   mix-blend-mode: hard-light;
@@ -321,4 +321,16 @@ input[type=range]:active::-moz-range-thumb {
 /* Enforce Zero Radius Everywhere */
 *, *::before, *::after {
   border-radius: 0 !important;
+}
+
+/* Reduced motion — the shell's looping layers (ambient breath, CRT scanline,
+   glitch shake) and the boot typing collapse to their resting state. The
+   system law: never ship a looping decorative layer without this guard. */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-ascii,
+  body::before,
+  body.glitch-active canvas#art,
+  .boot-line.typing { animation: none !important; }
+  .boot-line.typing { width: 100%; }
+  .digi-boot-overlay { transition: none; }
 }

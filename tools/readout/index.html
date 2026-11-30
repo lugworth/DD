@@ -13,7 +13,7 @@
 
 :root{
   --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.42); --white-ghost:rgba(255,255,255,.12);
+  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
   --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d4cff; --cyan:#00d9ff;
   --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
   --font-display:'Space Grotesk',system-ui,sans-serif;
@@ -200,7 +200,7 @@ footer .fill{flex:1;border-right:0;text-align:right}
 
         <div class="sect">
           <div class="sect-head"><h2>Source</h2><span class="coord">S.00</span></div>
-          <div class="slot" id="slot" tabindex="0" role="button" aria-label="upload an image">
+          <div class="slot" id="slot" tabindex="0" role="button">
             <div class="ph"><b>Drop / click — image</b>portraits read best · jpg png webp</div>
             <input type="file" id="file" accept="image/*">
           </div>
@@ -210,16 +210,16 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Grid</h2><span class="coord">S.01</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Columns</span><span class="val" data-val="cols"></span></div>
-            <input type="range" id="cols" min="20" max="150" step="1" value="46">
+            <div class="lab"><span class="name" id="cols-lab">Columns</span><span class="val" data-val="cols"></span></div>
+            <input aria-labelledby="cols-lab" type="range" id="cols" min="20" max="150" step="1" value="46">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Cell gap</span><span class="val" data-val="gap"></span></div>
-            <input type="range" id="gap" min="0" max="40" step="1" value="12">
+            <div class="lab"><span class="name" id="gap-lab">Cell gap</span><span class="val" data-val="gap"></span></div>
+            <input aria-labelledby="gap-lab" type="range" id="gap" min="0" max="40" step="1" value="12">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Glyph size</span><span class="val" data-val="glyph"></span></div>
-            <input type="range" id="glyph" min="40" max="100" step="1" value="76">
+            <div class="lab"><span class="name" id="glyph-lab">Glyph size</span><span class="val" data-val="glyph"></span></div>
+            <input aria-labelledby="glyph-lab" type="range" id="glyph" min="40" max="100" step="1" value="76">
           </div>
           <div class="param">
             <div class="lab"><span class="name">Character set</span></div>
@@ -247,24 +247,24 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Levels</h2><span class="coord">S.02</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Ink floor</span><span class="val" data-val="floor"></span></div>
-            <input type="range" id="floor" min="0" max="90" step="1" value="26">
+            <div class="lab"><span class="name" id="floor-lab">Ink floor</span><span class="val" data-val="floor"></span></div>
+            <input aria-labelledby="floor-lab" type="range" id="floor" min="0" max="90" step="1" value="26">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Box level</span><span class="val" data-val="boxlv"></span></div>
-            <input type="range" id="boxlv" min="10" max="95" step="1" value="46">
+            <div class="lab"><span class="name" id="boxlv-lab">Box level</span><span class="val" data-val="boxlv"></span></div>
+            <input aria-labelledby="boxlv-lab" type="range" id="boxlv" min="10" max="95" step="1" value="46">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Fill level</span><span class="val" data-val="filllv"></span></div>
-            <input type="range" id="filllv" min="15" max="100" step="1" value="62">
+            <div class="lab"><span class="name" id="filllv-lab">Fill level</span><span class="val" data-val="filllv"></span></div>
+            <input aria-labelledby="filllv-lab" type="range" id="filllv" min="15" max="100" step="1" value="62">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Contrast</span><span class="val" data-val="contrast"></span></div>
-            <input type="range" id="contrast" min="30" max="260" step="1" value="120">
+            <div class="lab"><span class="name" id="contrast-lab">Contrast</span><span class="val" data-val="contrast"></span></div>
+            <input aria-labelledby="contrast-lab" type="range" id="contrast" min="30" max="260" step="1" value="120">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Brightness</span><span class="val" data-val="bright"></span></div>
-            <input type="range" id="bright" min="-60" max="60" step="1" value="0">
+            <div class="lab"><span class="name" id="bright-lab">Brightness</span><span class="val" data-val="bright"></span></div>
+            <input aria-labelledby="bright-lab" type="range" id="bright" min="-60" max="60" step="1" value="0">
           </div>
           <div class="checks">
             <label class="chk"><input type="checkbox" id="invert"> Invert</label>
@@ -275,12 +275,12 @@ footer .fill{flex:1;border-right:0;text-align:right}
         <div class="sect">
           <div class="sect-head"><h2>Signal</h2><span class="coord">S.03</span></div>
           <div class="param">
-            <div class="lab"><span class="name">Accents</span><span class="val" data-val="accent"></span></div>
-            <input type="range" id="accent" min="0" max="20" step="1" value="4">
+            <div class="lab"><span class="name" id="accent-lab">Accents</span><span class="val" data-val="accent"></span></div>
+            <input aria-labelledby="accent-lab" type="range" id="accent" min="0" max="20" step="1" value="4">
           </div>
           <div class="param">
-            <div class="lab"><span class="name">Flicker</span><span class="val" data-val="flicker"></span></div>
-            <input type="range" id="flicker" min="0" max="100" step="1" value="14">
+            <div class="lab"><span class="name" id="flicker-lab">Flicker</span><span class="val" data-val="flicker"></span></div>
+            <input aria-labelledby="flicker-lab" type="range" id="flicker" min="0" max="100" step="1" value="14">
           </div>
           <div class="param">
             <div class="lab"><span class="name">Palette</span></div>

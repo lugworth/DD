@@ -25,6 +25,7 @@ export function createParameterRack(config) {
     syncSliderCb,
     reseedCb,
     exportPNGCb,
+    exportSVGCb,
     recordClipCb,
     recordGIFCb,
     recordMP4Cb,
@@ -83,28 +84,39 @@ export function createParameterRack(config) {
   if (paletteSegId) wireSeg(paletteSegId, 'pal', v => { state.palette = v; });
   if (terminalSegId) wireSeg(terminalSegId, 'term', v => { state.terminalMode = v; });
 
-  // Buttons
-  if (btnRandomId) document.getElementById(btnRandomId).addEventListener('click', newSeedCb);
-  if (btnPlayId) document.getElementById(btnPlayId).addEventListener('click', togglePlayCb);
-  if (btnExportId) document.getElementById(btnExportId).addEventListener('click', exportPNGCb);
-  if (btnRecordId) document.getElementById(btnRecordId).addEventListener('click', recordClipCb);
-  if (btnGifId) document.getElementById(btnGifId).addEventListener('click', recordGIFCb);
-  if (btnMp4Id) document.getElementById(btnMp4Id).addEventListener('click', recordMP4Cb);
-  if (btnExportSVGId) document.getElementById(btnExportSVGId).addEventListener('click', exportSVGCb);
-  if (seedReadoutId) document.getElementById(seedReadoutId).addEventListener('click', copyPermalinkCb);
-  if (btnShareId && navigator.share) {
-    document.getElementById(btnShareId).hidden = false;
-    document.getElementById(btnShareId).addEventListener('click', shareArtCb);
+  // Buttons — a missing element or callback is skipped rather than throwing,
+  // so one absent control can't take the whole rack (and the tool) down.
+  function on(id, cb) {
+    const el = id && document.getElementById(id);
+    if (el && typeof cb === 'function') el.addEventListener('click', cb);
+    return el;
+  }
+  on(btnRandomId, newSeedCb);
+  on(btnPlayId, togglePlayCb);
+  on(btnExportId, exportPNGCb);
+  on(btnRecordId, recordClipCb);
+  on(btnGifId, recordGIFCb);
+  on(btnMp4Id, recordMP4Cb);
+  on(btnExportSVGId, exportSVGCb);
+  on(seedReadoutId, copyPermalinkCb);
+  if (navigator.share) {
+    const share = on(btnShareId, shareArtCb);
+    if (share) share.hidden = false;
   }
 
   // Keyboard shortcuts
   window.addEventListener('keydown', e => {
-    if (e.target.closest('input, textarea, [contenteditable]')) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.metaKey || e.ctrlKey) {
+      const k = e.key.toLowerCase();
+      if (k === 'z') { e.preventDefault(); e.shiftKey ? redoCb() : undoCb(); }
+      if (k === 'y') { e.preventDefault(); redoCb(); }
+      return;
+    }
+    if (e.altKey) return;   // leave Alt combos (Alt+N nav) to their owners
     if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); newSeedCb(); }
     if (e.key === 'e') exportPNGCb();
-    if (e.key === 'p' && btnPlayId) document.getElementById(btnPlayId).click();
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redoCb() : undoCb(); }
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redoCb(); }
+    if (e.key === 'p' && btnPlayId) document.getElementById(btnPlayId)?.click();
   });
 
   // URL sync
