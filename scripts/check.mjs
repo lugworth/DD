@@ -9,6 +9,11 @@
  *   · a kit theme colour whose oklch value disagrees with the hex it claims
  *   · a token in tokens.json whose hex disagrees with the CSS variable of the same name
  *   · a tool folder missing from the tools hub, the shell switcher, the nav, or without a README
+ *   · a tool page that doesn't load tokens.css + rack.css, or whose code/name drifts between shell and nav
+ *   · a :root block outside tokens.css that defines a colour token as a raw hex (aliases via var() are fine)
+ *   · components/core.js ramps or tailwind.config.js colours that disagree with tokens.css
+ *   · _ds_bundle.js out of date: a component export missing, or a source hash that no longer matches
+ *   · system/index.html card list or _ds_manifest.json out of date (their generators' --check)
  *   · a page without <html lang> or <title>
  * Warnings (reported, never fail):
  *   · a stylesheet or page with an infinite animation and no prefers-reduced-motion guard
@@ -17,6 +22,8 @@
  * vendored code are skipped.
  */
 import { readFileSync, existsSync, statSync, globSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -70,6 +77,17 @@ for (const f of ['nav-node.js', ...files('tools/shared/*.js')]) {
   for (const m of t.matchAll(/path:\s*'([^']+)'/g)) if (!exists(f, m[1])) err(f, `nav destination missing ${m[1]}`);
 }
 
+/* tokens.css — the single source. Map of --name → resolved lowercase value. */
+const TOKENS = (() => {
+  const blocks = read('tokens.css').replace(/\/\*[\s\S]*?\*\//g, '').match(/:root\s*\{[^}]*\}/g) || [];
+  const raw = new Map(blocks.flatMap(b => [...b.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)]).map(m => [m[1], m[2].trim()]));
+  const resolve = (v, depth = 0) => {
+    const m = v.match(/^var\((--[\w-]+)\)$/);
+    return m && depth < 12 && raw.has(m[1]) ? resolve(raw.get(m[1]), depth + 1) : v.toLowerCase();
+  };
+  return new Map([...raw].map(([k, v]) => [k, resolve(v)]));
+})();
+
 /* ── 2 · kit theme colours vs their hex comments ───────────────────── */
 const lin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
 const rgb = h => [0, 2, 4].map(i => parseInt(h.slice(1).padEnd(6, '0').slice(i, i + 2), 16));
@@ -102,17 +120,17 @@ function closeTo(hex, L, C, H) {
 
 /* ── 3 · tokens.json vs CSS custom properties ─────────────────────── */
 {
-  const css = read('colors_and_type.css') + read('textures.css');
-  const vars = new Map([...css.matchAll(/^\s*(--[\w-]+):\s*(#[0-9a-f]{3,8})\s*;/gim)].map(m => [m[1], m[2].toLowerCase()]));
+  const vars = TOKENS;
   const tokens = JSON.parse(read('tokens.json'));
-  // known, documented collisions: the duotone teal shares a name with the second-set --teal
-  const ALLOW = new Set(['color.duotone.teal']);
+  // the duotone teal lives at --duo-teal; --teal is the second-set knit plate
+  const RENAMED = { 'color.duotone.teal': '--duo-teal' };
+  const ALLOW = new Set();
   (function walk(node, path) {
     for (const [k, v] of Object.entries(node)) {
       if (k.startsWith('$') || typeof v !== 'object') continue;
       const p = [...path, k];
       if (typeof v.$value === 'string' && /^#[0-9a-f]{6}$/i.test(v.$value)) {
-        const name = '--' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+        const name = RENAMED[p.join('.')] || '--' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
         const cssVal = vars.get(name);
         if (cssVal && cssVal !== v.$value.toLowerCase() && !ALLOW.has(p.join('.')) && p[1] !== 'cream')
           err('tokens.json', `${p.join('.')} = ${v.$value} but ${name} = ${cssVal}`);
@@ -133,6 +151,72 @@ function closeTo(hex, L, C, H) {
     if (!shell.includes(`slug: '${slug}'`)) err('tools/shared/digi-shell.js', `tool ${slug} is not in the switcher`);
     if (!nav.includes(`/tools/${slug}/`)) err('nav-node.js', `tool ${slug} has no nav destination`);
     if (!existsSync(join(ROOT, 'tools', slug, 'README.md'))) err(f, 'no README.md');
+    const page = read(f);
+    if (!/href="[^"]*tokens\.css"/.test(page)) err(f, 'does not load tokens.css');
+    if (slug !== 'reaction-field' && !/href="[^"]*shared\/rack\.css"/.test(page)) err(f, 'does not load shared/rack.css');
+  }
+  // shell switcher and nav must agree on every tool's code and name
+  const shellTools = [...shell.matchAll(/slug:\s*'([^']+)',\s*code:\s*'([^']+)',\s*name:\s*'([^']+)'/g)].map(m => ({ slug: m[1], code: m[2], name: m[3] }));
+  for (const t of shellTools) {
+    const m = nav.match(new RegExp(`name:\\s*'([^']+)'[^}]*path:\\s*'/tools/${t.slug}/index\\.html',\\s*code:\\s*'([^']+)'`));
+    if (!m) { err('nav-node.js', `no entry for /tools/${t.slug}/`); continue; }
+    if (m[2] !== t.code) err('nav-node.js', `${t.slug} is ${m[2]} but the shell says ${t.code}`);
+    if (m[1].toUpperCase() !== t.name.toUpperCase()) err('nav-node.js', `${t.slug} is "${m[1]}" but the shell says "${t.name}"`);
+  }
+  const count = shellTools.length;
+  for (const [f, re] of [['metadata.json', /(\d+) canonical tools/i], ['README.md', /(\d+) (?:canonical )?(?:generative )?tools/i], ['llms.txt', /(\d+) (?:canonical )?(?:generative )?tools/i]]) {
+    if (!existsSync(join(ROOT, f))) continue;
+    const m = read(f).match(re);
+    if (m && +m[1] !== count) err(f, `says ${m[1]} tools but the shell lists ${count}`);
+  }
+}
+
+/* ── 4b · one token source ─────────────────────────────────────────── */
+{
+  // tools set --accent* to their own signature colour; kit themes map onto tokens via var()
+  const LOCAL_OK = /^--accent(-text)?$/;
+  for (const f of [...htmlFiles, ...files('**/*.css')]) {
+    if (f === 'tokens.css' || /^ui_kits\/(shadcn\/globals|daisyui\/)/.test(f)) continue;
+    for (const block of read(f).matchAll(/:root\s*\{([^}]*)\}/g))
+      for (const m of block[1].matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-f]{3,8})\b/gi))
+        if (!LOCAL_OK.test(m[1])) err(f, `${m[1]}: ${m[2]} defined outside tokens.css — use var(--token)`);
+  }
+  // component ramps (core.js) and Tailwind colours must match tokens.css
+  const core = read('components/core.js');
+  const ramp = name => Object.fromEntries([...(core.match(new RegExp(`const ${name} = \\{([^}]*)\\}`)) || ['', ''])[1].matchAll(/(\w+):\s*'(#[0-9a-f]{6})'/gi)].map(m => [m[1], m[2].toLowerCase()]));
+  for (const [stop, hex] of Object.entries(ramp('RAMP_BLACK')))
+    if (TOKENS.get('--' + stop) !== hex) err('components/core.js', `RAMP_BLACK.${stop} ${hex} ≠ tokens.css --${stop} ${TOKENS.get('--' + stop)}`);
+  for (const [stop, hex] of Object.entries(ramp('RAMP_CREAM')))
+    if (TOKENS.get('--c-' + stop) !== hex) err('components/core.js', `RAMP_CREAM.${stop} ${hex} ≠ tokens.css --c-${stop} ${TOKENS.get('--c-' + stop)}`);
+  const TW = { coral: '--coral', sky: '--sky', teal: '--duo-teal', lime: '--lime', orange: '--orange', green: '--green', cyan: '--cyan', pink: '--pink', cobalt: '--cobalt', magenta: '--magenta', night: '--night', violet: '--violet', indigo: '--indigo' };
+  const tw = read('tailwind.config.js');
+  for (const [k, v] of Object.entries(TW)) {
+    const m = tw.match(new RegExp(`\\b${k}:\\s*(?:\\{\\s*DEFAULT:\\s*)?'(#[0-9a-f]{6})'`, 'i'));
+    if (m && m[1].toLowerCase() !== TOKENS.get(v)) err('tailwind.config.js', `${k} ${m[1]} ≠ tokens.css ${v} ${TOKENS.get(v)}`);
+  }
+}
+
+/* ── 4c · component bundle freshness ───────────────────────────────── */
+{
+  const bundle = read('_ds_bundle.js');
+  const header = JSON.parse((bundle.match(/@ds-bundle: (\{.*?\}) \*\//s) || [, '{}'])[1]);
+  const listed = new Set((header.components || []).map(c => `${c.sourcePath}#${c.name}`));
+  for (const f of files('components/*/*.jsx')) {
+    for (const m of read(f).matchAll(/^export (?:function|const) (\w+)/gm))
+      if (!listed.has(`${f}#${m[1]}`)) err('_ds_bundle.js', `${f} exports ${m[1]} but the bundle doesn't`);
+  }
+  for (const [src, hash] of Object.entries(header.sourceHashes || {})) {
+    if (!existsSync(join(ROOT, src))) { err('_ds_bundle.js', `source ${src} is gone`); continue; }
+    const now = createHash('sha256').update(readFileSync(join(ROOT, src))).digest('hex').slice(0, 12);
+    if (now !== hash) err('_ds_bundle.js', `${src} changed since it was bundled (${hash} → ${now})`);
+  }
+}
+
+/* ── 4d · generated indexes ────────────────────────────────────────── */
+{
+  for (const [script, file] of [['system-index.mjs', 'system/index.html'], ['ds-manifest.mjs', '_ds_manifest.json']]) {
+    const r = spawnSync(process.execPath, [join(ROOT, 'scripts', script), '--check'], { encoding: 'utf8' });
+    if (r.status !== 0) err(file, `out of date — run: node scripts/${script}`);
   }
 }
 
