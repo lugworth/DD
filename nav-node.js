@@ -48,7 +48,7 @@
   // Navigation catalog of all digidelic tools, components, and kits
   const DESTINATIONS = [
     // Primary Hubs
-    { id: 'hub-tools', cat: 'tools', name: 'TOOLS RACK', desc: 'Generative instrument suite (14 builds)', path: '/tools/index.html', code: '0xTL' },
+    { id: 'hub-tools', cat: 'tools', name: 'TOOLS RACK', desc: 'Generative instrument suite (13 builds)', path: '/tools/index.html', code: '0xTL' },
     { id: 'hub-comps', cat: 'comps', name: 'COMPONENTS HUB', desc: 'Design system exports & demos', path: '/components/index.html', code: '0xCP' },
     { id: 'hub-pantry', cat: 'kits', name: 'PANTRY.EXE', desc: 'Desktop mission OS UI Kit demo', path: '/ui_kits/pantry/index.html', code: '0xOS' },
     { id: 'hub-digidelic', cat: 'kits', name: 'MISSION CONTROL', desc: 'Digidelic interactive node grid', path: '/ui_kits/digidelic/index.html', code: '0xMC' },
@@ -219,7 +219,7 @@
       #dd-nav-min-btn .dd-nav-min-ascii {
         position: absolute;
         inset: 0;
-        background-image: url('/assets/tex-ascii-dense.png');
+        background-image: url('/assets/tex-ascii-dense-tile.png');
         background-size: 180px;
         mix-blend-mode: hard-light;
         opacity: 0.16;
@@ -277,7 +277,7 @@
       .dd-nav-tex-ascii {
         position: absolute;
         inset: 0;
-        background-image: url('/assets/tex-ascii-dense.png');
+        background-image: url('/assets/tex-ascii-dense-tile.png');
         background-size: 340px;
         background-repeat: repeat;
         mix-blend-mode: hard-light;
@@ -697,6 +697,18 @@
         vertical-align: -1px;
       }
 
+      /* Reduced motion: the pulse pips hold still, hovers don't spin or flash */
+      @media (prefers-reduced-motion: reduce) {
+        #dd-floating-nav-root *, #dd-floating-nav-root *::before, #dd-floating-nav-root *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .dd-nav-item:hover .dd-nav-insignia,
+        #dd-nav-min-btn:hover .dd-nav-insignia,
+        .dd-nav-cat-btn:hover .dd-nav-insignia,
+        .dd-nav-hd:hover .dd-nav-hd-insignia { transform: none; }
+      }
+
       /* Responsive on narrow screens */
       @media (max-width: 480px) {
         #dd-floating-nav-root {
@@ -801,7 +813,9 @@
     }
 
     const current = getCurrentInfo();
-    let isMinimized = safeStorageGet('digidelic_nav_minimized', 'false') === 'true';
+    // First visit starts collapsed so the panel never sits on top of page
+    // content; once someone opens or closes it, their choice is remembered.
+    let isMinimized = safeStorageGet('digidelic_nav_minimized', 'true') === 'true';
     let currentFilter = 'all';
     let searchQuery = '';
 

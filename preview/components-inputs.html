@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- @dsCard group="Components" name="Inputs & Toggles" subtitle="Text, select, textarea, toggle, radio" viewport="700x290" -->
-<html><head><meta charset="UTF-8"><style>
+<html lang="en"><head><meta charset="UTF-8"><title>digidelic — Components · Inputs &amp; Toggles</title><style>
 
 @font-face{font-family:'Geist Mono';src:url('../fonts/GeistMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Red Hat Mono';src:url('../fonts/RedHatMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:300 700;font-style:normal;font-display:swap}
@@ -38,10 +38,10 @@ textarea{height:60px;padding:8px 10px;resize:none;width:230px}
 <div class="chk-strip"></div>
 <div class="group"><div class="label">// TEXT INPUT</div><div class="row">
 <div><input type="text" placeholder="ENTER SECTOR ID"><div class="field-note">sector identifier — alphanumeric</div></div>
-<div><input type="text" class="err" value="ERR_INVALID"><div class="field-note e">▶ invalid sector — retry</div></div>
+<div><input type="text" class="err" value="ERR_INVALID" aria-label="Sector code" aria-invalid="true"><div class="field-note e">▶ invalid sector — retry</div></div>
 </div></div>
 <div class="group"><div class="label">// SELECT / TEXTAREA</div><div class="row">
-<select><option>SECTOR: A1.2</option><option>SECTOR: B6</option><option>SECTOR: X.06</option></select>
+<select aria-label="Sector"><option>SECTOR: A1.2</option><option>SECTOR: B6</option><option>SECTOR: X.06</option></select>
 <textarea placeholder="// enter transmission..."></textarea>
 </div></div>
 <div class="group"><div class="label">// TOGGLES</div><div class="row" style="gap:20px">

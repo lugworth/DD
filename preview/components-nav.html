@@ -2,7 +2,7 @@
 <!-- @dsCard group="Components" name="Navigation" subtitle="Top bar, sidebar, tabs, pills, breadcrumb, pagination, icon rail, command palette, stepper, mobile" viewport="800x900" -->
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><title>digidelic — Components · Navigation</title>
 <style>
 @font-face{font-family:'Geist Mono';src:url('../fonts/GeistMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:swap}
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
@@ -238,6 +238,8 @@ body.tw-open{padding-right:222px}
 .tw-sw{display:flex;gap:3px}
 .tw-sw button{flex:1;height:20px;border:1px solid rgba(255,255,255,.2);cursor:pointer;padding:0}
 .tw-sw button.on{box-shadow:inset 0 0 0 2px #000;border-color:var(--white)}
+/* looping layers settle to their end state under reduced motion */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
