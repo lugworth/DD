@@ -1,0 +1,54 @@
+/**
+ * rack.css — the instrument rack layout every digidelic tool shares:
+ * header bar, stage with corner marks and frame, the parameter rack,
+ * sections, buttons, sliders, segment groups, action grid, footer.
+ * Lifted verbatim from the tools (only rules all of them had identically),
+ * so a tool's own <style> still wins wherever it does something different.
+ * Load order: tokens.css → digi-shell.css → rack.css → the tool's <style>.
+ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--black-soft); color:var(--white);
+  font-family:var(--font-mono); font-size:12px; line-height:1.45;
+  -webkit-font-smoothing:antialiased; overflow:hidden;
+}
+body::after{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:9999;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(0,0,0,.12) 1px,rgba(0,0,0,.12) 2px);
+}
+::selection{background:var(--accent);color:var(--black)}
+.app{display:flex;flex-direction:column;height:100%}
+.brand .mark em{font-style:normal;color:var(--accent)}
+.title-block{display:flex;flex-direction:column;justify-content:center;padding:10px 20px;border-right:1px solid var(--border)}
+.title-block .sub{color:var(--white-dim);font-size:10px;letter-spacing:.14em;text-transform:lowercase;margin-top:4px}
+.head-coords .live{color:var(--green)}
+.head-coords .live::before{content:'●';margin-right:6px;animation:blink 1.6s steps(1) infinite}
+main{display:flex;flex:1;min-height:0}
+.stage .corner{position:absolute;color:var(--white-dim);font-size:10px;letter-spacing:.18em;pointer-events:none}
+.corner.tl{top:12px;left:16px}
+.corner.tr{top:12px;right:16px}
+.corner.bl{bottom:12px;left:16px}
+.corner.br{bottom:12px;right:16px}
+.frame{position:relative;box-shadow:0 0 0 1px var(--border-hi);transition:width 120ms var(--e-flow),height 120ms var(--e-flow),transform 120ms var(--e-flow),box-shadow 160ms ease;will-change:transform}
+.rack-scroll{flex:1;overflow-y:auto;min-height:0}
+.sect{border-bottom:1px solid var(--border);padding:14px 18px 18px}
+.sect-head .coord{color:var(--white-dim);font-size:9px;letter-spacing:.18em}
+button:active{transform:translateY(1px)}
+.param{margin-bottom:14px}
+.param:last-child{margin-bottom:0}
+.param .lab .name{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--white-soft)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;
+  --p:50%;transition:opacity var(--d-fast) var(--e-flow),filter var(--d-fast) var(--e-flow);will-change:transform;
+}
+footer{
+  flex:none;display:flex;gap:0;border-top:1px solid var(--border);background:var(--black);
+  font-size:10px;letter-spacing:.16em;color:var(--white-dim);
+}
+footer .cell{padding:7px 16px;border-right:1px solid var(--border);text-transform:lowercase}
+footer .fill{flex:1;border-right:0;text-align:right}
+
+/* the live dot settles under reduced motion (each tool page also has its own guard) */
+@media (prefers-reduced-motion: reduce){.head-coords .live::before{animation:none}}

@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node scripts/build.js && node tools/build-standalone.mjs tools/index.html tools/*/index.html",
+    "build": "node scripts/system-index.mjs && node scripts/ds-manifest.mjs && node scripts/build.js && node tools/build-standalone.mjs tools/index.html tools/*/index.html",
     "build:standalone": "node tools/build-standalone.mjs",
     "check": "node scripts/check.mjs",
     "lint": "node scripts/check.mjs"

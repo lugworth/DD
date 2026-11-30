@@ -7,11 +7,13 @@
   "redirects": [
     { "source": "/", "destination": "/tools/", "permanent": false },
     { "source": "/tools", "destination": "/tools/", "permanent": false },
-    { "source": "/components", "destination": "/components/", "permanent": false }
+    { "source": "/components", "destination": "/components/", "permanent": false },
+    { "source": "/system", "destination": "/system/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/tools/", "destination": "/tools/index.html" },
-    { "source": "/components/", "destination": "/components/index.html" }
+    { "source": "/components/", "destination": "/components/index.html" },
+    { "source": "/system/", "destination": "/system/index.html" }
   ],
   "headers": [
     {

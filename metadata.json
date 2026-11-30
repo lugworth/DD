@@ -1,6 +1,6 @@
 {
   "name": "Digidelic Instrument Rack",
-  "description": "A unified cybernetic design system and generative instrument rack featuring 13 canonical tools for audiovisual synthesis, growth simulation, and procedural graphics.",
+  "description": "A unified cybernetic design system and generative instrument rack featuring 14 canonical tools for audiovisual synthesis, growth simulation, and procedural graphics.",
   "requestFramePermissions": ["camera", "microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

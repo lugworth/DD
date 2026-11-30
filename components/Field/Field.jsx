@@ -74,7 +74,7 @@ export function Field({
       {label ? (
         <p className="dd-field-lab" style={{ color: s.dim }}>
           <span id={labelId}>{label}{required ? <span aria-hidden="true" style={{ color: hue.fill }}> *</span> : null}</span>
-          {hint ? <span style={{ color: s.faint, letterSpacing: '.1em' }}>{hint}</span> : null}
+          {hint ? <span style={{ color: s.dim, letterSpacing: '.1em' }}>{hint}</span> : null}
         </p>
       ) : null}
       {control}

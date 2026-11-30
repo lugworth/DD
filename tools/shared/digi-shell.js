@@ -1,15 +1,15 @@
 /**
  * digi-shell.js — Unified Digidelic Instrument Shell, HUD, & Cybernetic Audio Synthesizer
- * Connects all 13 generative instruments into an interoperable mission-control rack.
+ * Connects all 14 generative instruments into an interoperable mission-control rack.
  */
 
 (function () {
   'use strict';
 
-  // 13 Canonical Digidelic Instruments
+  // 14 Canonical Digidelic Instruments
   const TOOLS = [
     { slug: 'patchwork-generator', code: '0x01', name: 'Patchwork Generator', cat: 'raster', color: '#ff2d87' },
-    { slug: 'cosmogram-generator', code: '0x02', name: 'Cosmogram Generator', cat: 'vector', color: '#eaff00' },
+    { slug: 'cosmogram-generator', code: '0x02', name: 'Cosmogram Generator', cat: 'vector', color: '#c6ff3a' },
     { slug: 'glyph-foundry',       code: '0x03', name: 'Glyph Foundry',       cat: 'type',   color: '#39ff6a' },
     { slug: 'reaction-field',      code: '0x04', name: 'Diffusion Field',     cat: 'physics',color: '#00d9ff' },
     { slug: 'colony-display',      code: '0x05', name: 'Colony Display',      cat: 'hud',    color: '#2d6cff' },
@@ -21,6 +21,7 @@
     { slug: 'culture',             code: '0x0B', name: 'Culture',             cat: 'growth', color: '#1b57ff' },
     { slug: 'readout',             code: '0x0C', name: 'Readout',             cat: 'matrix', color: '#3a22ee' },
     { slug: 'overprint',           code: '0x0D', name: 'Overprint',           cat: 'print',  color: '#ff48b0' },
+    { slug: 'pixel-bloom',         code: '0x0E', name: 'Pixel Bloom',         cat: 'raster', color: '#22c96c' },
   ];
 
   /* ═══════════════════ CYBERNETIC SOUND SYNTHESIZER ═══════════════════ */

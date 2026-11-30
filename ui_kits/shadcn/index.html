@@ -8,24 +8,21 @@
 @font-face{font-family:'Geist Mono';src:url('../../fonts/GeistMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:swap}
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-/* ── shadcn token contract → digidelic v2.1 ─────────────────── */
+/* ── shadcn token contract → digidelic tokens (tokens.css is the source) ── */
 :root{
   --radius:0px;
-  --background:#0a0a0a; --foreground:#ffffff;
-  --card:#111110; --card-foreground:#ffffff;
-  --popover:#1a1a18; --popover-foreground:#ffffff;
-  --primary:#2d6cff; --primary-foreground:#000000;
-  --secondary:#1a1a18; --secondary-foreground:#ffffff;
-  --muted:#1a1a18; --muted-foreground:rgba(255,255,255,.55);
-  --accent:#232321; --accent-foreground:#ffffff;
-  --destructive:#ff0066; --destructive-foreground:#000000;
-  --border:rgba(120,90,160,.16); --input:rgba(255,255,255,.14); --ring:#2d6cff;
-  --chart-1:#2d6cff; --chart-2:#00d9ff; --chart-3:#ff2d87; --chart-4:#0a84e0; --chart-5:#12b39b;
-  /* dd extensions */
-  --coral:#ff6050; --sky:#0a84e0; --teal:#12b39b; --lime:#c6ff3a; --orange:#ff5a00; --green:#39ff6a; --cyan:#00d9ff; --pink:#ff2d87;
-  --night:#150a1c; --violet:#8a3fb0; --indigo:#4653e8; --blood:#e02020;
-  --font-mono:'Geist Mono','Red Hat Mono',ui-monospace,monospace;
-  --font-sans:'Space Grotesk',system-ui,sans-serif;
+  --background:var(--black-soft); --foreground:var(--white);
+  --card:var(--black-panel); --card-foreground:var(--white);
+  --popover:var(--black-raised); --popover-foreground:var(--white);
+  --primary:var(--cobalt); --primary-foreground:var(--fg-on-color);
+  --secondary:var(--black-raised); --secondary-foreground:var(--white);
+  --muted:var(--black-raised); --muted-foreground:var(--white-dim);
+  --accent:#232321; --accent-foreground:var(--white);   /* hover wash — shadcn-only step between raised and border */
+  --destructive:var(--st-err); --destructive-foreground:var(--fg-on-color);
+  --border:rgba(120,90,160,.16); --input:rgba(255,255,255,.14); --ring:var(--focus-ring);
+  --chart-1:var(--cobalt); --chart-2:var(--cyan); --chart-3:var(--pink); --chart-4:var(--sky); --chart-5:var(--duo-teal);
+  /* dd extensions (coral, sky, lime, orange, green, cyan, pink, night, violet, indigo, blood) come straight from tokens.css */
+  --font-sans:var(--font-body);
 }
 *{box-sizing:border-box;border-color:var(--border)}
 html,body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-mono);font-size:14px;-webkit-font-smoothing:antialiased}
@@ -201,9 +198,12 @@ code{background:var(--secondary);border:1px solid var(--border);padding:1px 5px;
 .log-row.err .log-ts{color:var(--pink)}
 .log-row.mut{color:var(--muted-foreground)}
 </style>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../site/site.css">
+<script src="../../site/site.js" defer></script>
 </head>
 <body>
-<div class="chk"></div>
+<dd-site-header section="system"><p class="dd-site-h">System</p><p class="sub">kit · shadcn/ui theme</p></dd-site-header>
 <header>
   <div class="tex"></div>
   <div class="night-scrim"></div>
@@ -314,7 +314,7 @@ code{background:var(--secondary);border:1px solid var(--border);padding:1px 5px;
         <div class="card-content stack" style="gap:0;position:relative">
           <div class="kv"><span class="k">issue</span><span>n.02</span></div>
           <div class="kv"><span class="k">reach</span><span>4,210</span></div>
-          <div class="kv"><span class="k">layer</span><span style="color:var(--teal)">duotone</span></div>
+          <div class="kv"><span class="k">layer</span><span style="color:var(--duo-teal)">duotone</span></div>
         </div>
         <div class="card-footer" style="position:relative"><button class="btn btn-checker btn-sm" style="flex:1">Broadcast</button></div>
       </div>
@@ -509,6 +509,7 @@ document.getElementById('radio-grp').addEventListener('click',e=>{
   o.querySelector('.radio').dataset.on='true';
 });
 </script>
+<dd-site-footer><span class="cell"><a href="/system/">all kits</a></span></dd-site-footer>
   <script src="/nav-node.js" defer></script>
 </body>
 </html>

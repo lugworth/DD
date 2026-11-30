@@ -5,36 +5,44 @@
 <meta charset="UTF-8">
 <title>Menu</title>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
 <script src="/vendor/react.production.min.js"></script>
 <script>if (!window.React) document.write('<script src="https://unpkg.com/react@18/umd/react.production.min.js"><\\/script>');</script>
 <script src="/vendor/react-dom.production.min.js"></script>
 <script>if (!window.ReactDOM) document.write('<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\\/script>');</script>
 <script src="/_ds_bundle.js"></script>
 <style>
-body{margin:0;background:#000;color:#fff;font-family:'Geist Mono','Red Hat Mono',monospace;padding:34px 38px 46px}
-a{color:#c6ff3a}a:hover{color:#ff2d87}
-h1{font-family:'Space Grotesk',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:34px;margin:0 0 6px}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-mono);padding:34px 38px 46px}
+a{color:var(--lime)}a:hover{color:var(--pink)}
+h1{font-family:var(--font-display);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:34px;margin:0 0 6px}
 .sub{color:rgba(255,255,255,.55);font-size:12px;line-height:1.6;max-width:68ch;margin:0 0 30px}
 .lab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 0 12px}
 .sec{border-top:1px solid rgba(255,255,255,.22);padding-top:13px;margin-top:34px}
 .note{font-size:11px;line-height:1.7;color:rgba(255,255,255,.55);max-width:72ch;margin:0 0 14px}
-.night{background:#150a1c;padding:20px 22px;margin-top:14px;border:1px solid rgba(255,255,255,.1)}
-.cream{background:#e8e3d0;color:#0a0a0a;padding:20px 22px;margin-top:14px;border:1px solid rgba(0,0,0,.15)}
+.night{background:var(--night);padding:20px 22px;margin-top:14px;border:1px solid rgba(255,255,255,.1)}
+.cream{background:var(--cream);color:var(--cream-fg);padding:20px 22px;margin-top:14px;border:1px solid rgba(0,0,0,.15)}
 .cream .lab{color:rgba(10,10,10,.62)}
-.chk{height:7px;background-color:#ff6050;background-image:linear-gradient(45deg,#c6ff3a 25%,transparent 25%,transparent 75%,#c6ff3a 75%),linear-gradient(45deg,#c6ff3a 25%,transparent 25%,transparent 75%,#c6ff3a 75%);background-size:14px 14px;background-position:0 0,7px 7px;margin:0 0 26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 30px}
-code{color:#c6ff3a}
+code{color:var(--lime)}
 .box{background:#0a0a0a;border:1px solid rgba(255,255,255,.12);padding:18px}
-.trig{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border:1px solid rgba(255,255,255,.22);font-size:11px;letter-spacing:.08em;color:#fff;cursor:pointer;background:#111110;text-transform:uppercase}
-.trig:hover{border-color:#c6ff3a;color:#c6ff3a}
-.menu-panel{width:220px;background:#111110;border:1px solid rgba(255,255,255,.18);padding:4px 0;box-shadow:0 12px 36px rgba(0,0,0,.9)}
+.trig{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border:1px solid rgba(255,255,255,.22);font-size:11px;letter-spacing:.08em;color:var(--white);cursor:pointer;background:var(--black-panel);text-transform:uppercase}
+.trig:hover{border-color:var(--lime);color:var(--lime)}
+.menu-panel{width:220px;background:var(--black-panel);border:1px solid rgba(255,255,255,.18);padding:4px 0;box-shadow:0 12px 36px rgba(0,0,0,.9)}
 .mi{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,.7);cursor:pointer;transition:background 100ms}
-.mi:hover{background:#1c1c1a;color:#fff}
+.mi:hover{background:var(--black-raised);color:var(--white)}
 .mi-k{margin-left:auto;font-size:8px;letter-spacing:.08em;color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.15);padding:1px 4px}
+
+/* site chrome bleeds edge to edge across the page padding */
+dd-site-header{margin:-34px -38px 30px}
+dd-site-footer{margin:56px -38px -46px}
 </style>
 </head>
 <body>
-<div class="chk"></div>
+<dd-site-header section="components">
+  <p class="dd-site-h">Components</p>
+  <p class="sub">menu · 2 exports</p>
+</dd-site-header>
 <h1>Menu</h1>
 <p class="sub">Selection mechanisms and floating command tiers. Encompasses action dropdown menus with keyboard accelerator tags, anchored popovers, auto-filtering comboboxes, interactive tags inputs, and checkbox multiselects.</p>
 <div id="root"></div>
@@ -289,6 +297,8 @@ function Demo() {
 
 ReactDOM.render(h(Demo), document.getElementById('root'));
 </script>
+<dd-site-footer><span class="cell"><a href="/components/">all components</a></span><span class="cell">source <a href="/components/Menu/Menu.jsx">Menu.jsx</a> · <a href="/components/Menu/Menu.d.ts">Menu.d.ts</a></span></dd-site-footer>
+
   <script src="/nav-node.js" defer></script>
 </body>
 </html>

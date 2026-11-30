@@ -26,10 +26,17 @@ export interface TooltipProps {
   position?: 'top' | 'bottom' | 'left' | 'right';
   children: React.ReactElement;
   accent?: string;
+  /** Start shown (uncontrolled); hover/focus still toggle it. */
+  defaultOpen?: boolean;
 }
 
+/** Planned — props reserved, no implementation exported yet (spec-only in preview/). */
 export interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   items: Array<{ id: string; category: string; label: string; shortcut?: string; onSelect: () => void }>;
 }
+
+export declare function Modal(props: ModalProps): React.ReactElement | null;
+export declare function Toast(props: ToastProps): React.ReactElement;
+export declare function Tooltip(props: TooltipProps): React.ReactElement;

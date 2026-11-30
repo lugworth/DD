@@ -12,15 +12,7 @@ export function initAccessibility(root = document) {
   applyReducedMotion(mq.matches);
   mq.addEventListener('change', e => applyReducedMotion(e.matches));
 
-  // Visible focus for all interactive elements
-  const style = document.createElement('style');
-  style.textContent = `
-    :where(a,button,input,select,textarea,[tabindex]):focus-visible {
-      outline: 2px solid var(--yellow);
-      outline-offset: 1px;
-    }
-  `;
-  document.head.appendChild(style);
+  // Visible focus comes from digi-shell.css (the system's cobalt ring, white on accent fills).
 
   // Status announcer for screen readers
   const announcer = document.createElement('div');

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"DigidelicDesignSystem_da5439","components":[{"name":"Badge","sourcePath":"components/Badge/Badge.jsx"},{"name":"BadgeCount","sourcePath":"components/Badge/Badge.jsx"},{"name":"BadgeRow","sourcePath":"components/Badge/Badge.jsx"},{"name":"Button","sourcePath":"components/Button/Button.jsx"},{"name":"ButtonRow","sourcePath":"components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/Card/Card.jsx"},{"name":"CardSection","sourcePath":"components/Card/Card.jsx"},{"name":"CardGrid","sourcePath":"components/Card/Card.jsx"},{"name":"Field","sourcePath":"components/Field/Field.jsx"},{"name":"Input","sourcePath":"components/Field/Field.jsx"},{"name":"Select","sourcePath":"components/Field/Field.jsx"},{"name":"Checkbox","sourcePath":"components/Field/Field.jsx"},{"name":"NodeCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"SectorCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"StatCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"NodeMeter","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"Progress","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressSegments","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressStack","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressAscii","sourcePath":"components/Progress/Progress.jsx"},{"name":"Spinner","sourcePath":"components/Progress/Progress.jsx"},{"name":"MONO","sourcePath":"components/core.js"},{"name":"RAMP","sourcePath":"components/core.js"},{"name":"SECOND_SET","sourcePath":"components/core.js"},{"name":"DANGER","sourcePath":"components/core.js"},{"name":"SURFACES","sourcePath":"components/core.js"},{"name":"GEOMETRY","sourcePath":"components/core.js"},{"name":"TEXTURES","sourcePath":"components/core.js"},{"name":"MOTION","sourcePath":"components/core.js"},{"name":"ANIMATIONS","sourcePath":"components/core.js"},{"name":"MOTION_CSS","sourcePath":"components/core.js"},{"name":"BLOCKS","sourcePath":"components/core.js"},{"name":"BOX","sourcePath":"components/core.js"},{"name":"SPINNER_FRAMES","sourcePath":"components/core.js"},{"name":"PULSE_FRAMES","sourcePath":"components/core.js"},{"name":"LABEL_CSS","sourcePath":"components/core.js"}],"sourceHashes":{"components/Badge/Badge.jsx":"eb82d18bd174","components/Button/Button.jsx":"edc904e4c6fa","components/Card/Card.jsx":"612f273ccc6d","components/Field/Field.jsx":"9084d5a75ef7","components/NodeCard/NodeCard.jsx":"ce2a26aca7e3","components/Progress/Progress.jsx":"b76baea2ac8e","components/core.js":"dfffff862d94","glitch.js":"6808173b5415","tailwind.config.js":"16f4554e8127","tweaks-panel.jsx":"d259e3a86f73","ui_kits/pantry/data.js":"07ead0798fde","ui_kits/pantry/ui.jsx":"0b0ce058fc0b","ui_kits/pantry/views-a.jsx":"1b226f594cb0","ui_kits/pantry/views-b.jsx":"a75a066a8393"},"inlinedExternals":[],"unexposedExports":[{"name":"animationStyle","sourcePath":"components/core.js"},{"name":"asciiBar","sourcePath":"components/core.js"},{"name":"asciiTexture","sourcePath":"components/core.js"},{"name":"checkerFill","sourcePath":"components/core.js"},{"name":"geometryStyle","sourcePath":"components/core.js"},{"name":"glitchAttrs","sourcePath":"components/core.js"},{"name":"glitchClass","sourcePath":"components/core.js"},{"name":"hueOf","sourcePath":"components/core.js"},{"name":"injectCSS","sourcePath":"components/core.js"},{"name":"rampFor","sourcePath":"components/core.js"},{"name":"signalFilter","sourcePath":"components/core.js"},{"name":"stopIndex","sourcePath":"components/core.js"},{"name":"surfaceOf","sourcePath":"components/core.js"},{"name":"textureFill","sourcePath":"components/core.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"DigidelicDesignSystem_da5439","components":[{"name":"Badge","sourcePath":"components/Badge/Badge.jsx"},{"name":"BadgeCount","sourcePath":"components/Badge/Badge.jsx"},{"name":"BadgeRow","sourcePath":"components/Badge/Badge.jsx"},{"name":"Button","sourcePath":"components/Button/Button.jsx"},{"name":"ButtonRow","sourcePath":"components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/Card/Card.jsx"},{"name":"CardSection","sourcePath":"components/Card/Card.jsx"},{"name":"CardGrid","sourcePath":"components/Card/Card.jsx"},{"name":"Field","sourcePath":"components/Field/Field.jsx"},{"name":"Input","sourcePath":"components/Field/Field.jsx"},{"name":"Select","sourcePath":"components/Field/Field.jsx"},{"name":"Checkbox","sourcePath":"components/Field/Field.jsx"},{"name":"NodeCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"SectorCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"StatCard","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"NodeMeter","sourcePath":"components/NodeCard/NodeCard.jsx"},{"name":"Progress","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressSegments","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressStack","sourcePath":"components/Progress/Progress.jsx"},{"name":"ProgressAscii","sourcePath":"components/Progress/Progress.jsx"},{"name":"Spinner","sourcePath":"components/Progress/Progress.jsx"},{"name":"MONO","sourcePath":"components/core.js"},{"name":"RAMP","sourcePath":"components/core.js"},{"name":"SECOND_SET","sourcePath":"components/core.js"},{"name":"DANGER","sourcePath":"components/core.js"},{"name":"SURFACES","sourcePath":"components/core.js"},{"name":"GEOMETRY","sourcePath":"components/core.js"},{"name":"TEXTURES","sourcePath":"components/core.js"},{"name":"MOTION","sourcePath":"components/core.js"},{"name":"ANIMATIONS","sourcePath":"components/core.js"},{"name":"MOTION_CSS","sourcePath":"components/core.js"},{"name":"BLOCKS","sourcePath":"components/core.js"},{"name":"BOX","sourcePath":"components/core.js"},{"name":"SPINNER_FRAMES","sourcePath":"components/core.js"},{"name":"PULSE_FRAMES","sourcePath":"components/core.js"},{"name":"LABEL_CSS","sourcePath":"components/core.js"},{"name":"TopBar","sourcePath":"components/Nav/Nav.jsx"},{"name":"NavItem","sourcePath":"components/Nav/Nav.jsx"},{"name":"Tabs","sourcePath":"components/Nav/Nav.jsx"},{"name":"Breadcrumbs","sourcePath":"components/Nav/Nav.jsx"},{"name":"Stepper","sourcePath":"components/Nav/Nav.jsx"},{"name":"Pagination","sourcePath":"components/Nav/Nav.jsx"},{"name":"Modal","sourcePath":"components/Overlay/Overlay.jsx"},{"name":"Toast","sourcePath":"components/Overlay/Overlay.jsx"},{"name":"Tooltip","sourcePath":"components/Overlay/Overlay.jsx"},{"name":"DropdownMenu","sourcePath":"components/Menu/Menu.jsx"},{"name":"Popover","sourcePath":"components/Menu/Menu.jsx"},{"name":"DataGrid","sourcePath":"components/Data/Data.jsx"},{"name":"MetricTile","sourcePath":"components/Data/Data.jsx"},{"name":"KeyValueList","sourcePath":"components/Data/Data.jsx"},{"name":"Avatar","sourcePath":"components/Data/Data.jsx"},{"name":"EmptyState","sourcePath":"components/Data/Data.jsx"},{"name":"Accordion","sourcePath":"components/Disclosure/Disclosure.jsx"},{"name":"TreeView","sourcePath":"components/Disclosure/Disclosure.jsx"},{"name":"WaterfallSpectrogram","sourcePath":"components/Chart/Chart.jsx"},{"name":"CosmoRadar","sourcePath":"components/Chart/Chart.jsx"},{"name":"BraidedHorizon","sourcePath":"components/Chart/Chart.jsx"},{"name":"SectorTreemap","sourcePath":"components/Chart/Chart.jsx"},{"name":"SignalFluxChord","sourcePath":"components/Chart/Chart.jsx"},{"name":"AsciiSparkline","sourcePath":"components/Chart/Chart.jsx"},{"name":"RadialTachometer","sourcePath":"components/Chart/Chart.jsx"},{"name":"Emblem","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"EmblemCluster","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"EmblemGrid","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"EmblemBadge","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"SIZES","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"EMBLEM_MOTIFS","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"CANONICAL_CODES","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"RAMP_STOPS","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"COLORWAYS","sourcePath":"components/Emblem/Emblem.jsx"},{"name":"renderEmblemSvgString","sourcePath":"components/Emblem/Emblem.jsx"}],"sourceHashes":{"components/Badge/Badge.jsx":"eb82d18bd174","components/Button/Button.jsx":"edc904e4c6fa","components/Card/Card.jsx":"612f273ccc6d","components/Field/Field.jsx":"122c569d40d4","components/NodeCard/NodeCard.jsx":"d4356ead4638","components/Progress/Progress.jsx":"2b94566cc7f6","components/core.js":"09702ac43f1f","glitch.js":"6808173b5415","tailwind.config.js":"16f4554e8127","tweaks-panel.jsx":"d259e3a86f73","ui_kits/pantry/data.js":"07ead0798fde","ui_kits/pantry/ui.jsx":"0b0ce058fc0b","ui_kits/pantry/views-a.jsx":"1b226f594cb0","ui_kits/pantry/views-b.jsx":"a75a066a8393","components/Nav/Nav.jsx":"53cad2ef35cb","components/Overlay/Overlay.jsx":"3c3ee71b6c49","components/Menu/Menu.jsx":"0f474e8f3def","components/Data/Data.jsx":"6c5691cf79f5","components/Disclosure/Disclosure.jsx":"2988f757a59f","components/Chart/Chart.jsx":"f67b32ff373e","components/Emblem/Emblem.jsx":"38e364a23890"},"inlinedExternals":[],"unexposedExports":[{"name":"animationStyle","sourcePath":"components/core.js"},{"name":"asciiBar","sourcePath":"components/core.js"},{"name":"asciiTexture","sourcePath":"components/core.js"},{"name":"checkerFill","sourcePath":"components/core.js"},{"name":"geometryStyle","sourcePath":"components/core.js"},{"name":"glitchAttrs","sourcePath":"components/core.js"},{"name":"glitchClass","sourcePath":"components/core.js"},{"name":"hueOf","sourcePath":"components/core.js"},{"name":"injectCSS","sourcePath":"components/core.js"},{"name":"rampFor","sourcePath":"components/core.js"},{"name":"signalFilter","sourcePath":"components/core.js"},{"name":"stopIndex","sourcePath":"components/core.js"},{"name":"surfaceOf","sourcePath":"components/core.js"},{"name":"textureFill","sourcePath":"components/core.js"}]} */
 
 (() => {
 
@@ -1028,7 +1028,7 @@ function Field({
     }
   }, " *") : null), hint ? /*#__PURE__*/React.createElement("span", {
     style: {
-      color: s.faint,
+      color: s.dim,
       letterSpacing: '.1em'
     }
   }, hint) : null) : null, control, msg ? /*#__PURE__*/React.createElement("p", {
@@ -1440,7 +1440,7 @@ function SectorCard({
     key: i,
     style: {
       background: '#000',
-      color: fillFor(k),
+      color: (STATUS[k] || STATUS.nominal).dim ? 'rgba(255,255,255,.55)' : fillFor(k),
       fontSize: 8,
       fontWeight: 700,
       letterSpacing: '.1em',
@@ -1609,7 +1609,7 @@ function Progress({
     }
   }, /*#__PURE__*/React.createElement("span", null, label), /*#__PURE__*/React.createElement("span", {
     style: {
-      color: s.faint,
+      color: s.dim,
       fontVariantNumeric: 'tabular-nums'
     }
   }, note != null ? note : showValue ? pct + '%' : null)) : null, /*#__PURE__*/React.createElement("div", _extends({
@@ -1669,7 +1669,7 @@ function ProgressSegments({
     }
   }, /*#__PURE__*/React.createElement("span", null, label), /*#__PURE__*/React.createElement("span", {
     style: {
-      color: s.faint,
+      color: s.dim,
       fontVariantNumeric: 'tabular-nums'
     }
   }, n, "/", total)) : null, /*#__PURE__*/React.createElement("div", _extends({
@@ -1719,7 +1719,7 @@ function ProgressStack({
     }
   }, /*#__PURE__*/React.createElement("span", null, label), /*#__PURE__*/React.createElement("span", {
     style: {
-      color: s.faint
+      color: s.dim
     }
   }, total)) : null, /*#__PURE__*/React.createElement("div", _extends({
     className: "dd-prog-track",
@@ -1847,7 +1847,7 @@ function Spinner({
     label,
     surface
   });
-  const frames = pulse ? __ds_scope.PULSE_FRAMES : __ds_scope.SPINNER_FRAMES;
+  const frames = pulse ? PULSE_FRAMES : __ds_scope.SPINNER_FRAMES;
   const [i, setI] = React.useState(0);
   React.useEffect(() => {
     const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1886,6 +1886,3608 @@ function Spinner({
 }
 Object.assign(__ds_scope, { Progress, ProgressSegments, ProgressStack, ProgressAscii, Spinner });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/Progress/Progress.jsx", error: String((e && e.message) || e) }); }
+
+// components/Nav/Nav.jsx
+try { (() => {
+__ds_scope.injectCSS('dd-nav', `
+.dd-topbar { display: flex; align-items: stretch; height: 46px; background: #000; border: 1px solid rgba(255,255,255,.12); font-family: ${__ds_scope.MONO}; }
+.dd-brand { display: flex; align-items: center; gap: 9px; padding: 0 16px; border-right: 1px solid rgba(255,255,255,.12); flex-shrink: 0; }
+.dd-navitem { position: relative; display: flex; align-items: center; gap: 7px; padding: 0 16px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); cursor: pointer; border-right: 1px solid rgba(255,255,255,.12); transition: color 120ms linear, background 120ms linear; background: transparent; border-top: none; border-bottom: none; border-left: none; }
+.dd-navitem:hover { color: #fff; background: #1a1a18; }
+.dd-navitem.active { background: #2d6cff; color: #000; }
+.dd-sidebar { background: #000; border: 1px solid rgba(255,255,255,.12); font-family: ${__ds_scope.MONO}; display: flex; flex-direction: column; }
+.dd-sidelink { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; color: rgba(255,255,255,.55); transition: color 120ms, background 120ms; }
+.dd-sidelink:hover { color: #fff; background: #1a1a18; }
+.dd-sidelink.active { color: #2d6cff; background: rgba(45,108,255,.08); border-left: 2px solid #2d6cff; }
+.dd-tabs { display: inline-flex; align-items: center; gap: 4px; font-family: ${__ds_scope.MONO}; }
+.dd-tab-pill { padding: 6px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; cursor: pointer; border: 1px solid rgba(255,255,255,.15); background: transparent; color: rgba(255,255,255,.6); transition: all 120ms ease; }
+.dd-tab-pill:hover { color: #fff; border-color: rgba(255,255,255,.35); }
+.dd-tab-pill.active { background: #00d9ff; color: #000; border-color: #00d9ff; }
+.dd-tab-bar { padding: 8px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; cursor: pointer; border: none; background: transparent; color: rgba(255,255,255,.5); border-bottom: 2px solid transparent; transition: all 120ms ease; }
+.dd-tab-bar:hover { color: #fff; }
+.dd-tab-bar.active { color: #00d9ff; border-bottom: 2px solid #00d9ff; }
+.dd-bc { display: flex; align-items: center; gap: 8px; font-size: 11px; font-family: ${__ds_scope.MONO}; }
+.dd-bc-item { color: rgba(255,255,255,.5); cursor: pointer; transition: color 100ms; }
+.dd-bc-item:hover { color: #fff; }
+.dd-bc-item.current { color: #00d9ff; font-weight: 700; cursor: default; }
+.dd-bc-sep { color: rgba(255,255,255,.25); }
+.dd-stepper { display: flex; align-items: center; gap: 12px; font-family: ${__ds_scope.MONO}; }
+.dd-step { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.dd-step-num { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.2); font-size: 10px; }
+.dd-step.active { color: #00d9ff; }
+.dd-step.active .dd-step-num { background: #00d9ff; color: #000; border-color: #00d9ff; font-weight: 900; }
+.dd-step.done { color: #39ff6a; }
+.dd-step.done .dd-step-num { border-color: #39ff6a; color: #39ff6a; }
+.dd-pagination { display: flex; align-items: center; gap: 6px; font-family: ${__ds_scope.MONO}; }
+.dd-topbar button, .dd-tabs button, .dd-pagination button { font-family: inherit; }
+.dd-bc-item[role="button"]:focus-visible { outline: 2px solid #2d6cff; outline-offset: 2px; }
+.dd-pg-btn { min-width: 28px; height: 28px; padding: 0 6px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.18); background: transparent; color: rgba(255,255,255,.7); font-size: 11px; cursor: pointer; transition: all 100ms; }
+.dd-pg-btn:hover:not(:disabled) { border-color: #00d9ff; color: #fff; }
+.dd-pg-btn.active { background: #00d9ff; color: #000; border-color: #00d9ff; font-weight: 700; }
+.dd-pg-btn:disabled { opacity: .25; cursor: not-allowed; }
+`);
+function TopBar({
+  brand,
+  children,
+  statusText = 'SYS_NOMINAL',
+  ctaText = 'DEPLOY ▶',
+  onCtaClick,
+  surface = 'black',
+  style
+}) {
+  const s = __ds_scope.surfaceOf(surface);
+  return /*#__PURE__*/React.createElement("header", {
+    className: "dd-topbar",
+    style: {
+      background: s.panel,
+      borderColor: s.rule,
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-brand",
+    style: {
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      width: 10,
+      height: 10,
+      ...__ds_scope.checkerFill('#ff6050', '#2d6cff', 6)
+    }
+  }), brand || /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: 'Space Grotesk, sans-serif',
+      fontWeight: 900,
+      letterSpacing: '-0.02em',
+      fontSize: 16
+    }
+  }, "DIGIDELIC")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flex: 1,
+      alignItems: 'stretch'
+    }
+  }, children), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      padding: '0 14px',
+      fontSize: 10,
+      letterSpacing: '.12em',
+      color: s.dim,
+      borderLeft: `1px solid ${s.rule}`
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 6,
+      height: 6,
+      background: '#39ff6a',
+      display: 'inline-block'
+    }
+  }), /*#__PURE__*/React.createElement("span", null, statusText)), ctaText && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onCtaClick,
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      flexShrink: 0,
+      whiteSpace: 'nowrap',
+      padding: '0 16px',
+      background: '#ff2d87',
+      color: '#000',
+      font: '700 11px/1 "Geist Mono", monospace',
+      letterSpacing: '.16em',
+      textTransform: 'uppercase',
+      border: 'none',
+      cursor: 'pointer'
+    }
+  }, ctaText));
+}
+function NavItem({
+  label,
+  code,
+  active,
+  onClick,
+  glitch = true
+}) {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: `dd-navitem ${active ? 'active' : ''}`,
+    onClick: onClick
+  }, code && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 9,
+      marginRight: 4
+    }
+  }, "[", code, "]"), /*#__PURE__*/React.createElement("span", null, label));
+}
+function Tabs({
+  items,
+  activeId,
+  onChange,
+  variant = 'pill'
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-tabs"
+  }, items.map(it => {
+    const isActive = it.id === activeId;
+    const cls = variant === 'pill' ? 'dd-tab-pill' : 'dd-tab-bar';
+    return /*#__PURE__*/React.createElement("button", {
+      key: it.id,
+      type: "button",
+      className: `${cls} ${isActive ? 'active' : ''}`,
+      onClick: () => onChange(it.id)
+    }, it.label, it.count !== undefined && /*#__PURE__*/React.createElement("span", {
+      style: {
+        marginLeft: 6,
+        fontSize: 9,
+        opacity: isActive ? 0.8 : 1
+      }
+    }, "(", it.count, ")"));
+  }));
+}
+function Breadcrumbs({
+  items,
+  separator = '/',
+  onSelect
+}) {
+  return /*#__PURE__*/React.createElement("nav", {
+    className: "dd-bc",
+    "aria-label": "Breadcrumb"
+  }, items.map((it, idx) => {
+    const isLast = idx === items.length - 1;
+    return /*#__PURE__*/React.createElement(React.Fragment, {
+      key: it.id || idx
+    }, /*#__PURE__*/React.createElement("span", {
+      className: `dd-bc-item ${isLast ? 'current' : ''}`,
+      onClick: () => !isLast && onSelect && onSelect(it.id),
+      onKeyDown: e => {
+        if (!isLast && onSelect && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          onSelect(it.id);
+        }
+      },
+      role: isLast ? undefined : 'button',
+      tabIndex: isLast ? undefined : 0,
+      "aria-current": isLast ? 'page' : undefined
+    }, it.label), !isLast && /*#__PURE__*/React.createElement("span", {
+      className: "dd-bc-sep"
+    }, separator));
+  }));
+}
+function Stepper({
+  steps,
+  currentStep,
+  onStepClick
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-stepper"
+  }, steps.map((st, idx) => {
+    const isDone = idx < currentStep;
+    const isActive = idx === currentStep;
+    return /*#__PURE__*/React.createElement(React.Fragment, {
+      key: st.id || idx
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `dd-step ${isDone ? 'done' : isActive ? 'active' : ''}`,
+      style: {
+        cursor: onStepClick ? 'pointer' : 'default'
+      },
+      onClick: () => onStepClick && onStepClick(idx)
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "dd-step-num"
+    }, isDone ? '✓' : `0${idx + 1}`), /*#__PURE__*/React.createElement("span", null, st.label)), idx < steps.length - 1 && /*#__PURE__*/React.createElement("div", {
+      style: {
+        width: 24,
+        height: 1,
+        background: isDone ? '#39ff6a' : 'rgba(255,255,255,.15)'
+      }
+    }));
+  }));
+}
+function Pagination({
+  currentPage,
+  totalPages,
+  onPageChange,
+  totalItems
+}) {
+  const pages = Array.from({
+    length: totalPages
+  }, (_, i) => i + 1);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-pagination"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "dd-pg-btn",
+    disabled: currentPage <= 1,
+    onClick: () => onPageChange(currentPage - 1)
+  }, "\u25C0"), pages.map(p => /*#__PURE__*/React.createElement("button", {
+    key: p,
+    type: "button",
+    className: `dd-pg-btn ${p === currentPage ? 'active' : ''}`,
+    onClick: () => onPageChange(p)
+  }, p)), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "dd-pg-btn",
+    disabled: currentPage >= totalPages,
+    onClick: () => onPageChange(currentPage + 1)
+  }, "\u25B6"), totalItems && /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 12,
+      fontSize: 10,
+      color: 'rgba(255,255,255,.55)',
+      letterSpacing: '.1em'
+    }
+  }, "PAGE ", currentPage, " OF ", totalPages, " // ", totalItems, " NODES"));
+}
+Object.assign(__ds_scope, { TopBar, NavItem, Tabs, Breadcrumbs, Stepper, Pagination });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/Nav/Nav.jsx", error: String((e && e.message) || e) }); }
+
+// components/Overlay/Overlay.jsx
+try { (() => {
+const { useState } = React;
+__ds_scope.injectCSS('dd-overlay', `
+.dd-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+.dd-modal { width: 100%; max-width: 440px; background: #111110; border: 1px solid #2d6cff; box-shadow: 0 16px 48px rgba(0,0,0,.9); font-family: ${__ds_scope.MONO}; display: flex; flex-direction: column; }
+.dd-modal-hd { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.dd-modal-title { font-family: 'Space Grotesk', sans-serif; font-weight: 900; font-size: 16px; text-transform: uppercase; letter-spacing: -0.01em; margin: 0; }
+.dd-modal-x { cursor: pointer; color: rgba(255,255,255,.4); font-family: inherit; font-size: 14px; padding: 4px; transition: color 100ms; background: none; border: none; }
+.dd-modal-x:hover { color: #fff; }
+.dd-modal-bd { padding: 16px; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,.7); }
+.dd-modal-ft { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid rgba(255,255,255,.1); }
+.dd-modal-ft button { font-family: inherit; letter-spacing: .12em; text-transform: uppercase; }
+.dd-toast-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 360px; font-family: ${__ds_scope.MONO}; }
+.dd-toast { background: #0a0a0a; border: 1px solid rgba(255,255,255,.12); border-left-width: 4px; display: flex; gap: 12px; padding: 12px 14px; align-items: flex-start; }
+.dd-toast.ok { border-left-color: #39ff6a; }
+.dd-toast.warn { border-left-color: #ff5a00; }
+.dd-toast.err { border-left-color: #ff0066; background: rgba(255,0,102,.05); }
+.dd-toast.info { border-left-color: #00d9ff; }
+.dd-toast-ic { font-size: 13px; line-height: 1.2; flex-shrink: 0; }
+.dd-toast.ok .dd-toast-ic { color: #39ff6a; }
+.dd-toast.warn .dd-toast-ic { color: #ff5a00; }
+.dd-toast.err .dd-toast-ic { color: #ff0066; }
+.dd-toast.info .dd-toast-ic { color: #00d9ff; }
+.dd-toast-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 3px; }
+.dd-toast-msg { font-size: 11px; color: rgba(255,255,255,.55); line-height: 1.5; }
+.dd-tt-wrapper { position: relative; display: inline-flex; }
+.dd-tt-content { position: absolute; background: #2d6cff; color: #000; font-family: ${__ds_scope.MONO}; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 5px 9px; white-space: nowrap; pointer-events: none; z-index: 50; }
+.dd-tt-content.top { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.dd-tt-content.bottom { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+`);
+function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  primaryAction,
+  secondaryAction,
+  accentColor = '#2d6cff'
+}) {
+  if (!open) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-scrim",
+    onClick: onClose
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-modal",
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": title,
+    style: {
+      borderColor: accentColor
+    },
+    onClick: e => e.stopPropagation()
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-modal-hd"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "dd-modal-title"
+  }, title), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "dd-modal-x",
+    onClick: onClose,
+    "aria-label": "Close"
+  }, "\u2715")), /*#__PURE__*/React.createElement("div", {
+    className: "dd-modal-bd"
+  }, children), (primaryAction || secondaryAction) && /*#__PURE__*/React.createElement("div", {
+    className: "dd-modal-ft"
+  }, secondaryAction && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: secondaryAction.onClick,
+    style: {
+      padding: '6px 12px',
+      background: 'transparent',
+      border: '1px solid rgba(255,255,255,.25)',
+      color: '#fff',
+      fontSize: 10,
+      cursor: 'pointer'
+    }
+  }, secondaryAction.label), primaryAction && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: primaryAction.onClick,
+    style: {
+      padding: '6px 14px',
+      background: primaryAction.variant === 'danger' ? '#ff0066' : accentColor,
+      border: 'none',
+      color: '#000',
+      fontSize: 10,
+      fontWeight: 700,
+      cursor: 'pointer'
+    }
+  }, primaryAction.label))));
+}
+function Toast({
+  status = 'ok',
+  title,
+  message,
+  onDismiss,
+  id
+}) {
+  const icon = status === 'ok' ? '▶' : status === 'warn' ? '▲' : status === 'err' ? '▲' : '◈';
+  return /*#__PURE__*/React.createElement("div", {
+    className: `dd-toast ${status}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "dd-toast-ic"
+  }, icon), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-toast-title"
+  }, title), message && /*#__PURE__*/React.createElement("div", {
+    className: "dd-toast-msg"
+  }, message)), onDismiss && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => onDismiss(id),
+    "aria-label": "Dismiss",
+    style: {
+      background: 'none',
+      border: 'none',
+      color: 'rgba(255,255,255,.3)',
+      cursor: 'pointer',
+      fontFamily: 'inherit',
+      fontSize: 11
+    }
+  }, "\u2715"));
+}
+function Tooltip({
+  content,
+  position = 'top',
+  children,
+  accent = '#2d6cff',
+  defaultOpen = false
+}) {
+  const [show, setShow] = useState(defaultOpen);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-tt-wrapper",
+    onMouseEnter: () => setShow(true),
+    onMouseLeave: () => setShow(false),
+    onFocus: () => setShow(true),
+    onBlur: () => setShow(false)
+  }, children, show && /*#__PURE__*/React.createElement("div", {
+    className: `dd-tt-content ${position}`,
+    style: {
+      background: accent
+    }
+  }, content));
+}
+Object.assign(__ds_scope, { Modal, Toast, Tooltip });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/Overlay/Overlay.jsx", error: String((e && e.message) || e) }); }
+
+// components/Menu/Menu.jsx
+try { (() => {
+const { useState, useRef, useEffect } = React;
+__ds_scope.injectCSS('dd-menu', `
+.dd-menu-wrapper { position: relative; display: inline-block; font-family: ${__ds_scope.MONO}; }
+.dd-menu-panel { position: absolute; top: calc(100% + 4px); left: 0; min-width: 210px; background: #111110; border: 1px solid rgba(255,255,255,.16); padding: 4px 0; z-index: 100; box-shadow: 0 12px 32px rgba(0,0,0,.85); }
+.dd-menu-panel.right { left: auto; right: 0; }
+.dd-mi { display: flex; align-items: center; gap: 9px; padding: 7px 12px; font-family: inherit; font-size: 11px; color: rgba(255,255,255,.65); cursor: pointer; transition: background 100ms, color 100ms; background: none; border: none; width: 100%; text-align: left; }
+.dd-mi:hover:not(:disabled) { background: #1a1a18; color: #fff; }
+.dd-mi:disabled { opacity: .3; cursor: not-allowed; }
+.dd-mi.danger { color: #ff0066; }
+.dd-mi.danger:hover { background: rgba(255,0,102,.12); color: #ff0066; }
+.dd-mi-k { margin-left: auto; font-size: 8px; letter-spacing: .08em; color: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.14); padding: 1px 4px; }
+.dd-msep { height: 1px; background: rgba(255,255,255,.1); margin: 4px 0; }
+.dd-mhd { padding: 6px 12px 3px; font-size: 8px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.dd-popover { width: 240px; background: #111110; border: 1px solid #00d9ff; font-family: ${__ds_scope.MONO}; position: absolute; top: calc(100% + 8px); left: 0; z-index: 100; box-shadow: 0 12px 36px rgba(0,0,0,.9); }
+.dd-popover-hd { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #00d9ff; }
+.dd-popover-bd { padding: 12px; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,.7); }
+.dd-popover-ft { padding: 8px 12px; border-top: 1px solid rgba(255,255,255,.1); display: flex; gap: 6px; justify-content: flex-end; }
+`);
+function DropdownMenu({
+  trigger,
+  items,
+  align = 'left',
+  defaultOpen = false
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const ref = useRef(null);
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-menu-wrapper",
+    ref: ref
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: () => setOpen(!open)
+  }, trigger), open && /*#__PURE__*/React.createElement("div", {
+    className: `dd-menu-panel ${align === 'right' ? 'right' : ''}`
+  }, items.map((it, idx) => {
+    if (it.divider) return /*#__PURE__*/React.createElement("div", {
+      key: idx,
+      className: "dd-msep"
+    });
+    if (it.header) return /*#__PURE__*/React.createElement("div", {
+      key: idx,
+      className: "dd-mhd"
+    }, it.header);
+    return /*#__PURE__*/React.createElement("button", {
+      key: it.id || idx,
+      type: "button",
+      disabled: it.disabled,
+      className: `dd-mi ${it.danger ? 'danger' : ''}`,
+      onClick: () => {
+        if (it.onClick) it.onClick();
+        setOpen(false);
+      }
+    }, it.icon && /*#__PURE__*/React.createElement("span", {
+      style: {
+        width: 14,
+        textAlign: 'center'
+      }
+    }, it.icon), /*#__PURE__*/React.createElement("span", null, it.label), it.shortcut && /*#__PURE__*/React.createElement("span", {
+      className: "dd-mi-k"
+    }, it.shortcut));
+  })));
+}
+function Popover({
+  trigger,
+  title,
+  children,
+  open: controlledOpen,
+  onOpenChange
+}) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const isControlled = controlledOpen !== undefined;
+  const open = isControlled ? controlledOpen : uncontrolledOpen;
+  const setOpen = isControlled ? onOpenChange : setUncontrolledOpen;
+  const ref = useRef(null);
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [setOpen]);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-menu-wrapper",
+    ref: ref
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: () => setOpen(!open)
+  }, trigger), open && /*#__PURE__*/React.createElement("div", {
+    className: "dd-popover"
+  }, title && /*#__PURE__*/React.createElement("div", {
+    className: "dd-popover-hd"
+  }, title), /*#__PURE__*/React.createElement("div", {
+    className: "dd-popover-bd"
+  }, children)));
+}
+Object.assign(__ds_scope, { DropdownMenu, Popover });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/Menu/Menu.jsx", error: String((e && e.message) || e) }); }
+
+// components/Data/Data.jsx
+try { (() => {
+__ds_scope.injectCSS('dd-data', `
+.dd-datagrid { width: 100%; border-collapse: collapse; font-family: ${__ds_scope.MONO}; font-size: 11px; border: 1px solid rgba(255,255,255,.12); }
+.dd-datagrid th { text-align: left; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.14); background: #080808; font-weight: 700; }
+.dd-datagrid td { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.07); font-variant-numeric: tabular-nums; }
+.dd-datagrid tr:last-child td { border-bottom: none; }
+.dd-datagrid tr.selectable { cursor: pointer; transition: background 100ms; }
+.dd-datagrid tr.selectable:hover td { background: #131312; }
+.dd-datagrid tr.selected td { background: rgba(45,108,255,.15); color: #fff; }
+.dd-metrictile { background: #0c0c0b; border: 1px solid rgba(255,255,255,.12); padding: 14px 16px; font-family: ${__ds_scope.MONO}; display: flex; flex-direction: column; gap: 8px; }
+.dd-metrictile-val { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+.dd-kv-row { display: flex; align-items: baseline; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-family: ${__ds_scope.MONO}; font-size: 11px; }
+.dd-kv-k { color: rgba(255,255,255,.45); letter-spacing: .1em; text-transform: uppercase; font-size: 10px; }
+.dd-kv-v { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dd-avatar { position: relative; display: inline-flex; align-items: center; justify-content: center; background: #1a1a18; border: 1px solid rgba(255,255,255,.15); font-family: 'Space Grotesk', sans-serif; font-weight: 900; }
+.dd-avatar.sm { width: 28px; height: 28px; font-size: 11px; }
+.dd-avatar.md { width: 38px; height: 38px; font-size: 14px; }
+.dd-avatar.lg { width: 50px; height: 50px; font-size: 18px; }
+.dd-avatar-beacon { position: absolute; bottom: -2px; right: -2px; width: 8px; height: 8px; border: 2px solid #000; }
+.dd-empty { border: 1px dashed rgba(255,255,255,.2); padding: 36px 24px; text-align: center; font-family: ${__ds_scope.MONO}; background: rgba(255,255,255,.01); }
+`);
+function DataGrid({
+  columns,
+  data,
+  onRowClick,
+  selectedId,
+  keyField = 'id'
+}) {
+  return /*#__PURE__*/React.createElement("table", {
+    className: "dd-datagrid"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, columns.map(c => /*#__PURE__*/React.createElement("th", {
+    key: c.key,
+    style: {
+      textAlign: c.align || 'left'
+    }
+  }, c.header)))), /*#__PURE__*/React.createElement("tbody", null, data.map((row, idx) => {
+    const id = row[keyField] || idx;
+    const isSelected = selectedId === id;
+    return /*#__PURE__*/React.createElement("tr", {
+      key: id,
+      className: `selectable ${isSelected ? 'selected' : ''}`,
+      onClick: () => onRowClick && onRowClick(row)
+    }, columns.map(c => /*#__PURE__*/React.createElement("td", {
+      key: c.key,
+      style: {
+        textAlign: c.align || 'left'
+      }
+    }, c.render ? c.render(row) : row[c.key])));
+  })));
+}
+function MetricTile({
+  label,
+  value,
+  unit,
+  delta,
+  deltaType = 'pos',
+  accent = '#2d6cff'
+}) {
+  const deltaCol = deltaType === 'pos' ? '#39ff6a' : deltaType === 'neg' ? '#ff0066' : 'rgba(255,255,255,.5)';
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-metrictile"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 9,
+      letterSpacing: '.18em',
+      textTransform: 'uppercase',
+      color: 'rgba(255,255,255,.55)'
+    }
+  }, label), /*#__PURE__*/React.createElement("div", {
+    className: "dd-metrictile-val",
+    style: {
+      color: accent
+    }
+  }, value, unit && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      marginLeft: 4,
+      color: 'rgba(255,255,255,.5)'
+    }
+  }, unit)), delta && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 10,
+      color: deltaCol,
+      letterSpacing: '.06em'
+    }
+  }, deltaType === 'pos' ? '▲ ' : deltaType === 'neg' ? '▼ ' : '', delta));
+}
+function KeyValueList({
+  items
+}) {
+  return /*#__PURE__*/React.createElement("div", null, items.map(it => /*#__PURE__*/React.createElement("div", {
+    key: it.key,
+    className: "dd-kv-row"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "dd-kv-k"
+  }, it.key), /*#__PURE__*/React.createElement("span", {
+    className: "dd-kv-v"
+  }, it.value))));
+}
+function Avatar({
+  initials,
+  status,
+  size = 'md',
+  accent = '#2d6cff'
+}) {
+  const beaconColor = status === 'online' ? '#39ff6a' : status === 'busy' ? '#ff5a00' : '#ff0066';
+  return /*#__PURE__*/React.createElement("div", {
+    className: `dd-avatar ${size}`,
+    style: {
+      color: accent
+    }
+  }, initials, status && /*#__PURE__*/React.createElement("span", {
+    className: "dd-avatar-beacon",
+    style: {
+      background: beaconColor
+    }
+  }));
+}
+function EmptyState({
+  title,
+  description,
+  actionText,
+  onAction,
+  icon = '◈'
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-empty"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 24,
+      marginBottom: 10,
+      color: '#00d9ff'
+    }
+  }, icon), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'Space Grotesk, sans-serif',
+      fontWeight: 900,
+      fontSize: 15,
+      textTransform: 'uppercase',
+      marginBottom: 6
+    }
+  }, title), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: 'rgba(255,255,255,.5)',
+      maxWidth: 420,
+      margin: '0 auto 16px',
+      lineHeight: 1.6
+    }
+  }, description), actionText && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onAction,
+    style: {
+      padding: '7px 16px',
+      background: '#2d6cff',
+      border: 'none',
+      color: '#000',
+      fontFamily: 'inherit',
+      fontSize: 10,
+      fontWeight: 700,
+      letterSpacing: '.12em',
+      cursor: 'pointer',
+      textTransform: 'uppercase'
+    }
+  }, actionText));
+}
+Object.assign(__ds_scope, { DataGrid, MetricTile, KeyValueList, Avatar, EmptyState });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/Data/Data.jsx", error: String((e && e.message) || e) }); }
+
+// components/Disclosure/Disclosure.jsx
+try { (() => {
+const { useState } = React;
+__ds_scope.injectCSS('dd-disclosure', `
+.dd-acc { border: 1px solid rgba(255,255,255,.12); font-family: ${__ds_scope.MONO}; }
+.dd-acc-item { border-bottom: 1px solid rgba(255,255,255,.08); }
+.dd-acc-item:last-child { border-bottom: none; }
+.dd-acc-h { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.65); transition: color .12s, background .12s; background: none; border: none; width: 100%; text-align: left; }
+.dd-acc-h:hover { color: #fff; background: #111110; }
+.dd-acc-item.open .dd-acc-h { color: #ff5a00; background: #111110; }
+.dd-acc-cv { width: 12px; flex-shrink: 0; font-size: 10px; transition: transform .18s ease; display: inline-block; }
+.dd-acc-item.open .dd-acc-cv { transform: rotate(90deg); }
+.dd-acc-bd { padding: 0 14px 14px 36px; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,.55); }
+.dd-tree { border: 1px solid rgba(255,255,255,.12); background: #080808; padding: 6px 0; font-size: 11px; font-family: ${__ds_scope.MONO}; }
+.dd-tn { display: flex; align-items: center; gap: 8px; padding: 6px 12px; cursor: pointer; color: rgba(255,255,255,.6); transition: all 100ms; }
+.dd-tn:hover { color: #fff; background: #141412; }
+.dd-tn.selected { background: #ff5a00; color: #000; font-weight: 700; }
+.dd-drawer-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 1000; }
+.dd-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 320px; background: #111110; border-left: 1px solid #ff5a00; z-index: 1001; font-family: ${__ds_scope.MONO}; display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0,0,0,.9); }
+`);
+function Accordion({
+  items,
+  defaultOpenId,
+  allowMultiple = false
+}) {
+  const [openIds, setOpenIds] = useState(defaultOpenId ? [defaultOpenId] : []);
+  const toggle = id => {
+    if (allowMultiple) {
+      setOpenIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+    } else {
+      setOpenIds(prev => prev.includes(id) ? [] : [id]);
+    }
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-acc"
+  }, items.map(it => {
+    const isOpen = openIds.includes(it.id);
+    return /*#__PURE__*/React.createElement("div", {
+      key: it.id,
+      className: `dd-acc-item ${isOpen ? 'open' : ''}`
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "dd-acc-h",
+      onClick: () => toggle(it.id)
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "dd-acc-cv"
+    }, "\u25B6"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        flex: 1
+      }
+    }, it.title), it.badge && /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 9
+      }
+    }, "[", it.badge, "]")), isOpen && /*#__PURE__*/React.createElement("div", {
+      className: "dd-acc-bd"
+    }, it.content));
+  }));
+}
+function TreeView({
+  data,
+  selectedId,
+  onSelect,
+  defaultExpanded = []
+}) {
+  const [expanded, setExpanded] = useState(() => Object.fromEntries(defaultExpanded.map(id => [id, true])));
+  const toggleExpand = id => {
+    setExpanded(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+  const renderNodes = (nodes, level = 0) => {
+    return nodes.map(n => {
+      const hasChildren = n.children && n.children.length > 0;
+      const isExpanded = !!expanded[n.id];
+      const isSelected = n.id === selectedId;
+      return /*#__PURE__*/React.createElement(React.Fragment, {
+        key: n.id
+      }, /*#__PURE__*/React.createElement("div", {
+        className: `dd-tn ${isSelected ? 'selected' : ''}`,
+        style: {
+          paddingLeft: 12 + level * 16
+        },
+        onClick: () => {
+          if (hasChildren) toggleExpand(n.id);
+          if (onSelect) onSelect(n.id);
+        }
+      }, hasChildren ? /*#__PURE__*/React.createElement("span", {
+        style: {
+          width: 10,
+          fontSize: 9
+        }
+      }, isExpanded ? '▼' : '▶') : /*#__PURE__*/React.createElement("span", {
+        style: {
+          width: 10,
+          fontSize: 8,
+          opacity: 0.4
+        }
+      }, "\u2022"), /*#__PURE__*/React.createElement("span", {
+        style: {
+          color: isSelected ? '#000' : '#00d9ff'
+        }
+      }, n.icon || (hasChildren ? '📁' : '📄')), /*#__PURE__*/React.createElement("span", null, n.label)), hasChildren && isExpanded && renderNodes(n.children, level + 1));
+    });
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-tree"
+  }, renderNodes(data));
+}
+Object.assign(__ds_scope, { Accordion, TreeView });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/Disclosure/Disclosure.jsx", error: String((e && e.message) || e) }); }
+
+// components/Chart/Chart.jsx
+try { (() => {
+const { useEffect, useRef, useState, useMemo } = React;
+const d3 = window.d3;
+__ds_scope.injectCSS('dd-chart', `
+.dd-chart-box {
+  background: #080808;
+  border: 1px solid rgba(255,255,255,.14);
+  font-family: ${__ds_scope.MONO};
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.dd-chart-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #0f0f0e;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+}
+.dd-chart-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #fff;
+}
+.dd-chart-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: rgba(255,255,255,.45);
+}
+.dd-chart-hud {
+  position: absolute;
+  top: 40px;
+  right: 12px;
+  background: rgba(0,0,0,.85);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 6px 10px;
+  font-size: 10px;
+  line-height: 1.5;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  z-index: 10;
+}
+.dd-chart-crosshair {
+  pointer-events: none;
+  stroke: rgba(255,255,255,.4);
+  stroke-dasharray: 2 2;
+}
+.dd-spark-block {
+  display: inline-block;
+  font-family: ${__ds_scope.MONO};
+  line-height: 1;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.dd-gauge-tick {
+  transition: opacity 120ms ease;
+}
+`);
+
+// Canonical 10-stop spectral palette hexes
+const COLOR_RAMP_HEX = ['#c800ff',
+// magenta
+'#ff2d87',
+// pink
+'#ff6050',
+// coral
+'#ff5a00',
+// orange
+'#c6ff3a',
+// lime
+'#39ff6a',
+// green
+'#00d9ff',
+// cyan
+'#2d6cff',
+// cobalt
+'#4653e8',
+// indigo
+'#8a3fb0' // violet
+];
+
+/**
+ * 1. WATERFALL SPECTROGRAM
+ * Cascading frequency/time matrix representing spectral energy density.
+ * Discrete color quantization through the Digidelic canonical ramp.
+ */
+function WaterfallSpectrogram({
+  width = 640,
+  height = 240,
+  bins = 64,
+  speed = 40,
+  gain = 1.0,
+  freeze = false,
+  preset = 'pulsar',
+  accent = '#00d9ff',
+  title = 'SPECTROGRAM // RF MESH FREQ CASCADE',
+  subtitle = '433.92 MHz BANDWIDTH',
+  surface = 'black'
+}) {
+  const canvasRef = useRef(null);
+  const [hoverInfo, setHoverInfo] = useState(null);
+  const [peakFreq, setPeakFreq] = useState(4.32);
+  const s = __ds_scope.surfaceOf(surface);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+
+    // Buffer for history
+    const historyRows = Math.floor(h);
+    const rowData = [];
+
+    // Precalculate palette RGB
+    const palette = COLOR_RAMP_HEX.map(hex => {
+      const c = d3.color(hex);
+      return [c.r, c.g, c.b];
+    });
+    function sampleColor(val) {
+      if (val <= 0.05) return [10, 10, 10];
+      const idx = Math.min(palette.length - 1, Math.floor(val * palette.length));
+      return palette[idx];
+    }
+    let phase = 0;
+    let animId;
+    function render() {
+      if (!freeze) {
+        phase += 0.08;
+        // Generate spectral frame
+        const frame = new Float32Array(bins);
+        let maxVal = 0;
+        let maxBin = 0;
+        for (let i = 0; i < bins; i++) {
+          const normX = i / bins;
+          let val = 0;
+          if (preset === 'pulsar') {
+            const harmonic1 = Math.sin(normX * 12 + phase) * Math.cos(normX * 4);
+            const harmonic2 = Math.sin(normX * 32 - phase * 1.5) * 0.5;
+            const carrier = Math.exp(-Math.pow((normX - 0.42 - Math.sin(phase * 0.2) * 0.15) * 14, 2));
+            const noise = (Math.random() - 0.5) * 0.18;
+            val = Math.max(0, (carrier * 1.2 + harmonic1 * 0.3 + harmonic2 * 0.2 + noise) * gain);
+          } else if (preset === 'carrier_sweep') {
+            const sweepCenter = Math.sin(phase * 0.3) * 0.5 + 0.5;
+            const beam = Math.exp(-Math.pow((normX - sweepCenter) * 22, 2));
+            const sidebandL = Math.exp(-Math.pow((normX - (sweepCenter - 0.12)) * 34, 2)) * 0.6;
+            const sidebandR = Math.exp(-Math.pow((normX - (sweepCenter + 0.12)) * 34, 2)) * 0.6;
+            const noise = Math.random() * 0.12;
+            val = Math.max(0, (beam + sidebandL + sidebandR + noise) * gain);
+          } else if (preset === 'harmonic') {
+            const f1 = Math.exp(-Math.pow((normX - 0.2) * 28, 2));
+            const f2 = Math.exp(-Math.pow((normX - 0.4) * 28, 2)) * 0.8;
+            const f3 = Math.exp(-Math.pow((normX - 0.6) * 28, 2)) * 0.5;
+            const f4 = Math.exp(-Math.pow((normX - 0.8) * 28, 2)) * 0.3;
+            const pulse = Math.sin(phase * 2) > 0.3 ? 1 : 0.2;
+            val = Math.max(0, ((f1 + f2 + f3 + f4) * pulse + Math.random() * 0.1) * gain);
+          } else {
+            // Cosmic noise
+            val = Math.max(0, (Math.random() * 0.8 + Math.sin(normX * 8 + phase) * 0.2) * gain);
+          }
+          val = Math.min(1.0, val);
+          frame[i] = val;
+          if (val > maxVal) {
+            maxVal = val;
+            maxBin = i;
+          }
+        }
+        setPeakFreq(+(maxBin / bins * 12.8 + 0.1).toFixed(2));
+
+        // Push to history
+        rowData.unshift(frame);
+        if (rowData.length > historyRows) rowData.pop();
+
+        // Draw waterfall
+        const imgData = ctx.createImageData(w, h);
+        const data = imgData.data;
+        for (let y = 0; y < rowData.length; y++) {
+          const row = rowData[y];
+          for (let x = 0; x < w; x++) {
+            const binIdx = Math.floor(x / w * bins);
+            const val = row[binIdx] || 0;
+            const rgb = sampleColor(val);
+            const px = (y * w + x) * 4;
+            data[px] = rgb[0];
+            data[px + 1] = rgb[1];
+            data[px + 2] = rgb[2];
+            data[px + 3] = 255;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+
+        // Draw grid overlay
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = 1; i < 8; i++) {
+          const gx = w / 8 * i;
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+        }
+        for (let j = 1; j < 4; j++) {
+          const gy = h / 4 * j;
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+        }
+        ctx.stroke();
+      }
+      animId = setTimeout(() => {
+        requestAnimationFrame(render);
+      }, speed);
+    }
+    render();
+    return () => {
+      clearTimeout(animId);
+    };
+  }, [bins, speed, gain, freeze, preset]);
+  const handleMouseMove = e => {
+    const rect = canvasRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const freq = (x / width * 12.8 + 0.1).toFixed(2);
+    const dbm = (-12 - (1 - y / height) * 80).toFixed(1);
+    setHoverInfo({
+      x,
+      y,
+      freq,
+      dbm
+    });
+  };
+  const handleMouseLeave = () => setHoverInfo(null);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-box",
+    style: {
+      width,
+      background: s.bg,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hd",
+    style: {
+      background: s.panel,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-title"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 8,
+      height: 8,
+      background: accent
+    }
+  }), /*#__PURE__*/React.createElement("span", null, title)), /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-status"
+  }, /*#__PURE__*/React.createElement("span", null, "PEAK: ", /*#__PURE__*/React.createElement("b", null, peakFreq, " kHz")), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, subtitle), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: freeze ? '#ff6050' : '#39ff6a'
+    }
+  }, freeze ? '● PAUSED' : '▶ CAPTURING'))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      width,
+      height
+    },
+    onMouseMove: handleMouseMove,
+    onMouseLeave: handleMouseLeave
+  }, /*#__PURE__*/React.createElement("canvas", {
+    ref: canvasRef,
+    width: width,
+    height: height,
+    style: {
+      display: 'block',
+      width: '100%',
+      height: '100%'
+    }
+  }), hoverInfo && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("svg", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      width: '100%',
+      height: '100%',
+      pointerEvents: 'none'
+    }
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: hoverInfo.x,
+    y1: 0,
+    x2: hoverInfo.x,
+    y2: height,
+    className: "dd-chart-crosshair"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: 0,
+    y1: hoverInfo.y,
+    x2: width,
+    y2: hoverInfo.y,
+    className: "dd-chart-crosshair"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hud",
+    style: {
+      top: 10,
+      left: Math.min(hoverInfo.x + 10, width - 150)
+    }
+  }, /*#__PURE__*/React.createElement("div", null, "FREQ: ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: accent,
+      fontWeight: 700
+    }
+  }, hoverInfo.freq, " kHz")), /*#__PURE__*/React.createElement("div", null, "PWR: ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#ff2d87',
+      fontWeight: 700
+    }
+  }, hoverInfo.dbm, " dBm")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: 'rgba(255,255,255,.55)',
+      fontSize: 9
+    }
+  }, "SAMPLE #0x", Math.floor(hoverInfo.x).toString(16).toUpperCase())))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      padding: '4px 10px',
+      fontSize: 9,
+      color: 'rgba(255,255,255,.55)',
+      borderTop: '1px solid rgba(255,255,255,.08)',
+      background: '#050505'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "0.10 kHz"), /*#__PURE__*/React.createElement("span", null, "3.20 kHz"), /*#__PURE__*/React.createElement("span", null, "6.40 kHz"), /*#__PURE__*/React.createElement("span", null, "9.60 kHz"), /*#__PURE__*/React.createElement("span", null, "12.80 kHz")));
+}
+
+/**
+ * 2. COSMORADAR
+ * Decagonal / Polar multi-vector phase-space constellation.
+ * Raw hex tick markers, multiple vector envelopes, wandering trajectory point, and centroid calculation.
+ */
+function CosmoRadar({
+  size = 360,
+  metrics = [{
+    key: 'lat',
+    label: 'LATENCY',
+    value: 0.78,
+    hex: '0xC7'
+  }, {
+    key: 'qrm',
+    label: 'QUORUM',
+    value: 0.92,
+    hex: '0xEB'
+  }, {
+    key: 'ent',
+    label: 'ENTROPY',
+    value: 0.45,
+    hex: '0x73'
+  }, {
+    key: 'bw',
+    label: 'BANDWIDTH',
+    value: 0.88,
+    hex: '0xE1'
+  }, {
+    key: 'jit',
+    label: 'JITTER',
+    value: 0.24,
+    hex: '0x3D'
+  }, {
+    key: 'par',
+    label: 'PARITY',
+    value: 0.95,
+    hex: '0xF3'
+  }, {
+    key: 'flx',
+    label: 'FLUX',
+    value: 0.62,
+    hex: '0x9E'
+  }, {
+    key: 'vlt',
+    label: 'VOLTAGE',
+    value: 0.84,
+    hex: '0xD7'
+  }],
+  secondaryMetrics = null,
+  accent = '#2d6cff',
+  secondaryAccent = '#ff2d87',
+  title = 'COSMORADAR // PHASE CONSTELLATION',
+  showTrajectory = true,
+  surface = 'black'
+}) {
+  const s = __ds_scope.surfaceOf(surface);
+  const center = size / 2;
+  const radius = (size - 80) / 2;
+  const numAxes = metrics.length;
+  const [activeMetric, setActiveMetric] = useState(null);
+  const [trajectoryPoint, setTrajectoryPoint] = useState({
+    x: center,
+    y: center,
+    angle: 0,
+    r: 0
+  });
+
+  // Compute ring polygons (decagon/polygon stepped concentric rings)
+  const rings = [0.25, 0.5, 0.75, 1.0];
+  const ringLabels = ['0x40', '0x80', '0xC0', '0xFF'];
+  function getPolygonPoints(r) {
+    return Array.from({
+      length: numAxes
+    }).map((_, i) => {
+      const angle = Math.PI * 2 * i / numAxes - Math.PI / 2;
+      const x = center + Math.cos(angle) * r;
+      const y = center + Math.sin(angle) * r;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+  }
+
+  // Primary data polygon
+  const primaryPolygon = metrics.map((m, i) => {
+    const angle = Math.PI * 2 * i / numAxes - Math.PI / 2;
+    const r = radius * Math.max(0.05, Math.min(1.0, m.value));
+    const x = center + Math.cos(angle) * r;
+    const y = center + Math.sin(angle) * r;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+
+  // Secondary data polygon (if provided)
+  const secondaryPolygon = secondaryMetrics ? secondaryMetrics.map((m, i) => {
+    const angle = Math.PI * 2 * i / numAxes - Math.PI / 2;
+    const r = radius * Math.max(0.05, Math.min(1.0, m.value));
+    const x = center + Math.cos(angle) * r;
+    const y = center + Math.sin(angle) * r;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ') : null;
+
+  // Animate trajectory wandering point
+  useEffect(() => {
+    if (!showTrajectory) return;
+    let t = 0;
+    const timer = setInterval(() => {
+      t += 0.05;
+      const angle = t * 1.3;
+      const dist = (0.35 + Math.sin(t * 2.1) * 0.25 + Math.cos(t * 0.8) * 0.15) * radius;
+      const x = center + Math.cos(angle) * dist;
+      const y = center + Math.sin(angle) * dist;
+      const deg = (angle * 180 / Math.PI % 360 + 360) % 360;
+      setTrajectoryPoint({
+        x,
+        y,
+        angle: deg.toFixed(1),
+        r: (dist / radius).toFixed(2)
+      });
+    }, 60);
+    return () => clearInterval(timer);
+  }, [showTrajectory, radius, center]);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-box",
+    style: {
+      width: size,
+      background: s.bg,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hd",
+    style: {
+      background: s.panel,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-title"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 8,
+      height: 8,
+      background: accent
+    }
+  }), /*#__PURE__*/React.createElement("span", null, title)), /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-status"
+  }, /*#__PURE__*/React.createElement("span", null, "NODES: ", /*#__PURE__*/React.createElement("b", null, "0x08")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      width: size,
+      height: size
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    style: {
+      display: 'block'
+    }
+  }, rings.map((ring, idx) => /*#__PURE__*/React.createElement("g", {
+    key: ring
+  }, /*#__PURE__*/React.createElement("polygon", {
+    points: getPolygonPoints(radius * ring),
+    fill: "none",
+    stroke: "rgba(255,255,255,0.12)",
+    strokeWidth: "1",
+    strokeDasharray: idx === 3 ? 'none' : '2 2'
+  }), /*#__PURE__*/React.createElement("text", {
+    x: center + 4,
+    y: center - radius * ring - 3,
+    fill: "rgba(255,255,255,0.3)",
+    fontSize: "8",
+    fontFamily: __ds_scope.MONO
+  }, ringLabels[idx]))), metrics.map((m, i) => {
+    const angle = Math.PI * 2 * i / numAxes - Math.PI / 2;
+    const x2 = center + Math.cos(angle) * radius;
+    const y2 = center + Math.sin(angle) * radius;
+    const labelDist = radius + 22;
+    const lx = center + Math.cos(angle) * labelDist;
+    const ly = center + Math.sin(angle) * labelDist;
+    return /*#__PURE__*/React.createElement("g", {
+      key: m.key
+    }, /*#__PURE__*/React.createElement("line", {
+      x1: center,
+      y1: center,
+      x2: x2,
+      y2: y2,
+      stroke: "rgba(255,255,255,0.18)",
+      strokeWidth: "1"
+    }), /*#__PURE__*/React.createElement("circle", {
+      cx: x2,
+      cy: y2,
+      r: "2",
+      fill: "rgba(255,255,255,0.4)"
+    }), /*#__PURE__*/React.createElement("text", {
+      x: lx,
+      y: ly + 3,
+      textAnchor: "middle",
+      fill: activeMetric === m.key ? '#fff' : 'rgba(255,255,255,0.5)',
+      fontSize: "9",
+      fontFamily: __ds_scope.MONO,
+      fontWeight: activeMetric === m.key ? '700' : '400',
+      style: {
+        cursor: 'pointer',
+        transition: 'fill 100ms'
+      },
+      onMouseEnter: () => setActiveMetric(m.key),
+      onMouseLeave: () => setActiveMetric(null)
+    }, m.label));
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: center - radius - 10,
+    y1: center,
+    x2: center + radius + 10,
+    y2: center,
+    stroke: "rgba(255,255,255,0.06)"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: center,
+    y1: center - radius - 10,
+    x2: center,
+    y2: center + radius + 10,
+    stroke: "rgba(255,255,255,0.06)"
+  }), secondaryPolygon && /*#__PURE__*/React.createElement("polygon", {
+    points: secondaryPolygon,
+    fill: secondaryAccent,
+    fillOpacity: "0.15",
+    stroke: secondaryAccent,
+    strokeWidth: "1.5",
+    strokeDasharray: "4 2"
+  }), /*#__PURE__*/React.createElement("polygon", {
+    points: primaryPolygon,
+    fill: accent,
+    fillOpacity: "0.25",
+    stroke: accent,
+    strokeWidth: "2"
+  }), metrics.map((m, i) => {
+    const angle = Math.PI * 2 * i / numAxes - Math.PI / 2;
+    const r = radius * Math.max(0.05, Math.min(1.0, m.value));
+    const x = center + Math.cos(angle) * r;
+    const y = center + Math.sin(angle) * r;
+    const isActive = activeMetric === m.key;
+    return /*#__PURE__*/React.createElement("g", {
+      key: m.key,
+      onMouseEnter: () => setActiveMetric(m.key),
+      onMouseLeave: () => setActiveMetric(null)
+    }, /*#__PURE__*/React.createElement("rect", {
+      x: x - (isActive ? 5 : 3),
+      y: y - (isActive ? 5 : 3),
+      width: isActive ? 10 : 6,
+      height: isActive ? 10 : 6,
+      fill: isActive ? '#fff' : accent,
+      stroke: "#000",
+      strokeWidth: "1.5",
+      style: {
+        cursor: 'pointer',
+        transition: 'all 120ms'
+      }
+    }));
+  }), showTrajectory && /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("line", {
+    x1: center,
+    y1: center,
+    x2: trajectoryPoint.x,
+    y2: trajectoryPoint.y,
+    stroke: "rgba(255,96,80,0.5)",
+    strokeWidth: "1",
+    strokeDasharray: "2 2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: trajectoryPoint.x,
+    cy: trajectoryPoint.y,
+    r: "3.5",
+    fill: "#ff6050"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: trajectoryPoint.x,
+    cy: trajectoryPoint.y,
+    r: "7",
+    fill: "none",
+    stroke: "#ff6050",
+    strokeWidth: "1"
+  })), /*#__PURE__*/React.createElement("circle", {
+    cx: center,
+    cy: center,
+    r: "3",
+    fill: "#fff"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: center,
+    cy: center,
+    r: "6",
+    fill: "none",
+    stroke: "rgba(255,255,255,0.4)",
+    strokeWidth: "1"
+  })), showTrajectory && /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hud",
+    style: {
+      bottom: 10,
+      left: 10,
+      top: 'auto',
+      right: 'auto'
+    }
+  }, /*#__PURE__*/React.createElement("div", null, "PHASE: ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#ff6050'
+    }
+  }, "\u03B8=", trajectoryPoint.angle, "\xB0")), /*#__PURE__*/React.createElement("div", null, "MAGNITUDE: ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#fff'
+    }
+  }, "r=", trajectoryPoint.r))), activeMetric && /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hud",
+    style: {
+      top: 10,
+      right: 10
+    }
+  }, (() => {
+    const met = metrics.find(m => m.key === activeMetric);
+    if (!met) return null;
+    return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: accent,
+        fontWeight: 700
+      }
+    }, met.label), /*#__PURE__*/React.createElement("div", null, "LEVEL: ", /*#__PURE__*/React.createElement("b", null, Math.round(met.value * 100), "%"), " (", met.hex, ")"));
+  })())));
+}
+
+/**
+ * 3. BRAIDED HORIZON OSCILLOSCOPE
+ * Stepped multi-trace strip chart with differential channel mode, dither hatch fills, and glitch triggers.
+ */
+function BraidedHorizon({
+  width = 640,
+  height = 200,
+  pointsCount = 60,
+  accentA = '#00d9ff',
+  accentB = '#ff2d87',
+  threshold = 0.82,
+  title = 'BRAIDED HORIZON // DUAL-TRACE DIFFERENTIAL',
+  glitchActive = false,
+  surface = 'black'
+}) {
+  const s = __ds_scope.surfaceOf(surface);
+  const [dataA, setDataA] = useState([]);
+  const [dataB, setDataB] = useState([]);
+  const [scrubIndex, setScrubIndex] = useState(null);
+
+  // Generate continuous or live signals
+  useEffect(() => {
+    let t = 0;
+    const interval = setInterval(() => {
+      t += 0.12;
+      const newA = [];
+      const newB = [];
+      for (let i = 0; i < pointsCount; i++) {
+        const x = i / pointsCount;
+        let vA = Math.sin(x * 12 + t) * 0.35 + Math.cos(x * 24 - t * 0.8) * 0.2 + 0.45;
+        let vB = Math.sin(x * 8 - t * 1.2) * 0.4 + Math.sin(x * 16 + t) * 0.15 + 0.45;
+
+        // Glitch disturbance spike
+        if (glitchActive && i > pointsCount * 0.4 && i < pointsCount * 0.6) {
+          vA = Math.random() > 0.5 ? 0.98 : 0.05;
+          vB = Math.random() > 0.5 ? 0.92 : 0.1;
+        }
+        newA.push(Math.max(0.02, Math.min(0.98, vA)));
+        newB.push(Math.max(0.02, Math.min(0.98, vB)));
+      }
+      setDataA(newA);
+      setDataB(newB);
+    }, 50);
+    return () => clearInterval(interval);
+  }, [pointsCount, glitchActive]);
+
+  // Construct stepped SVG path commands (L x1 y1 -> L x2 y1 -> L x2 y2)
+  const stepScaleX = width / (pointsCount - 1);
+  const yScale = height - 30;
+  function buildSteppedPath(arr) {
+    if (!arr.length) return '';
+    let p = `M 0 ${(height - arr[0] * yScale).toFixed(1)}`;
+    for (let i = 1; i < arr.length; i++) {
+      const prevX = (i - 1) * stepScaleX;
+      const currX = i * stepScaleX;
+      const currY = height - arr[i] * yScale;
+      // Stepped transition
+      p += ` H ${currX.toFixed(1)} V ${currY.toFixed(1)}`;
+    }
+    return p;
+  }
+  function buildSteppedArea(arr) {
+    if (!arr.length) return '';
+    let p = `M 0 ${height}`;
+    p += ` L 0 ${(height - arr[0] * yScale).toFixed(1)}`;
+    for (let i = 1; i < arr.length; i++) {
+      const currX = i * stepScaleX;
+      const currY = height - arr[i] * yScale;
+      p += ` H ${currX.toFixed(1)} V ${currY.toFixed(1)}`;
+    }
+    p += ` L ${(arr.length - 1) * stepScaleX} ${height} Z`;
+    return p;
+  }
+  const pathA = useMemo(() => buildSteppedPath(dataA), [dataA]);
+  const areaA = useMemo(() => buildSteppedArea(dataA), [dataA]);
+  const pathB = useMemo(() => buildSteppedPath(dataB), [dataB]);
+  const threshY = height - threshold * yScale;
+  const handleMouseMove = e => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const idx = Math.max(0, Math.min(pointsCount - 1, Math.round(x / stepScaleX)));
+    setScrubIndex(idx);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-box",
+    style: {
+      width,
+      background: s.bg,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hd",
+    style: {
+      background: s.panel,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-title"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 8,
+      height: 8,
+      background: accentA
+    }
+  }), /*#__PURE__*/React.createElement("span", null, title)), /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-status"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: accentA
+    }
+  }, "CH-A"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: accentB
+    }
+  }, "CH-B"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: '#ff6050'
+    }
+  }, "THRESH ", Math.round(threshold * 100), "%"))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      width,
+      height,
+      cursor: 'crosshair'
+    },
+    onMouseMove: handleMouseMove,
+    onMouseLeave: () => setScrubIndex(null)
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: width,
+    height: height,
+    style: {
+      display: 'block'
+    }
+  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("pattern", {
+    id: "dd-hatch-stripe",
+    width: "8",
+    height: "8",
+    patternTransform: "rotate(45 0 0)",
+    patternUnits: "userSpaceOnUse"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: "8",
+    stroke: accentA,
+    strokeWidth: "1.5",
+    strokeOpacity: "0.4"
+  })), /*#__PURE__*/React.createElement("pattern", {
+    id: "dd-hatch-dots",
+    width: "6",
+    height: "6",
+    patternUnits: "userSpaceOnUse"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "2",
+    cy: "2",
+    r: "1",
+    fill: accentB,
+    fillOpacity: "0.45"
+  }))), [0.25, 0.5, 0.75].map(frac => /*#__PURE__*/React.createElement("line", {
+    key: frac,
+    x1: "0",
+    y1: height - frac * yScale,
+    x2: width,
+    y2: height - frac * yScale,
+    stroke: "rgba(255,255,255,0.08)",
+    strokeDasharray: "3 3"
+  })), /*#__PURE__*/React.createElement("line", {
+    x1: "0",
+    y1: threshY,
+    x2: width,
+    y2: threshY,
+    stroke: "#ff6050",
+    strokeWidth: "1",
+    strokeDasharray: "6 3"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: width - 70,
+    y: threshY - 4,
+    fill: "#ff6050",
+    fontSize: "8",
+    fontFamily: __ds_scope.MONO
+  }, "LIMIT GATE"), /*#__PURE__*/React.createElement("path", {
+    d: areaA,
+    fill: "url(#dd-hatch-stripe)"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: pathA,
+    fill: "none",
+    stroke: accentA,
+    strokeWidth: "2"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: pathB,
+    fill: "none",
+    stroke: accentB,
+    strokeWidth: "1.5",
+    strokeDasharray: "3 2"
+  }), scrubIndex !== null && dataA[scrubIndex] !== undefined && /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("line", {
+    x1: scrubIndex * stepScaleX,
+    y1: 0,
+    x2: scrubIndex * stepScaleX,
+    y2: height,
+    stroke: "#fff",
+    strokeWidth: "1",
+    strokeDasharray: "2 2"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: scrubIndex * stepScaleX,
+    cy: height - dataA[scrubIndex] * yScale,
+    r: "4",
+    fill: accentA,
+    stroke: "#000",
+    strokeWidth: "1.5"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: scrubIndex * stepScaleX,
+    cy: height - dataB[scrubIndex] * yScale,
+    r: "4",
+    fill: accentB,
+    stroke: "#000",
+    strokeWidth: "1.5"
+  }))), scrubIndex !== null && dataA[scrubIndex] !== undefined && /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hud",
+    style: {
+      top: 10,
+      left: Math.min(scrubIndex * stepScaleX + 12, width - 160)
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: 'rgba(255,255,255,.55)',
+      fontSize: 9
+    }
+  }, "T+", (scrubIndex * 0.05).toFixed(2), "s // STEP #", scrubIndex), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: accentA
+    }
+  }, "CH-A: ", /*#__PURE__*/React.createElement("b", null, (dataA[scrubIndex] * 100).toFixed(1), "%")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: accentB
+    }
+  }, "CH-B: ", /*#__PURE__*/React.createElement("b", null, (dataB[scrubIndex] * 100).toFixed(1), "%")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: '#fff',
+      borderTop: '1px solid rgba(255,255,255,.2)',
+      marginTop: 3,
+      paddingTop: 2
+    }
+  }, "DIFF \u0394: ", /*#__PURE__*/React.createElement("b", null, ((dataA[scrubIndex] - dataB[scrubIndex]) * 100).toFixed(1), "%")))));
+}
+
+/**
+ * 4. SECTOR TREEMAP
+ * Recursive partitioned sector mosaic with digidelic texture hatching.
+ */
+function SectorTreemap({
+  width = 640,
+  height = 240,
+  sectors = [{
+    code: 'SEC-A1',
+    label: 'NEURAL WEIGHTS',
+    bytes: '4.18 GB',
+    value: 42,
+    accent: '#2d6cff',
+    texture: 'stripe'
+  }, {
+    code: 'SEC-B4',
+    label: 'TELEMETRY BUFFER',
+    bytes: '2.40 GB',
+    value: 24,
+    accent: '#00d9ff',
+    texture: 'dot'
+  }, {
+    code: 'SEC-C0',
+    label: 'FRAME PARITY',
+    bytes: '1.60 GB',
+    value: 16,
+    accent: '#39ff6a',
+    texture: 'scan'
+  }, {
+    code: 'SEC-D8',
+    label: 'PACKET QUORUM',
+    bytes: '1.00 GB',
+    value: 10,
+    accent: '#c6ff3a',
+    texture: 'checker'
+  }, {
+    code: 'SEC-E2',
+    label: 'CRYPTO ROOT',
+    bytes: '0.80 GB',
+    value: 8,
+    accent: '#ff2d87',
+    texture: 'none'
+  }],
+  onSectorSelect,
+  title = 'SECTOR TREEMAP // PARTITION ALLOCATION',
+  surface = 'black'
+}) {
+  const s = __ds_scope.surfaceOf(surface);
+  const [hoveredCode, setHoveredCode] = useState(null);
+
+  // Compute D3 Treemap layout
+  const rootNode = useMemo(() => {
+    const data = {
+      name: 'root',
+      children: sectors.map(sec => ({
+        ...sec
+      }))
+    };
+    const hierarchy = d3.hierarchy(data).sum(d => d.value);
+    const treemapLayout = d3.treemap().size([width, height]).padding(2).round(true);
+    return treemapLayout(hierarchy);
+  }, [sectors, width, height]);
+  const leaves = rootNode.leaves();
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-box",
+    style: {
+      width,
+      background: s.bg,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hd",
+    style: {
+      background: s.panel,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-title"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 8,
+      height: 8,
+      background: '#39ff6a'
+    }
+  }), /*#__PURE__*/React.createElement("span", null, title)), /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-status"
+  }, /*#__PURE__*/React.createElement("span", null, "PARTITIONS: ", /*#__PURE__*/React.createElement("b", null, sectors.length)), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "TOTAL: ", /*#__PURE__*/React.createElement("b", null, "9.98 GB")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      width,
+      height
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: width,
+    height: height,
+    style: {
+      display: 'block'
+    }
+  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("pattern", {
+    id: "tm-stripe",
+    width: "8",
+    height: "8",
+    patternTransform: "rotate(45 0 0)",
+    patternUnits: "userSpaceOnUse"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: "0",
+    y1: "0",
+    x2: "0",
+    y2: "8",
+    stroke: "#fff",
+    strokeWidth: "1",
+    strokeOpacity: "0.25"
+  })), /*#__PURE__*/React.createElement("pattern", {
+    id: "tm-dot",
+    width: "6",
+    height: "6",
+    patternUnits: "userSpaceOnUse"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "2",
+    cy: "2",
+    r: "1",
+    fill: "#fff",
+    fillOpacity: "0.3"
+  })), /*#__PURE__*/React.createElement("pattern", {
+    id: "tm-scan",
+    width: "4",
+    height: "4",
+    patternUnits: "userSpaceOnUse"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: "0",
+    y1: "0",
+    x2: "4",
+    y2: "0",
+    stroke: "#fff",
+    strokeWidth: "1",
+    strokeOpacity: "0.35"
+  })), /*#__PURE__*/React.createElement("pattern", {
+    id: "tm-checker",
+    width: "10",
+    height: "10",
+    patternUnits: "userSpaceOnUse"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: "0",
+    y: "0",
+    width: "5",
+    height: "5",
+    fill: "#fff",
+    fillOpacity: "0.2"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "5",
+    y: "5",
+    width: "5",
+    height: "5",
+    fill: "#fff",
+    fillOpacity: "0.2"
+  }))), leaves.map(leaf => {
+    const d = leaf.data;
+    const w = leaf.x1 - leaf.x0;
+    const h = leaf.y1 - leaf.y0;
+    const isHovered = hoveredCode === d.code;
+    return /*#__PURE__*/React.createElement("g", {
+      key: d.code,
+      transform: `translate(${leaf.x0}, ${leaf.y0})`,
+      onMouseEnter: () => setHoveredCode(d.code),
+      onMouseLeave: () => setHoveredCode(null),
+      onClick: () => onSectorSelect && onSectorSelect(d),
+      style: {
+        cursor: 'pointer'
+      }
+    }, /*#__PURE__*/React.createElement("rect", {
+      width: w,
+      height: h,
+      fill: d.accent,
+      fillOpacity: isHovered ? 0.35 : 0.18,
+      stroke: isHovered ? '#fff' : d.accent,
+      strokeWidth: isHovered ? 2 : 1,
+      style: {
+        transition: 'all 120ms'
+      }
+    }), d.texture !== 'none' && /*#__PURE__*/React.createElement("rect", {
+      width: w,
+      height: h,
+      fill: `url(#tm-${d.texture})`,
+      pointerEvents: "none"
+    }), w > 60 && h > 40 && /*#__PURE__*/React.createElement("g", {
+      pointerEvents: "none"
+    }, /*#__PURE__*/React.createElement("text", {
+      x: "8",
+      y: "16",
+      fill: "#fff",
+      fontSize: "10",
+      fontFamily: __ds_scope.MONO,
+      fontWeight: "700"
+    }, d.code), /*#__PURE__*/React.createElement("text", {
+      x: "8",
+      y: "30",
+      fill: "rgba(255,255,255,0.6)",
+      fontSize: "9",
+      fontFamily: __ds_scope.MONO
+    }, d.label), /*#__PURE__*/React.createElement("text", {
+      x: "8",
+      y: h - 10,
+      fill: d.accent,
+      fontSize: "10",
+      fontFamily: __ds_scope.MONO,
+      fontWeight: "700"
+    }, d.bytes, " // ", d.value, "%")));
+  })), hoveredCode && /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hud",
+    style: {
+      top: 10,
+      right: 10
+    }
+  }, (() => {
+    const sec = sectors.find(s => s.code === hoveredCode);
+    if (!sec) return null;
+    return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      style: {
+        color: sec.accent,
+        fontWeight: 700
+      }
+    }, sec.code, " // ", sec.label), /*#__PURE__*/React.createElement("div", null, "CAPACITY: ", /*#__PURE__*/React.createElement("b", null, sec.bytes), " (", sec.value, "% ALLOCATED)"), /*#__PURE__*/React.createElement("div", null, "HATCHING: ", /*#__PURE__*/React.createElement("span", {
+      style: {
+        textTransform: 'uppercase',
+        color: 'rgba(255,255,255,.5)'
+      }
+    }, sec.texture)));
+  })())));
+}
+
+/**
+ * 5. SIGNAL FLUX CHORD
+ * Cybernetic node-link topology with directed packet flows and bandwidth arcs.
+ */
+function SignalFluxChord({
+  size = 360,
+  nodes = [{
+    id: 'ALPHA',
+    label: '0xAL',
+    color: '#2d6cff'
+  }, {
+    id: 'BETA',
+    label: '0xBT',
+    color: '#00d9ff'
+  }, {
+    id: 'GAMMA',
+    label: '0xGM',
+    color: '#39ff6a'
+  }, {
+    id: 'DELTA',
+    label: '0xDL',
+    color: '#ff5a00'
+  }, {
+    id: 'EPSIL',
+    label: '0xEP',
+    color: '#ff2d87'
+  }, {
+    id: 'OMEGA',
+    label: '0xOM',
+    color: '#c800ff'
+  }],
+  links = [{
+    source: 'ALPHA',
+    target: 'BETA',
+    bandwidth: 88,
+    status: 'ok'
+  }, {
+    source: 'ALPHA',
+    target: 'GAMMA',
+    bandwidth: 42,
+    status: 'ok'
+  }, {
+    source: 'BETA',
+    target: 'DELTA',
+    bandwidth: 65,
+    status: 'warn'
+  }, {
+    source: 'GAMMA',
+    target: 'EPSIL',
+    bandwidth: 94,
+    status: 'ok'
+  }, {
+    source: 'DELTA',
+    target: 'OMEGA',
+    bandwidth: 76,
+    status: 'ok'
+  }, {
+    source: 'EPSIL',
+    target: 'OMEGA',
+    bandwidth: 52,
+    status: 'warn'
+  }, {
+    source: 'OMEGA',
+    target: 'ALPHA',
+    bandwidth: 98,
+    status: 'ok'
+  }],
+  title = 'SIGNAL FLUX // BUS TOPOLOGY',
+  surface = 'black'
+}) {
+  const s = __ds_scope.surfaceOf(surface);
+  const center = size / 2;
+  const radius = (size - 90) / 2;
+  const [selectedNode, setSelectedNode] = useState(null);
+  const [packetOffset, setPacketOffset] = useState(0);
+
+  // Position nodes along perimeter
+  const nodePositions = useMemo(() => {
+    const pos = {};
+    nodes.forEach((node, i) => {
+      const angle = Math.PI * 2 * i / nodes.length - Math.PI / 2;
+      pos[node.id] = {
+        x: center + Math.cos(angle) * radius,
+        y: center + Math.sin(angle) * radius,
+        angle
+      };
+    });
+    return pos;
+  }, [nodes, center, radius]);
+
+  // Stepped packet animation
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setPacketOffset(prev => (prev + 0.04) % 1.0);
+    }, 40);
+    return () => clearInterval(timer);
+  }, []);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-box",
+    style: {
+      width: size,
+      background: s.bg,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hd",
+    style: {
+      background: s.panel,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-title"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 8,
+      height: 8,
+      background: '#c800ff'
+    }
+  }), /*#__PURE__*/React.createElement("span", null, title)), /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-status"
+  }, /*#__PURE__*/React.createElement("span", null, "NODES: ", /*#__PURE__*/React.createElement("b", null, nodes.length)), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, "LINKS: ", /*#__PURE__*/React.createElement("b", null, links.length)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      width: size,
+      height: size
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    style: {
+      display: 'block'
+    }
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: center,
+    cy: center,
+    r: radius,
+    fill: "none",
+    stroke: "rgba(255,255,255,0.08)",
+    strokeDasharray: "3 3"
+  }), links.map((link, idx) => {
+    const p1 = nodePositions[link.source];
+    const p2 = nodePositions[link.target];
+    if (!p1 || !p2) return null;
+
+    // Quadratic bezier curve bending toward center
+    const midX = center * 0.4 + (p1.x + p2.x) * 0.3;
+    const midY = center * 0.4 + (p1.y + p2.y) * 0.3;
+    const d = `M ${p1.x} ${p1.y} Q ${midX} ${midY} ${p2.x} ${p2.y}`;
+    const isHighlighted = !selectedNode || selectedNode === link.source || selectedNode === link.target;
+    const strokeColor = link.status === 'warn' ? '#ff5a00' : '#2d6cff';
+
+    // Calculate animated packet point along quadratic bezier
+    const t = (packetOffset + idx * 0.15) % 1.0;
+    const px = Math.pow(1 - t, 2) * p1.x + 2 * (1 - t) * t * midX + Math.pow(t, 2) * p2.x;
+    const py = Math.pow(1 - t, 2) * p1.y + 2 * (1 - t) * t * midY + Math.pow(t, 2) * p2.y;
+    return /*#__PURE__*/React.createElement("g", {
+      key: `${link.source}-${link.target}`
+    }, /*#__PURE__*/React.createElement("path", {
+      d: d,
+      fill: "none",
+      stroke: strokeColor,
+      strokeWidth: Math.max(1.5, link.bandwidth / 30),
+      strokeOpacity: isHighlighted ? 0.6 : 0.1
+    }), isHighlighted && /*#__PURE__*/React.createElement("circle", {
+      cx: px,
+      cy: py,
+      r: "3",
+      fill: "#fff"
+    }));
+  }), nodes.map(node => {
+    const p = nodePositions[node.id];
+    const isSelected = selectedNode === node.id;
+    return /*#__PURE__*/React.createElement("g", {
+      key: node.id,
+      transform: `translate(${p.x}, ${p.y})`,
+      onClick: () => setSelectedNode(selectedNode === node.id ? null : node.id),
+      style: {
+        cursor: 'pointer'
+      }
+    }, isSelected && /*#__PURE__*/React.createElement("rect", {
+      x: "-18",
+      y: "-18",
+      width: "36",
+      height: "36",
+      fill: "none",
+      stroke: "#fff",
+      strokeWidth: "1",
+      strokeDasharray: "3 2"
+    }), /*#__PURE__*/React.createElement("rect", {
+      x: "-13",
+      y: "-13",
+      width: "26",
+      height: "26",
+      fill: "#000",
+      stroke: node.color,
+      strokeWidth: "2"
+    }), /*#__PURE__*/React.createElement("text", {
+      x: "0",
+      y: "4",
+      textAnchor: "middle",
+      fill: "#fff",
+      fontSize: "9",
+      fontFamily: __ds_scope.MONO,
+      fontWeight: "700"
+    }, node.label));
+  })), selectedNode && /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-hud",
+    style: {
+      bottom: 10,
+      right: 10,
+      top: 'auto'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: '#fff',
+      fontWeight: 700
+    }
+  }, "NODE // ", selectedNode), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: 'rgba(255,255,255,.5)'
+    }
+  }, "ACTIVE LINKS: ", /*#__PURE__*/React.createElement("b", null, links.filter(l => l.source === selectedNode || l.target === selectedNode).length)))));
+}
+
+/**
+ * 6. ASCII SPARKLINE
+ * Micro-telemetry sparklines rendered using block characters ( ▂▃▄▅▆▇█) or Braille dots.
+ */
+function AsciiSparkline({
+  values = [12, 18, 25, 42, 38, 55, 68, 74, 90, 85, 96, 62, 48, 70],
+  mode = 'blocks',
+  // 'blocks' | 'braille'
+  accent = '#39ff6a',
+  label = null,
+  showMinMax = false
+}) {
+  const BLOCKS = [' ', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+  const BRAILLE = ['⠁', '⠃', '⠇', '⡇', '⡧', '⡷', '⣷', '⣿'];
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min || 1;
+  const sparkStr = values.map(v => {
+    const norm = Math.max(0, Math.min(1, (v - min) / range));
+    const chars = mode === 'braille' ? BRAILLE : BLOCKS;
+    const idx = Math.min(chars.length - 1, Math.floor(norm * chars.length));
+    return chars[idx];
+  }).join('');
+  return /*#__PURE__*/React.createElement("span", {
+    className: "dd-spark-block"
+  }, label && /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'rgba(255,255,255,.55)',
+      marginRight: 6,
+      fontSize: 10
+    }
+  }, label, ":"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: accent
+    }
+  }, sparkStr), showMinMax && /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: 'rgba(255,255,255,.55)',
+      fontSize: 9,
+      marginLeft: 6
+    }
+  }, "[", min, "..", max, "]"));
+}
+
+/**
+ * 7. RADIAL TACHOMETER / SECTOR GAUGE
+ * Segmented arc meter with discrete LED segments, alert redline, and peak hold needle.
+ */
+function RadialTachometer({
+  value = 74,
+  max = 100,
+  size = 180,
+  unit = 'MB/S',
+  label = 'BUS FLUX',
+  accent = '#00d9ff',
+  dangerThreshold = 85,
+  surface = 'black'
+}) {
+  const s = __ds_scope.surfaceOf(surface);
+  const center = size / 2;
+  const radius = size * 0.38;
+  const numSegments = 32;
+  const startAngle = -Math.PI * 1.25;
+  const sweepAngle = Math.PI * 1.5;
+  const pct = Math.max(0, Math.min(1, value / max));
+  const activeSegments = Math.round(pct * numSegments);
+  const segments = Array.from({
+    length: numSegments
+  }).map((_, i) => {
+    const frac = i / numSegments;
+    const angle = startAngle + frac * sweepAngle;
+    const isDanger = frac * max >= dangerThreshold;
+    const isActive = i < activeSegments;
+    const rIn = radius - 8;
+    const rOut = radius + 8;
+    const x1 = center + Math.cos(angle) * rIn;
+    const y1 = center + Math.sin(angle) * rIn;
+    const x2 = center + Math.cos(angle) * rOut;
+    const y2 = center + Math.sin(angle) * rOut;
+    const stroke = isDanger ? isActive ? '#ff0066' : 'rgba(255,0,102,0.2)' : isActive ? accent : 'rgba(255,255,255,0.12)';
+    return /*#__PURE__*/React.createElement("line", {
+      key: i,
+      x1: x1,
+      y1: y1,
+      x2: x2,
+      y2: y2,
+      stroke: stroke,
+      strokeWidth: "3.5",
+      className: "dd-gauge-tick"
+    });
+  });
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dd-chart-box",
+    style: {
+      width: size,
+      height: size,
+      background: s.bg,
+      borderColor: s.rule
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'relative',
+      width: size,
+      height: size
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: size,
+    height: size,
+    style: {
+      display: 'block'
+    }
+  }, segments), /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      pointerEvents: 'none'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 8,
+      letterSpacing: '.18em',
+      color: 'rgba(255,255,255,.55)',
+      textTransform: 'uppercase'
+    }
+  }, label), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 22,
+      fontFamily: 'Space Grotesk, sans-serif',
+      fontWeight: 900,
+      color: value >= dangerThreshold ? '#ff0066' : accent,
+      letterSpacing: '-0.02em',
+      margin: '2px 0'
+    }
+  }, value), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 9,
+      color: 'rgba(255,255,255,.5)',
+      letterSpacing: '.1em'
+    }
+  }, unit))));
+}
+Object.assign(__ds_scope, { WaterfallSpectrogram, CosmoRadar, BraidedHorizon, SectorTreemap, SignalFluxChord, AsciiSparkline, RadialTachometer });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/Chart/Chart.jsx", error: String((e && e.message) || e) }); }
+
+// components/Emblem/Emblem.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+__ds_scope.injectCSS('dd-emblem', `
+.dd-emblem{
+  display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+  font-family:${__ds_scope.MONO};text-decoration:none;user-select:none;
+}
+.dd-emblem-svg{
+  display:block;overflow:visible;
+  transition:transform 140ms steps(4,end),filter 90ms steps(1,end);
+  shape-rendering:geometricPrecision;
+  transform-origin:center center;
+}
+
+/* Digidelic Stepped Tactile Hover & Chromatic Aberration */
+.dd-emblem-interactive{cursor:pointer}
+.dd-emblem-interactive:hover .dd-emblem-svg{
+  transform:rotate(45deg) translate(-2px,-2px);
+  filter:drop-shadow(3px 3px 0px #000000) drop-shadow(2px 2px 0px #2d6cff) drop-shadow(-2px -2px 0px #ff2d87);
+}
+.dd-emblem-interactive:active .dd-emblem-svg{
+  transform:rotate(90deg) translate(0,0);
+  filter:drop-shadow(1px 1px 0px #000000);
+}
+
+/* 1A: Psychedelic Fluid Melt Mode */
+.dd-emblem-melt.dd-emblem-interactive:hover .dd-emblem-svg,
+.dd-emblem-melt.is-melted .dd-emblem-svg{
+  filter:url(#dd-psyGoo) drop-shadow(3px 3px 0px #000000) drop-shadow(2px 2px 0px #2d6cff) drop-shadow(-2px -2px 0px #ff2d87);
+  animation:dd-melt-pulse 2.2s ease-in-out infinite alternate;
+}
+.dd-emblem-melt.dd-emblem-interactive:active .dd-emblem-svg{
+  filter:url(#dd-psyWave) drop-shadow(1px 1px 0px #000000);
+  transform:scale(0.96) rotate(18deg);
+}
+@keyframes dd-melt-pulse{
+  0%{transform:rotate(0deg) scale(1);}
+  50%{transform:rotate(18deg) scale(1.04);}
+  100%{transform:rotate(45deg) scale(1.02);}
+}
+
+/* Micro-chip Digidelic Monospace Code Badge */
+.dd-emblem-code{
+  font-family:${__ds_scope.MONO};font-size:10px;font-weight:700;letter-spacing:0.2em;
+  text-transform:uppercase;color:inherit;opacity:0.85;margin-top:7px;
+  padding:2px 7px;background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.18);
+  line-height:1.2;display:inline-block;transition:all 120ms steps(2,end);
+}
+.dd-emblem-interactive:hover .dd-emblem-code{
+  opacity:1;color:#00d9ff;border-color:rgba(0,217,255,0.6);
+  box-shadow:2px 2px 0px #ff2d87;transform:translate(-1px,-1px);
+}
+.dd-emblem-interactive:active .dd-emblem-code{
+  transform:translate(0,0);box-shadow:none;
+}
+
+/* Surface variants for code pill */
+.dd-emblem-cream .dd-emblem-code{
+  background:rgba(0,0,0,0.06);border-color:rgba(10,10,10,0.22);color:#0a0a0a;
+}
+.dd-emblem-cream.dd-emblem-interactive:hover .dd-emblem-code{
+  color:#2c6afb;border-color:#2c6afb;box-shadow:2px 2px 0px rgba(10,10,10,0.3);
+}
+
+/* Cluster / 3D Overlapping Fan Array / Cascading Stack / Orbit (2B) */
+.dd-emblem-cluster{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  perspective:1000px;
+  transform-style:preserve-3d;
+}
+.dd-emblem-cluster-item{
+  position:absolute;
+  transition:transform 220ms cubic-bezier(.16,1,.3,1),box-shadow 180ms ease,z-index 90ms;
+  transform-origin:50% 115%;
+  will-change:transform;
+}
+.dd-emblem-cluster-item:hover{
+  z-index:90 !important;
+  transform:translateY(-14px) translateZ(50px) scale(1.16) rotate(0deg) !important;
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,0.7));
+}
+.dd-emblem-cluster-fan .dd-emblem-cluster-item{
+  transform-origin:50% 120%;
+}
+.dd-emblem-cluster-fan .dd-emblem-cluster-item:hover{
+  transform:translateY(-18px) translateZ(70px) scale(1.2) rotate(0deg) !important;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,0.85));
+}
+.dd-emblem-cluster-orbit .dd-emblem-cluster-item{
+  transform-origin:50% 50%;
+}
+.dd-emblem-cluster-orbit .dd-emblem-cluster-item:hover{
+  transform:scale(1.22) translateZ(50px) rotate(0deg) !important;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,0.7));
+}
+
+/* Emblem Grid */
+.dd-emblem-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+  gap:28px 18px;align-items:start;justify-items:center;
+}
+`);
+
+// Inject global SVG turbulence filters for standalone Psychedelic Fluid Melt
+if (typeof document !== 'undefined' && !document.getElementById('dd-emblem-global-filters')) {
+  const mountFilters = () => {
+    if (document.getElementById('dd-emblem-global-filters')) return;
+    const svgFilters = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svgFilters.id = 'dd-emblem-global-filters';
+    svgFilters.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;');
+    svgFilters.innerHTML = `
+      <defs>
+        <filter id="dd-psyGoo" x="-25%" y="-25%" width="150%" height="150%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="dd-psyWave" x="-25%" y="-25%" width="150%" height="150%">
+          <feTurbulence type="turbulence" baseFrequency="0.065" numOctaves="2" result="turb" />
+          <feDisplacementMap in="SourceGraphic" in2="turb" scale="16" xChannelSelector="G" yChannelSelector="B" />
+        </filter>
+      </defs>
+    `;
+    document.body ? document.body.appendChild(svgFilters) : document.documentElement.appendChild(svgFilters);
+  };
+  if (document.body) mountFilters();else document.addEventListener('DOMContentLoaded', mountFilters);
+}
+const SIZES = {
+  xs: 24,
+  sm: 36,
+  md: 54,
+  lg: 84,
+  xl: 120,
+  hero: 180
+};
+const EMBLEM_MOTIFS = {
+  '0x01': {
+    id: '0x01',
+    code: '0x01',
+    glyph: 'propeller',
+    base: '#ff5a00',
+    accent: '#7bc5ff',
+    contrast: '#8c472a',
+    aperture: '#ffffff',
+    desc: 'Propeller quad-sectors with sky-blue quadrant blades and aperture core.'
+  },
+  '0x02': {
+    id: '0x02',
+    code: '0x02',
+    glyph: 'orbit',
+    base: '#c6ff3a',
+    accent: '#1f8b3c',
+    contrast: '#8fd6a6',
+    aperture: '#ff2d87',
+    desc: 'Concentric orbit ring with cardinal satellite pips, 4-petal blossom and pink dot.'
+  },
+  '0x03': {
+    id: '0x03',
+    code: '0x03',
+    glyph: 'capsule',
+    base: '#b5bdc6',
+    accent: '#d8dde3',
+    contrast: '#ffffff',
+    aperture: '#000000',
+    desc: 'Split-hemisphere silver disc with white dual-prong capsule and obsidian aperture.'
+  },
+  '0x04': {
+    id: '0x04',
+    code: '0x04',
+    glyph: 'clover',
+    base: '#1c3218',
+    accent: '#39ff6a',
+    contrast: '#000000',
+    aperture: '#ffffff',
+    desc: 'Deep olive ground, neon emerald clover loops, jet black cross, white dot.'
+  },
+  '0x05': {
+    id: '0x05',
+    code: '0x05',
+    glyph: 'pod',
+    base: '#eb2612',
+    accent: '#ff6050',
+    contrast: '#8fa68c',
+    aperture: '#ffffff',
+    desc: 'Vermilion disc with horizontal sage capsule pod and aperture ring.'
+  },
+  '0x06': {
+    id: '0x06',
+    code: '0x06',
+    glyph: 'starburst',
+    base: '#ff5a00',
+    accent: '#ff2d87',
+    contrast: '#ff6050',
+    aperture: '#ffffff',
+    desc: 'Solar orange disc with 16-point astral rosette starburst and aperture center.'
+  },
+  '0x07': {
+    id: '0x07',
+    code: '0x07',
+    glyph: 'crystal',
+    base: '#c800ff',
+    accent: '#ff66d0',
+    contrast: '#ff2d87',
+    aperture: '#ffffff',
+    desc: 'Orchid magenta field with faceted geometric 8-point crystal star.'
+  },
+  '0x08': {
+    id: '0x08',
+    code: '0x08',
+    glyph: 'armillary',
+    base: '#8cb498',
+    accent: '#ff2d87',
+    contrast: '#ff2600',
+    aperture: '#ffffff',
+    desc: 'Celadon green ground with neon pink armillary globe wireframes and red pod.'
+  },
+  '0x09': {
+    id: '0x09',
+    code: '0x09',
+    glyph: 'clover2',
+    base: '#c6ff3a',
+    accent: '#b8bfc6',
+    contrast: '#000000',
+    aperture: '#ffffff',
+    desc: 'Chartreuse lime field with cool grey petals and black clover core.'
+  },
+  '0x0A': {
+    id: '0x0A',
+    code: '0x0A',
+    glyph: 'stepped',
+    base: '#9c8e7e',
+    accent: '#dde0dc',
+    contrast: '#857868',
+    aperture: '#ffffff',
+    desc: 'Taupe ground with stepped pixelated notched diamond cross and center dot.'
+  },
+  '0x0B': {
+    id: '0x0B',
+    code: '0x0B',
+    glyph: 'radial',
+    base: '#ff2d87',
+    accent: '#ff9bc2',
+    contrast: '#00d9ff',
+    aperture: '#ffffff',
+    desc: 'Cyber pink field with 8-sector perimeter notches, cyan armillary ring and white dot.'
+  },
+  '0x0C': {
+    id: '0x0C',
+    code: '0x0C',
+    glyph: 'astral',
+    base: '#4653e8',
+    accent: '#00d9ff',
+    contrast: '#0a1640',
+    aperture: '#c6ff3a',
+    desc: 'Hero cobalt disc with 8-ray quadrant astral star, deep navy disc and chartreuse eye.'
+  },
+  // Backwards compatibility aliases
+  ai: {
+    id: '0x01',
+    code: '0x01',
+    glyph: 'propeller',
+    base: '#ff5a00',
+    accent: '#7bc5ff',
+    contrast: '#8c472a',
+    aperture: '#ffffff',
+    desc: 'Propeller quad-sectors with sky-blue quadrant blades.'
+  },
+  realestate: {
+    id: '0x02',
+    code: '0x02',
+    glyph: 'orbit',
+    base: '#c6ff3a',
+    accent: '#1f8b3c',
+    contrast: '#8fd6a6',
+    aperture: '#ff2d87',
+    desc: 'Concentric orbit ring with satellite pips.'
+  },
+  health: {
+    id: '0x03',
+    code: '0x03',
+    glyph: 'capsule',
+    base: '#b5bdc6',
+    accent: '#d8dde3',
+    contrast: '#ffffff',
+    aperture: '#000000',
+    desc: 'Split-hemisphere silver disc with capsule.'
+  },
+  banking: {
+    id: '0x04',
+    code: '0x04',
+    glyph: 'clover',
+    base: '#1c3218',
+    accent: '#39ff6a',
+    contrast: '#000000',
+    aperture: '#ffffff',
+    desc: 'Deep olive ground, neon emerald clover.'
+  },
+  entertainment: {
+    id: '0x05',
+    code: '0x05',
+    glyph: 'pod',
+    base: '#eb2612',
+    accent: '#ff6050',
+    contrast: '#8fa68c',
+    aperture: '#ffffff',
+    desc: 'Vermilion disc with capsule pod.'
+  },
+  manufacturing: {
+    id: '0x06',
+    code: '0x06',
+    glyph: 'starburst',
+    base: '#ff5a00',
+    accent: '#ff2d87',
+    contrast: '#ff6050',
+    aperture: '#ffffff',
+    desc: 'Solar orange disc with 16-point astral rosette.'
+  },
+  food: {
+    id: '0x07',
+    code: '0x07',
+    glyph: 'crystal',
+    base: '#c800ff',
+    accent: '#ff66d0',
+    contrast: '#ff2d87',
+    aperture: '#ffffff',
+    desc: 'Orchid magenta field with 8-point crystal star.'
+  },
+  finance: {
+    id: '0x08',
+    code: '0x08',
+    glyph: 'armillary',
+    base: '#8cb498',
+    accent: '#ff2d87',
+    contrast: '#ff2600',
+    aperture: '#ffffff',
+    desc: 'Celadon green ground with neon pink armillary.'
+  },
+  legal: {
+    id: '0x09',
+    code: '0x09',
+    glyph: 'clover2',
+    base: '#c6ff3a',
+    accent: '#b8bfc6',
+    contrast: '#000000',
+    aperture: '#ffffff',
+    desc: 'Chartreuse lime field with black clover core.'
+  },
+  education: {
+    id: '0x0A',
+    code: '0x0A',
+    glyph: 'stepped',
+    base: '#9c8e7e',
+    accent: '#dde0dc',
+    contrast: '#857868',
+    aperture: '#ffffff',
+    desc: 'Taupe ground with stepped notched diamond.'
+  },
+  saas: {
+    id: '0x0B',
+    code: '0x0B',
+    glyph: 'radial',
+    base: '#ff2d87',
+    accent: '#ff9bc2',
+    contrast: '#00d9ff',
+    aperture: '#ffffff',
+    desc: 'Cyber pink field with cyan armillary ring.'
+  },
+  ecommerce: {
+    id: '0x0C',
+    code: '0x0C',
+    glyph: 'astral',
+    base: '#4653e8',
+    accent: '#00d9ff',
+    contrast: '#0a1640',
+    aperture: '#c6ff3a',
+    desc: 'Hero cobalt disc with 8-ray quadrant astral star.'
+  }
+};
+const CANONICAL_CODES = ['0x01', '0x02', '0x03', '0x04', '0x05', '0x06', '0x07', '0x08', '0x09', '0x0A', '0x0B', '0x0C'];
+
+/* 3B: Digidelic Colorways & Palette Spectral Stops */
+const RAMP_STOPS = [{
+  name: 'Cobalt',
+  hex: '#2d6cff'
+}, {
+  name: 'Cyber Pink',
+  hex: '#ff2d87'
+}, {
+  name: 'Solar Orange',
+  hex: '#ff5a00'
+}, {
+  name: 'Acid Lime',
+  hex: '#c6ff3a'
+}, {
+  name: 'Neon Green',
+  hex: '#39ff6a'
+}, {
+  name: 'Cyan',
+  hex: '#00d9ff'
+}, {
+  name: 'Orchid Magenta',
+  hex: '#c800ff'
+}, {
+  name: 'Coral',
+  hex: '#ff6050'
+}, {
+  name: 'Oxblood',
+  hex: '#962c38'
+}, {
+  name: 'Deep Space',
+  hex: '#0a1640'
+}, {
+  name: 'Botanical',
+  hex: '#1c3218'
+}, {
+  name: 'Pure White',
+  hex: '#ffffff'
+}, {
+  name: 'Obsidian',
+  hex: '#000000'
+}];
+const COLORWAYS = {
+  cyber: {
+    name: 'Cyber Neon',
+    base: '#2d6cff',
+    accent: '#ff2d87',
+    contrast: '#00d9ff',
+    aperture: '#ffffff'
+  },
+  toxic: {
+    name: 'Acid Toxic',
+    base: '#c6ff3a',
+    accent: '#000000',
+    contrast: '#39ff6a',
+    aperture: '#ffffff'
+  },
+  solar: {
+    name: 'Solar Flare',
+    base: '#ff5a00',
+    accent: '#ff6050',
+    contrast: '#ff2d87',
+    aperture: '#ffffff'
+  },
+  abyss: {
+    name: 'Deep Abyss',
+    base: '#4653e8',
+    accent: '#00d9ff',
+    contrast: '#0a1640',
+    aperture: '#c6ff3a'
+  },
+  orchid: {
+    name: 'Orchid Pulse',
+    base: '#c800ff',
+    accent: '#ff66d0',
+    contrast: '#ff2d87',
+    aperture: '#ffffff'
+  },
+  oxblood: {
+    name: 'Oxblood Void',
+    base: '#962c38',
+    accent: '#d798a7',
+    contrast: '#000000',
+    aperture: '#ffffff'
+  },
+  botanical: {
+    name: 'Botanical Eco',
+    base: '#1c3218',
+    accent: '#39ff6a',
+    contrast: '#8fd6a6',
+    aperture: '#ffffff'
+  },
+  infrared: {
+    name: 'Infrared Matrix',
+    base: '#ff0026',
+    accent: '#ff6050',
+    contrast: '#000000',
+    aperture: '#ffffff'
+  }
+};
+
+/* Internal instance ID generator */
+let emblemUid = 0;
+
+/* SVG Motifs Renderers */
+function renderMotifSvg(type, colors, registrationMarks = true, rimConfig = null) {
+  const meta = EMBLEM_MOTIFS[type] || EMBLEM_MOTIFS['0x01'];
+  const c = {
+    ...meta,
+    ...colors
+  };
+  const glyph = meta.glyph || 'propeller';
+
+  // Legible fill for radial rim stencil text
+  const rimFill = c.contrast && c.contrast !== '#000000' && c.contrast !== '#0a1640' ? c.contrast : c.accent || '#ffffff';
+  return /*#__PURE__*/React.createElement("g", null, renderGlyph(glyph, c), rimConfig && rimConfig.showRim && /*#__PURE__*/React.createElement("g", {
+    className: "dd-emblem-rim-stencil",
+    pointerEvents: "none"
+  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("path", {
+    id: rimConfig.pathId,
+    d: rimConfig.rimPosition === 'bottom' ? "M 14 50 A 36 36 0 0 0 86 50" : "M 14 50 A 36 36 0 0 1 86 50",
+    fill: "none"
+  })), /*#__PURE__*/React.createElement("text", {
+    fill: rimFill,
+    opacity: 0.92,
+    fontFamily: __ds_scope.MONO,
+    fontSize: "5.2",
+    fontWeight: "700",
+    letterSpacing: "0.25em",
+    style: {
+      userSelect: 'none'
+    }
+  }, /*#__PURE__*/React.createElement("textPath", {
+    href: `#${rimConfig.pathId}`,
+    startOffset: "50%",
+    textAnchor: "middle"
+  }, `// ${rimConfig.code} //`))), registrationMarks && /*#__PURE__*/React.createElement("g", {
+    className: "dd-emblem-registration",
+    pointerEvents: "none"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "50",
+    cy: "50",
+    r: "47.2",
+    fill: "none",
+    stroke: "rgba(255,255,255,0.26)",
+    strokeWidth: "0.6",
+    strokeDasharray: "1.5 2.5"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "50",
+    y1: "1",
+    x2: "50",
+    y2: "4.5",
+    stroke: "rgba(255,255,255,0.45)",
+    strokeWidth: "0.8"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "50",
+    y1: "95.5",
+    x2: "50",
+    y2: "99",
+    stroke: "rgba(255,255,255,0.45)",
+    strokeWidth: "0.8"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "1",
+    y1: "50",
+    x2: "4.5",
+    y2: "50",
+    stroke: "rgba(255,255,255,0.45)",
+    strokeWidth: "0.8"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "95.5",
+    y1: "50",
+    x2: "99",
+    y2: "50",
+    stroke: "rgba(255,255,255,0.45)",
+    strokeWidth: "0.8"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "16.5",
+    cy: "16.5",
+    r: "0.75",
+    fill: "rgba(255,255,255,0.4)"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "83.5",
+    cy: "16.5",
+    r: "0.75",
+    fill: "rgba(255,255,255,0.4)"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "83.5",
+    cy: "83.5",
+    r: "0.75",
+    fill: "rgba(255,255,255,0.4)"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "16.5",
+    cy: "83.5",
+    r: "0.75",
+    fill: "rgba(255,255,255,0.4)"
+  })));
+}
+function renderGlyph(glyph, c) {
+  switch (glyph) {
+    case 'propeller':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 50 50 L 50 2 A 48 48 0 0 0 2 50 Z",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 50 50 L 50 98 A 48 48 0 0 0 98 50 Z",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("line", {
+        x1: "50",
+        y1: "2",
+        x2: "50",
+        y2: "98",
+        stroke: "rgba(255,255,255,0.4)",
+        strokeWidth: "1"
+      }), /*#__PURE__*/React.createElement("line", {
+        x1: "2",
+        y1: "50",
+        x2: "98",
+        y2: "50",
+        stroke: "rgba(255,255,255,0.4)",
+        strokeWidth: "1"
+      }), /*#__PURE__*/React.createElement("g", {
+        transform: "rotate(45 50 50)"
+      }, /*#__PURE__*/React.createElement("rect", {
+        x: "44",
+        y: "16",
+        width: "12",
+        height: "68",
+        rx: "6",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("rect", {
+        x: "16",
+        y: "44",
+        width: "68",
+        height: "12",
+        rx: "6",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "10",
+        fill: c.contrast
+      })), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "5",
+        fill: c.aperture
+      }));
+    case 'orbit':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "38",
+        stroke: c.accent,
+        strokeWidth: "3",
+        fill: "none"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "12",
+        r: "2.5",
+        fill: "#0f2a14"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "88",
+        cy: "50",
+        r: "2.5",
+        fill: "#0f2a14"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "88",
+        r: "2.5",
+        fill: "#0f2a14"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "12",
+        cy: "50",
+        r: "2.5",
+        fill: "#0f2a14"
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 50 22 C 59 22 64 36 64 42 C 64 46 68 46 72 46 C 78 46 78 50 78 50 C 78 50 78 54 72 54 C 68 54 64 54 64 58 C 64 64 59 78 50 78 C 41 78 36 64 36 58 C 36 54 32 54 28 54 C 22 54 22 50 22 50 C 22 50 22 46 28 46 C 32 46 36 46 36 42 C 36 36 41 22 50 22 Z",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "4.5",
+        fill: c.aperture
+      }));
+    case 'capsule':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
+        d: "M 50 2 A 48 48 0 0 0 50 98 Z",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 50 2 A 48 48 0 0 1 50 98 Z",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 50 2 A 48 48 0 0 1 98 50 L 50 50 Z",
+        fill: "#cad2d9",
+        opacity: "0.45"
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 37 72 C 37 78 43 80 50 80 C 57 80 63 78 63 72 L 63 53 C 63 49 67 46 71 46 C 74 46 76 43 76 39 L 76 30 C 76 25 71 22 66 22 C 61 22 57 25 57 30 L 57 40 L 43 40 L 43 30 C 43 25 39 22 34 22 C 29 22 24 25 24 30 L 24 39 C 24 43 26 46 29 46 C 33 46 37 49 37 53 Z",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "4.5",
+        fill: c.aperture
+      }));
+    case 'clover':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "30",
+        r: "14",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "70",
+        cy: "50",
+        r: "14",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "70",
+        r: "14",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "30",
+        cy: "50",
+        r: "14",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "8",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 45 20 L 55 20 L 55 80 L 45 80 Z",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 20 45 L 80 45 L 80 55 L 20 55 Z",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "4.5",
+        fill: c.aperture
+      }));
+    case 'pod':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("line", {
+        x1: "2",
+        y1: "50",
+        x2: "98",
+        y2: "50",
+        stroke: c.accent,
+        strokeWidth: "2.5"
+      }), /*#__PURE__*/React.createElement("rect", {
+        x: "22",
+        y: "38",
+        width: "56",
+        height: "24",
+        rx: "12",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "34",
+        cy: "50",
+        r: "6",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "66",
+        cy: "50",
+        r: "6",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "7",
+        fill: c.aperture
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "3",
+        fill: "#eb2612"
+      }));
+    case 'starburst':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), Array.from({
+        length: 16
+      }).map((_, i) => /*#__PURE__*/React.createElement("path", {
+        key: i,
+        d: "M 50 16 L 53 44 L 50 50 L 47 44 Z",
+        fill: i % 2 === 0 ? c.accent : c.contrast,
+        transform: `rotate(${i * 22.5} 50 50)`
+      })), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "13",
+        fill: "#000000"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "9",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "4",
+        fill: c.aperture
+      }));
+    case 'crystal':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "36",
+        fill: "none",
+        stroke: "rgba(255,255,255,0.25)",
+        strokeWidth: "1"
+      }), Array.from({
+        length: 8
+      }).map((_, i) => /*#__PURE__*/React.createElement("polygon", {
+        key: i,
+        points: "50,18 56,38 50,45 44,38",
+        fill: c.accent,
+        transform: `rotate(${i * 45} 50 50)`
+      })), /*#__PURE__*/React.createElement("polygon", {
+        points: "50,28 62,38 66,50 62,62 50,72 38,62 34,50 38,38",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "5.5",
+        fill: c.aperture
+      }));
+    case 'armillary':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "40",
+        fill: "none",
+        stroke: c.accent,
+        strokeWidth: "2.5"
+      }), /*#__PURE__*/React.createElement("ellipse", {
+        cx: "50",
+        cy: "50",
+        rx: "39",
+        ry: "18",
+        fill: "none",
+        stroke: c.accent,
+        strokeWidth: "1.8"
+      }), /*#__PURE__*/React.createElement("ellipse", {
+        cx: "50",
+        cy: "50",
+        rx: "18",
+        ry: "39",
+        fill: "none",
+        stroke: c.accent,
+        strokeWidth: "1.8"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "16",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "7",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "3.5",
+        fill: c.aperture
+      }));
+    case 'clover2':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 50 8 C 65 8 72 26 72 38 C 72 46 64 50 50 50 C 36 50 28 46 28 38 C 28 26 35 8 50 8 Z",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 50 92 C 65 92 72 74 72 62 C 72 54 64 50 50 50 C 36 50 28 54 28 62 C 28 74 35 92 50 92 Z",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 8 50 C 8 35 26 28 38 28 C 46 28 50 36 50 50 C 50 64 46 72 38 72 C 26 72 8 65 8 50 Z",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 92 50 C 92 35 74 28 62 28 C 54 28 50 36 50 50 C 50 64 54 72 62 72 C 74 72 92 65 92 50 Z",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "13",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "4.5",
+        fill: c.aperture
+      }));
+    case 'stepped':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("path", {
+        d: "M 50 14 L 60 24 L 60 36 L 72 36 L 82 46 L 82 54 L 72 64 L 60 64 L 60 76 L 50 86 L 40 76 L 40 64 L 28 64 L 18 54 L 18 46 L 28 36 L 40 36 L 40 24 Z",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("polygon", {
+        points: "50,30 64,44 64,56 50,70 36,56 36,44",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("rect", {
+        x: "45",
+        y: "45",
+        width: "10",
+        height: "10",
+        fill: c.aperture
+      }), /*#__PURE__*/React.createElement("rect", {
+        x: "48",
+        y: "48",
+        width: "4",
+        height: "4",
+        fill: "#000000"
+      }));
+    case 'radial':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), Array.from({
+        length: 8
+      }).map((_, i) => /*#__PURE__*/React.createElement("rect", {
+        key: i,
+        x: "48.5",
+        y: "3",
+        width: "3",
+        height: "10",
+        fill: c.accent,
+        transform: `rotate(${i * 45} 50 50)`
+      })), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "32",
+        fill: "none",
+        stroke: c.contrast,
+        strokeWidth: "2.5"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "21",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "9",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "4",
+        fill: c.aperture
+      }));
+    case 'astral':
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), Array.from({
+        length: 4
+      }).map((_, i) => /*#__PURE__*/React.createElement("g", {
+        key: i,
+        transform: `rotate(${i * 90} 50 50)`
+      }, /*#__PURE__*/React.createElement("polygon", {
+        points: "50,8 55,36 50,42 45,36",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "22",
+        r: "2.5",
+        fill: "#ffffff"
+      }))), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "26",
+        fill: c.contrast
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "14",
+        fill: "#1b2a60"
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "7",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "3.5",
+        fill: c.aperture
+      }));
+    default:
+      return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "48",
+        fill: c.base
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "24",
+        fill: c.accent
+      }), /*#__PURE__*/React.createElement("circle", {
+        cx: "50",
+        cy: "50",
+        r: "8",
+        fill: c.aperture
+      }));
+  }
+}
+
+/**
+ * Pure SVG string generator for vanilla HTML/JS contexts
+ */
+function renderEmblemSvgString(motif = '0x01', {
+  size = 24,
+  colors = {},
+  colorway = null,
+  registrationMarks = true,
+  codeLayout = 'none',
+  rimPosition = 'top',
+  code = null,
+  melt = false
+} = {}) {
+  const meta = EMBLEM_MOTIFS[motif] || EMBLEM_MOTIFS['0x01'];
+  const displayCode = code != null ? code : meta.code;
+  const activeColors = {
+    ...(colorway && COLORWAYS[colorway] ? COLORWAYS[colorway] : {}),
+    ...colors
+  };
+  const c = {
+    ...meta,
+    ...activeColors
+  };
+  const uid = Math.floor(Math.random() * 1000000);
+  const showRim = codeLayout === 'rim' || codeLayout === 'both';
+  const rimFill = c.contrast && c.contrast !== '#000000' && c.contrast !== '#0a1640' ? c.contrast : c.accent || '#ffffff';
+  const rimPath = rimPosition === 'bottom' ? 'M 14 50 A 36 36 0 0 0 86 50' : 'M 14 50 A 36 36 0 0 1 86 50';
+
+  // Simple glyph SVG fragments for standalone string generation
+  return `
+    <svg class="dd-emblem-svg ${melt ? 'is-melted' : ''}" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="Emblem ${displayCode}" style="shape-rendering:geometricPrecision;overflow:visible;">
+      <title>Emblem ${displayCode}</title>
+      <circle cx="50" cy="50" r="48" fill="${c.base}" />
+      <circle cx="50" cy="50" r="22" fill="${c.accent}" />
+      <circle cx="50" cy="50" r="6" fill="${c.aperture}" />
+      ${showRim ? `
+        <defs><path id="dd-str-rim-${uid}" d="${rimPath}" fill="none" /></defs>
+        <text fill="${rimFill}" opacity="0.9" font-family="${__ds_scope.MONO}" font-size="5.2" font-weight="700" letter-spacing="0.25em">
+          <textPath href="#dd-str-rim-${uid}" startOffset="50%" text-anchor="middle">// ${displayCode} //</textPath>
+        </text>
+      ` : ''}
+      ${registrationMarks ? `
+        <circle cx="50" cy="50" r="47.2" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="0.6" stroke-dasharray="1.5 2.5" />
+        <line x1="50" y1="1" x2="50" y2="4.5" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
+        <line x1="50" y1="95.5" x2="50" y2="99" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
+        <line x1="1" y1="50" x2="4.5" y2="50" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
+        <line x1="95.5" y1="50" x2="99" y2="50" stroke="rgba(255,255,255,0.45)" stroke-width="0.8" />
+      ` : ''}
+    </svg>
+  `.trim();
+}
+
+/**
+ * Emblem Component
+ * Saturated vector rosette with stepped 45° hover mechanics,
+ * print registration marks, and simple hexadecimal code identifiers.
+ */
+function Emblem({
+  motif = '0x01',
+  size = 'md',
+  code,
+  showCode = false,
+  showLabel = false,
+  // Backwards compatibility: acts as showCode
+  showRimCode = false,
+  codeLayout,
+  // 'rim' | 'pill' | 'both' | 'none'
+  rimPosition = 'top',
+  // 'top' | 'bottom' (3C: inverted top perimeter curve by default)
+  interactive = false,
+  registrationMarks = true,
+  surface = 'black',
+  colors = {},
+  colorway = null,
+  melt = false,
+  // 1A: Psychedelic fluid melt
+  fluid = false,
+  onClick,
+  className = '',
+  style,
+  ...rest
+}) {
+  const isMelt = Boolean(melt || fluid);
+  const activeColors = {
+    ...(colorway && COLORWAYS[colorway] ? COLORWAYS[colorway] : {}),
+    ...colors
+  };
+  const meta = EMBLEM_MOTIFS[motif] || EMBLEM_MOTIFS['0x01'];
+  const dimension = typeof size === 'number' ? size : SIZES[size] || SIZES.md;
+  const s = __ds_scope.surfaceOf(surface);
+  const displayCode = code != null ? code : meta.code;
+
+  // Resolve code layout
+  let resolvedLayout = codeLayout;
+  if (!resolvedLayout) {
+    if (showRimCode) resolvedLayout = 'rim';else if (showCode || showLabel) resolvedLayout = 'pill';else resolvedLayout = 'none';
+  }
+  const showRim = resolvedLayout === 'rim' || resolvedLayout === 'both';
+  const showPill = resolvedLayout === 'pill' || resolvedLayout === 'both';
+
+  // Stable instance ID for SVG defs
+  const idRef = React.useRef(null);
+  if (!idRef.current) {
+    emblemUid = (emblemUid + 1) % 1000000;
+    idRef.current = `dd-e-${emblemUid}`;
+  }
+  const instanceId = idRef.current;
+  const rimConfig = {
+    showRim,
+    code: displayCode,
+    pathId: `${instanceId}-rim`,
+    rimPosition
+  };
+  return /*#__PURE__*/React.createElement("div", _extends({
+    className: `dd-emblem dd-emblem-${surface} ${interactive ? 'dd-emblem-interactive' : ''} ${isMelt ? 'dd-emblem-melt' : ''} ${className}`,
+    onClick: onClick,
+    style: {
+      color: s.fg,
+      ...style
+    }
+  }, rest), /*#__PURE__*/React.createElement("svg", {
+    className: "dd-emblem-svg",
+    viewBox: "0 0 100 100",
+    width: dimension,
+    height: dimension,
+    role: "img",
+    "aria-label": `Emblem ${displayCode}`
+  }, /*#__PURE__*/React.createElement("title", null, "Emblem ", displayCode), renderMotifSvg(motif, activeColors, registrationMarks, rimConfig)), showPill && /*#__PURE__*/React.createElement("span", {
+    className: "dd-emblem-code"
+  }, displayCode));
+}
+const EmblemBadge = Emblem;
+
+/**
+ * EmblemCluster Component
+ * 3D overlapping fan array or cascading stack arrangement of emblem badges (2B).
+ */
+function EmblemCluster({
+  motifs = ['0x08', '0x0B', '0x04', '0x0A', '0x01', '0x02'],
+  layout = 'fan',
+  // 'fan' | 'cascade' | 'orbit' (2B: 3D overlapping fan array)
+  size = 120,
+  spread = 42,
+  interactive = true,
+  registrationMarks = true,
+  codeLayout = 'none',
+  rimPosition = 'top',
+  melt = false,
+  className = '',
+  style
+}) {
+  const count = motifs.length;
+  let containerWidth;
+  let containerHeight;
+  if (layout === 'fan') {
+    const stepX = spread * 1.05;
+    containerWidth = size + (count - 1) * stepX + 32;
+    containerHeight = size + 44;
+  } else if (layout === 'orbit') {
+    const diameter = spread * 3.2 + size;
+    containerWidth = diameter;
+    containerHeight = diameter;
+  } else {
+    // cascade
+    containerWidth = size + (count - 1) * spread;
+    containerHeight = size + (count - 1) * spread * 1.05;
+  }
+  return /*#__PURE__*/React.createElement("div", {
+    className: `dd-emblem-cluster dd-emblem-cluster-${layout} ${className}`,
+    style: {
+      width: containerWidth,
+      height: containerHeight,
+      ...style
+    }
+  }, motifs.map((motif, i) => {
+    let left,
+      top,
+      zIndex,
+      transform,
+      itemSize = size;
+    if (layout === 'fan') {
+      const mid = (count - 1) / 2;
+      const diff = i - mid;
+      const stepX = spread * 1.05;
+      const angle = diff * (42 / (count - 1 || 1));
+      const arcY = Math.pow(diff, 2) * 3.4;
+      left = (containerWidth - size) / 2 + diff * stepX;
+      top = 16 + arcY;
+      zIndex = i + 1;
+      transform = `rotate(${angle.toFixed(1)}deg) translateZ(${i * 10}px)`;
+    } else if (layout === 'orbit') {
+      const radius = spread * 1.5;
+      const angleRad = i / count * 2 * Math.PI - Math.PI / 2;
+      const centerX = containerWidth / 2;
+      const centerY = containerHeight / 2;
+      itemSize = Math.round(size * 0.88);
+      left = centerX + Math.cos(angleRad) * radius - itemSize / 2;
+      top = centerY + Math.sin(angleRad) * radius - itemSize / 2;
+      zIndex = i + 1;
+      transform = `rotate(${(i * (360 / count)).toFixed(1)}deg)`;
+    } else {
+      // cascade
+      const scale = 1 - i * 0.08;
+      itemSize = Math.round(size * scale);
+      left = i * spread * 0.9;
+      top = i * spread * 1.08;
+      zIndex = count - i;
+      transform = 'none';
+    }
+    return /*#__PURE__*/React.createElement("div", {
+      key: `${motif}-${i}`,
+      className: "dd-emblem-cluster-item",
+      style: {
+        left,
+        top,
+        zIndex,
+        transform
+      }
+    }, /*#__PURE__*/React.createElement(Emblem, {
+      motif: motif,
+      size: itemSize,
+      interactive: interactive,
+      registrationMarks: registrationMarks,
+      codeLayout: codeLayout,
+      rimPosition: rimPosition,
+      melt: melt
+    }));
+  }));
+}
+
+/**
+ * EmblemGrid Component
+ * Clean grid showing the emblems with monospace code tags.
+ */
+function EmblemGrid({
+  motifs = CANONICAL_CODES,
+  size = 'lg',
+  showCodes = true,
+  showLabels,
+  // deprecated alias
+  codeLayout,
+  interactive = true,
+  registrationMarks = true,
+  melt = false,
+  onSelect,
+  className = '',
+  style
+}) {
+  const displayCodes = showCodes !== false && showLabels !== false;
+  const resolvedCodeLayout = codeLayout || (displayCodes ? 'pill' : 'none');
+  return /*#__PURE__*/React.createElement("div", {
+    className: `dd-emblem-grid ${className}`,
+    style: style
+  }, motifs.map(m => /*#__PURE__*/React.createElement("div", {
+    key: m,
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center'
+    },
+    onClick: () => onSelect && onSelect(m)
+  }, /*#__PURE__*/React.createElement(Emblem, {
+    motif: m,
+    size: size,
+    codeLayout: resolvedCodeLayout,
+    interactive: interactive,
+    registrationMarks: registrationMarks,
+    melt: melt
+  }))));
+}
+Object.assign(__ds_scope, { renderEmblemSvgString, Emblem, EmblemCluster, EmblemGrid, SIZES, EMBLEM_MOTIFS, CANONICAL_CODES, RAMP_STOPS, COLORWAYS, EmblemBadge });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/Emblem/Emblem.jsx", error: String((e && e.message) || e) }); }
 
 // glitch.js
 try { (() => {
@@ -1961,6 +5563,7 @@ try { (() => {
 
 // tailwind.config.js
 try { (() => {
+const module = { exports: {} }; // CommonJS shim — config is data, not a component
 /**
  * digidelic Design System — Tailwind config
  * v2.2 — palette retuned to coral / sky / teal duotone refs;
@@ -4322,5 +7925,75 @@ __ds_ns.SPINNER_FRAMES = __ds_scope.SPINNER_FRAMES;
 __ds_ns.PULSE_FRAMES = __ds_scope.PULSE_FRAMES;
 
 __ds_ns.LABEL_CSS = __ds_scope.LABEL_CSS;
+
+__ds_ns.TopBar = __ds_scope.TopBar;
+
+__ds_ns.NavItem = __ds_scope.NavItem;
+
+__ds_ns.Tabs = __ds_scope.Tabs;
+
+__ds_ns.Breadcrumbs = __ds_scope.Breadcrumbs;
+
+__ds_ns.Stepper = __ds_scope.Stepper;
+
+__ds_ns.Pagination = __ds_scope.Pagination;
+
+__ds_ns.Modal = __ds_scope.Modal;
+
+__ds_ns.Toast = __ds_scope.Toast;
+
+__ds_ns.Tooltip = __ds_scope.Tooltip;
+
+__ds_ns.DropdownMenu = __ds_scope.DropdownMenu;
+
+__ds_ns.Popover = __ds_scope.Popover;
+
+__ds_ns.DataGrid = __ds_scope.DataGrid;
+
+__ds_ns.MetricTile = __ds_scope.MetricTile;
+
+__ds_ns.KeyValueList = __ds_scope.KeyValueList;
+
+__ds_ns.Avatar = __ds_scope.Avatar;
+
+__ds_ns.EmptyState = __ds_scope.EmptyState;
+
+__ds_ns.Accordion = __ds_scope.Accordion;
+
+__ds_ns.TreeView = __ds_scope.TreeView;
+
+__ds_ns.WaterfallSpectrogram = __ds_scope.WaterfallSpectrogram;
+
+__ds_ns.CosmoRadar = __ds_scope.CosmoRadar;
+
+__ds_ns.BraidedHorizon = __ds_scope.BraidedHorizon;
+
+__ds_ns.SectorTreemap = __ds_scope.SectorTreemap;
+
+__ds_ns.SignalFluxChord = __ds_scope.SignalFluxChord;
+
+__ds_ns.AsciiSparkline = __ds_scope.AsciiSparkline;
+
+__ds_ns.RadialTachometer = __ds_scope.RadialTachometer;
+
+__ds_ns.renderEmblemSvgString = __ds_scope.renderEmblemSvgString;
+
+__ds_ns.Emblem = __ds_scope.Emblem;
+
+__ds_ns.EmblemCluster = __ds_scope.EmblemCluster;
+
+__ds_ns.EmblemGrid = __ds_scope.EmblemGrid;
+
+__ds_ns.SIZES = __ds_scope.SIZES;
+
+__ds_ns.EMBLEM_MOTIFS = __ds_scope.EMBLEM_MOTIFS;
+
+__ds_ns.CANONICAL_CODES = __ds_scope.CANONICAL_CODES;
+
+__ds_ns.RAMP_STOPS = __ds_scope.RAMP_STOPS;
+
+__ds_ns.COLORWAYS = __ds_scope.COLORWAYS;
+
+__ds_ns.EmblemBadge = __ds_scope.EmblemBadge;
 
 })();

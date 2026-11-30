@@ -2,7 +2,9 @@
 
 > A saturated neon-on-void brand and UI system. Zero border radius, pure-black canvas, mono-first typography, and solid-block color. vocabulary rooted in Marathon-style mission-control interfaces, WILLB/Clov color blocking, and ASCII glitch texture.
 
-Machine-readable tokens: [tokens.json](tokens.json) (W3C DTCG format — colors, type, spacing, motion, elevation, focus, target sizes, each with contrast notes).
+**One token source:** [tokens.css](tokens.css) holds every CSS custom property — palette, second set, cream surface, type, spacing, motion, focus. Every page, tool, kit and spec card links it (directly or through `styles.css`); nothing else defines a colour token in `:root` (aliases via `var()` are fine, and `npm run check` enforces it). [tokens.json](tokens.json) mirrors it in W3C DTCG format for tooling, with contrast notes, and the check keeps the two — plus `components/core.js` and `tailwind.config.js` — in step.
+
+Three hubs share one header and footer (`site/site.css` + `site/site.js`, the `<dd-site-header>` / `<dd-site-footer>` elements): [Tools](tools/index.html), [Components](components/index.html) and [System](system/index.html) — every spec card, foundation page and kit, filterable, rendered live.
 
 ## Non-negotiable laws
 
@@ -42,7 +44,7 @@ Thirteen source files, fifty exports. Every component has its own demo page at `
 | **Chart** | `WaterfallSpectrogram`, `CosmoRadar`, `BraidedHorizon`, `SectorTreemap`, `SignalFluxChord`, `AsciiSparkline`, `RadialTachometer` | Non-standard visualizers on d3 |
 | **Emblem** | `EmblemBadge`, `EmblemCluster`, `EmblemGrid` | Cosmogram rosettes, armillaries, stepped code emblems |
 
-`_ds_bundle.js` / `_ds_manifest.json` are the compiled bundle of these sources. They are generated — rebuild them after editing a `.jsx` rather than editing them by hand.
+`_ds_bundle.js` / `_ds_manifest.json` are the compiled bundle of these sources — all thirteen files are in it. They are generated — rebuild them after editing a `.jsx` rather than editing them by hand; `npm run check` fails when a source has changed since it was bundled or an export is missing.
 
 ### Seeded hue
 
@@ -54,7 +56,7 @@ Three grounds: `black`, `night` `#150a1c`, `cream` `#e8e3d0`. The ramp rotates t
 
 ### Spec cards
 
-The documentation cards under `preview/components-*.html` predate the components and are kept as visual specs. Log rows (`components-log.html`) are the one pattern there with no component yet.
+The cards under `preview/components-*.html` render the **real components** from `_ds_bundle.js` (shared base: `preview/_spec.css` + `preview/_spec.js`), so a card can't drift from what ships. Each section label names the component it shows. Patterns with no component yet are drawn by hand and tagged **spec only**: the toggle switch, urgent-motion badges and coordinate markers, context menu, combobox, tags input, multiselect, collapsible, drawer, sidebar, mobile bottom bar, icon rail, command palette, and log rows (`components-log.html`). Their props are reserved in the `.d.ts` files where planned.
 
 ## Color tokens
 
@@ -71,7 +73,7 @@ The documentation cards under `preview/components-*.html` predate the components
 | `--magenta` | `#c800ff` | Glitch overlay | 4.90:1 |
 | `--orange` | `#ff5a00` | Warning, hazard | 6.71:1 |
 
-† In CSS, `--teal` is the second-set `#03888c` (defined in `textures.css`). The duotone `#12b39b` exists as Tailwind `teal` and token `color.duotone.teal` only — two hues share one name, so pick explicitly.
+† In CSS, `--teal` is the second-set `#03888c`. The duotone `#12b39b` is `--duo-teal` in `tokens.css`, Tailwind `teal`, and token `color.duotone.teal` — say which one you mean.
 
 `--blue` is an alias of `--cobalt`. The former `#2d4cff` was visually indistinguishable from cobalt and failed AA for body text (3.59:1), so the two merged — the system has one blue.
 
@@ -119,7 +121,7 @@ No icon library. Unicode geometry only: `▶ ◀ ■ □ ◈ ▣ × + ✕ ▓ �
 
 ## Tools
 
-Thirteen generative instruments under `tools/<slug>/`, indexed at [tools/index.html](tools/index.html) (the site root). Each is a single HTML file with a README, shares the shell in `tools/shared/` (HUD, tool switcher, export, undo/redo, permalinks), and is baked into a self-contained file in `dist/` by `npm run build`.
+Fourteen generative instruments under `tools/<slug>/`, indexed at [tools/index.html](tools/index.html) (the site root). Each is a single HTML file with a README, links `tokens.css`, shares the shell in `tools/shared/` (`digi-shell.css/js` — HUD, tool switcher, export, undo/redo, permalinks, focus ring; `rack.css` — the common rack layout every tool used to copy), and is baked into a self-contained file in `dist/` by `npm run build`. Tool chrome takes its accent from `--accent` (lime by default, cobalt on four tools); each tool's artwork keeps its own signature palette.
 
 | Tool | What it does |
 | --- | --- |
@@ -136,6 +138,7 @@ Thirteen generative instruments under `tools/<slug>/`, indexed at [tools/index.h
 | Culture | Differential growth — cells divide into foam and labyrinths |
 | Readout | Drop an image, get a numeric character mosaic back |
 | Overprint | Riso press — eight plate engines through misregistered halftones |
+| Pixel Bloom | Living field of pixel glyphs — seeded noise, six colour modes, glitch, PNG export |
 
 `tools/diffusion-field/` is a redirect to `reaction-field`, kept for old links.
 
@@ -150,21 +153,24 @@ Thirteen generative instruments under `tools/<slug>/`, indexed at [tools/index.h
 ## Files
 
 ```
+tokens.css              — THE token source (every CSS custom property)
 styles.css              — root entry; @imports the three below
-colors_and_type.css     — tokens + base elements + motifs
-textures.css            — second set, cream surface, flat .t-* primitives
+colors_and_type.css     — imports tokens.css; base elements + motifs
+textures.css            — flat .t-* primitives, colourways, stepped motion
 glitch.css / glitch.js  — glitch layer, texture overlays, psychedelia engine
 tokens.json             — W3C DTCG machine-readable tokens
 tailwind.config.js      — Tailwind drop-in config
 llms.txt                — condensed rules for AI coding tools
 components/             — importable React components (.jsx + .d.ts + demo page)
-preview/                — design system cards
+preview/                — design system cards (components-* render the real bundle via _spec.js)
+site/                   — shared hub header/footer (<dd-site-header>, <dd-site-footer>)
+system/                 — System hub; card list generated by scripts/system-index.mjs
 ui_kits/                — consumable kits (React app, Tailwind, shadcn, daisyUI, Pantry)
 tools/                  — the generative instrument rack + shared shell
 tools/build-standalone.mjs — bakes any page into one self-contained file
 nav-node.js             — floating site navigator, injected into every page
 server.js               — local dev server (mirrors vercel.json routing)
-scripts/                — build (nav injection) and check (repo integrity)
+scripts/                — build (nav injection), check (repo integrity), system-index + ds-manifest (generated indexes)
 fonts/ assets/ research/ vendor/
 uploads/ scraps/        — raw working material; not linked, not deployed
 ```
@@ -174,7 +180,8 @@ uploads/ scraps/        — raw working material; not linked, not deployed
 ```sh
 npm install          # express for the dev server, playwright-core for the standalone builder
 npm run dev          # http://localhost:3000 — same routes as production
-npm run check        # broken links/assets, kit colours vs tokens, tool registry, page basics
+npm run check        # broken links, one token source, kit/core/Tailwind colours vs tokens.css,
+                     # tool registry (hub, shell, nav codes), bundle freshness, System hub list, page basics
 npm run build        # nav injection + single-file tool builds into dist/ (what Vercel runs)
 npm run build:standalone -- preview/brand-zine.html   # bake any other page
 ```
@@ -183,4 +190,4 @@ The standalone builder downsizes large images and prunes unused CSS assets when 
 
 ---
 
-*v2.5 — 11-2026. Contrast-audited, states-documented, anatomy-labeled. Thirteen importable components, thirteen tools, three surfaces, flat texture layer.*
+*v2.6 — 11-2026. One token source, shared hub chrome, spec cards on the real components. Thirteen importable components, fourteen tools, three surfaces, flat texture layer.*

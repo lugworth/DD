@@ -5,7 +5,7 @@ injectCSS('dd-disclosure', `
 .dd-acc { border: 1px solid rgba(255,255,255,.12); font-family: ${MONO}; }
 .dd-acc-item { border-bottom: 1px solid rgba(255,255,255,.08); }
 .dd-acc-item:last-child { border-bottom: none; }
-.dd-acc-h { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.65); transition: color .12s, background .12s; background: none; border: none; width: 100%; text-align: left; }
+.dd-acc-h { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.65); transition: color .12s, background .12s; background: none; border: none; width: 100%; text-align: left; }
 .dd-acc-h:hover { color: #fff; background: #111110; }
 .dd-acc-item.open .dd-acc-h { color: #ff5a00; background: #111110; }
 .dd-acc-cv { width: 12px; flex-shrink: 0; font-size: 10px; transition: transform .18s ease; display: inline-block; }
@@ -39,7 +39,7 @@ export function Accordion({ items, defaultOpenId, allowMultiple = false }) {
             <button type="button" className="dd-acc-h" onClick={() => toggle(it.id)}>
               <span className="dd-acc-cv">▶</span>
               <span style={{ flex: 1 }}>{it.title}</span>
-              {it.badge && <span style={{ fontSize: 9, opacity: 0.6 }}>[{it.badge}]</span>}
+              {it.badge && <span style={{ fontSize: 9 }}>[{it.badge}]</span>}
             </button>
             {isOpen && <div className="dd-acc-bd">{it.content}</div>}
           </div>
@@ -49,8 +49,8 @@ export function Accordion({ items, defaultOpenId, allowMultiple = false }) {
   );
 }
 
-export function TreeView({ data, selectedId, onSelect }) {
-  const [expanded, setExpanded] = useState({});
+export function TreeView({ data, selectedId, onSelect, defaultExpanded = [] }) {
+  const [expanded, setExpanded] = useState(() => Object.fromEntries(defaultExpanded.map(id => [id, true])));
 
   const toggleExpand = id => {
     setExpanded(prev => ({ ...prev, [id]: !prev[id] }));

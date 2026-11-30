@@ -279,14 +279,14 @@ export function WaterfallSpectrogram({
             <div className="dd-chart-hud" style={{ top: 10, left: Math.min(hoverInfo.x + 10, width - 150) }}>
               <div>FREQ: <span style={{ color: accent, fontWeight: 700 }}>{hoverInfo.freq} kHz</span></div>
               <div>PWR: <span style={{ color: '#ff2d87', fontWeight: 700 }}>{hoverInfo.dbm} dBm</span></div>
-              <div style={{ color: 'rgba(255,255,255,.4)', fontSize: 9 }}>SAMPLE #0x{Math.floor(hoverInfo.x).toString(16).toUpperCase()}</div>
+              <div style={{ color: 'rgba(255,255,255,.55)', fontSize: 9 }}>SAMPLE #0x{Math.floor(hoverInfo.x).toString(16).toUpperCase()}</div>
             </div>
           </>
         )}
       </div>
 
       {/* Axis Scale */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 10px', fontSize: 9, color: 'rgba(255,255,255,.35)', borderTop: '1px solid rgba(255,255,255,.08)', background: '#050505' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 10px', fontSize: 9, color: 'rgba(255,255,255,.55)', borderTop: '1px solid rgba(255,255,255,.08)', background: '#050505' }}>
         <span>0.10 kHz</span>
         <span>3.20 kHz</span>
         <span>6.40 kHz</span>
@@ -738,7 +738,7 @@ export function BraidedHorizon({
         {/* Scrub inspection HUD */}
         {scrubIndex !== null && dataA[scrubIndex] !== undefined && (
           <div className="dd-chart-hud" style={{ top: 10, left: Math.min(scrubIndex * stepScaleX + 12, width - 160) }}>
-            <div style={{ color: 'rgba(255,255,255,.4)', fontSize: 9 }}>T+{(scrubIndex * 0.05).toFixed(2)}s // STEP #{scrubIndex}</div>
+            <div style={{ color: 'rgba(255,255,255,.55)', fontSize: 9 }}>T+{(scrubIndex * 0.05).toFixed(2)}s // STEP #{scrubIndex}</div>
             <div style={{ color: accentA }}>CH-A: <b>{(dataA[scrubIndex] * 100).toFixed(1)}%</b></div>
             <div style={{ color: accentB }}>CH-B: <b>{(dataB[scrubIndex] * 100).toFixed(1)}%</b></div>
             <div style={{ color: '#fff', borderTop: '1px solid rgba(255,255,255,.2)', marginTop: 3, paddingTop: 2 }}>
@@ -1104,10 +1104,10 @@ export function AsciiSparkline({
 
   return (
     <span className="dd-spark-block">
-      {label && <span style={{ color: 'rgba(255,255,255,.4)', marginRight: 6, fontSize: 10 }}>{label}:</span>}
+      {label && <span style={{ color: 'rgba(255,255,255,.55)', marginRight: 6, fontSize: 10 }}>{label}:</span>}
       <span style={{ color: accent }}>{sparkStr}</span>
       {showMinMax && (
-        <span style={{ color: 'rgba(255,255,255,.4)', fontSize: 9, marginLeft: 6 }}>
+        <span style={{ color: 'rgba(255,255,255,.55)', fontSize: 9, marginLeft: 6 }}>
           [{min}..{max}]
         </span>
       )}
@@ -1184,7 +1184,7 @@ export function RadialTachometer({
           justifyContent: 'center',
           pointerEvents: 'none'
         }}>
-          <div style={{ fontSize: 8, letterSpacing: '.18em', color: 'rgba(255,255,255,.4)', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: 8, letterSpacing: '.18em', color: 'rgba(255,255,255,.55)', textTransform: 'uppercase' }}>
             {label}
           </div>
           <div style={{

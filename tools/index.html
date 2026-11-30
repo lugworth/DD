@@ -5,26 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>digidelic — tools</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="/components/Emblem/Emblem.js"></script>
 <style>
-@font-face{font-family:'Geist Mono';src:url('/fonts/GeistMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Red Hat Mono';src:url('/fonts/RedHatMono-VariableFont_wght.ttf') format('truetype-variations');font-weight:300 700;font-style:normal;font-display:swap}
 
-:root{
-  --black:#000; --black-soft:#0a0a0a; --black-panel:#111110; --black-raised:#1a1a18;
-  --white:#fff; --white-soft:rgba(255,255,255,.86); --white-dim:rgba(255,255,255,.55); --white-ghost:rgba(255,255,255,.12);
-  --yellow:#eaff00; --pink:#ff2d87; --green:#39ff6a; --blue:#2d6cff; --cyan:#00d9ff;
-  --grad-blue-pink:linear-gradient(90deg, #2d6cff 0%, #ff2d87 100%);
-  --grad-blue-pink-135:linear-gradient(135deg, #2d6cff 0%, #a82fff 50%, #ff2d87 100%);
-  --border:var(--white-ghost); --border-hi:rgba(255,255,255,.25);
-  --font-display:'Space Grotesk',system-ui,sans-serif;
-  --font-mono:'Geist Mono','Red Hat Mono','Courier New',monospace;
-  --d-fast:100ms; --d-base:160ms;
-  --e-snap:cubic-bezier(.2,0,0,1); --e-flow:cubic-bezier(.16,1,.3,1);
-}
+/* tokens.css supplies every colour, font and motion value; these are this page's own names */
+:root{ --grad-blue-pink-135:var(--grad-blue-pink-diag); --d-fast:var(--dur-fast); --d-base:var(--dur-base); --e-snap:var(--ease-snap); --e-flow:var(--ease-flow); }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
@@ -47,71 +37,16 @@ body::after{
   filter:contrast(180%) brightness(120%);
 }
 
-/* Top Checkerboard Trim + Blue-Pink Gradient Hairline */
-.chk-strip{
-  height:7px; position:relative; z-index:52;
-  background-color:#ff6050;
-  background-image:linear-gradient(45deg,#2d6cff 25%,transparent 25%,transparent 75%,#2d6cff 75%),
-                    linear-gradient(45deg,#2d6cff 25%,transparent 25%,transparent 75%,#2d6cff 75%);
-  background-size:14px 14px; background-position:0 0, 7px 7px;
-}
-.chk-strip-accent{
-  height:2px; background:var(--grad-blue-pink);
-  position:relative; z-index:52;
-}
-
 ::-webkit-scrollbar{width:4px;height:4px}
-::-webkit-scrollbar-track{background:#0d0d0b}
-::-webkit-scrollbar-thumb{background:#2a2a26}
+::-webkit-scrollbar-track{background:var(--black-soft)}
+::-webkit-scrollbar-thumb{background:var(--white-ghost)}
 ::selection{background:var(--pink);color:var(--black)}
 a{color:inherit;text-decoration:none}
-
-header{
-  display:flex;align-items:stretch;border-bottom:1px solid var(--border);background:var(--black);
-  position:sticky;top:0;z-index:50;overflow:hidden;
-}
-header::before{
-  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
-  background-image:url('/assets/tex-ascii-01.png');background-size:380px;
-  mix-blend-mode:hard-light;opacity:0.08;filter:contrast(170%);
-}
-header > *{position:relative;z-index:2}
-
-.brand{display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid var(--border)}
-.brand .mark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
-.brand .mark em{
-  font-style:normal;
-  background:var(--grad-blue-pink);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  font-weight:800;
-}
-.title-block{display:flex;flex-direction:column;justify-content:center;padding:10px 20px;border-right:1px solid var(--border)}
-.title-block h1{font-family:var(--font-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;line-height:1}
-.title-block .sub{color:var(--white-dim);font-size:10px;letter-spacing:.14em;text-transform:lowercase;margin-top:4px}
-.hub-nav{display:flex;align-items:stretch;border-right:1px solid var(--border)}
-.hub-nav a{
-  display:flex;align-items:center;font-family:var(--font-mono);font-size:10px;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--white-dim);
-  padding:0 16px;border-right:1px solid var(--border);
-  transition:color var(--d-fast) var(--e-snap),background var(--d-fast) var(--e-snap);
-}
-.hub-nav a:last-child{border-right:0}
-.hub-nav a:hover{background:var(--white);color:var(--black)}
-.hub-nav a.is-active{
-  background:var(--blue);
-  color:#ffffff;
-  font-weight:700;
-}
-.head-coords{margin-left:auto;display:flex;align-items:center;gap:20px;padding:0 20px;color:var(--white-dim);font-size:10px;letter-spacing:.18em}
-.head-coords .live{color:var(--green)}
-.head-coords .live::before{content:'●';margin-right:6px;animation:blink 1.6s steps(1) infinite}
-@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
 
 .bar{
   display:flex;align-items:center;gap:16px;flex-wrap:wrap;
   padding:12px 24px;border-bottom:1px solid var(--border);background:var(--black);
-  position:sticky;top:53px;z-index:40;overflow:hidden;
+  position:sticky;top:62px;z-index:40;overflow:hidden;
 }
 .bar::before{
   content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
@@ -133,7 +68,7 @@ input[type=search]{
 }
 input[type=search]:focus{
   outline:none;
-  border-color:var(--blue);
+  border-color:var(--cobalt);
   box-shadow:0 0 0 1px var(--pink);
 }
 input[type=search]::placeholder{color:var(--white-dim);text-transform:uppercase;letter-spacing:.16em}
@@ -147,11 +82,12 @@ input[type=search]::placeholder{color:var(--white-dim);text-transform:uppercase;
 .filters button:last-child{border-right:0}
 .filters button:hover{background:var(--white);color:var(--black)}
 .filters button.is-active{
-  background:var(--blue);
-  color:#ffffff;
+  background:var(--cobalt);
+  color:var(--fg-on-color);
   font-weight:700;
 }
-:where(a,button,input):focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+:where(a,button,input):focus-visible{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-offset)}
+:where(.filters button.is-active,.links a.primary):focus-visible{outline-color:var(--focus-ring-invert)}
 
 main{padding:24px;position:relative;z-index:2}
 .grid{
@@ -229,13 +165,13 @@ main{padding:24px;position:relative;z-index:2}
 }
 .links a:hover{
   background:rgba(45,108,255,.16);
-  border-color:var(--blue);
+  border-color:var(--cobalt);
   color:var(--white);
 }
 .links a.primary{
-  background:var(--blue);
-  color:var(--white);
-  border-color:var(--blue);
+  background:var(--cobalt);
+  color:var(--fg-on-color);
+  border-color:var(--cobalt);
   font-weight:700;
 }
 .links a.primary:hover{
@@ -249,20 +185,11 @@ main{padding:24px;position:relative;z-index:2}
   border:1px dashed var(--border-hi);padding:40px;text-align:center;
   color:var(--white-dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
 }
-footer{
-  display:flex;flex-wrap:wrap;border-top:1px solid var(--border);background:var(--black);
-  font-size:10px;letter-spacing:.16em;color:var(--white-dim);margin-top:8px;
-  position:relative;z-index:2;
-}
-footer .cell{padding:7px 16px;border-right:1px solid var(--border);text-transform:lowercase}
-footer .cell b{color:var(--white-soft);font-weight:400}
-footer .fill{flex:1;border-right:0;text-align:right}
 
 @media (max-width:700px){
-  .bar{top:53px}
+  .bar{top:auto;position:relative}
   main{padding:16px}
   .grid{grid-template-columns:1fr}
-  .head-coords{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -271,7 +198,7 @@ footer .fill{flex:1;border-right:0;text-align:right}
 /* 4B: Featured Cascading Cluster Stack */
 .emblem-showcase-bar {
   border-bottom: 1px solid var(--border);
-  background: #0d0d12;
+  background: var(--black-panel);
   padding: 18px 28px;
   position: relative;
   z-index: 2;
@@ -375,23 +302,10 @@ footer .fill{flex:1;border-right:0;text-align:right}
 </head>
 <body>
 <div class="ambient-ascii" aria-hidden="true"></div>
-<div class="chk-strip" aria-hidden="true"></div>
-<div class="chk-strip-accent" aria-hidden="true"></div>
-
-<header>
-  <div class="brand"><span class="mark">digi<em>delic</em></span></div>
-  <div class="title-block">
-    <h1>Tools</h1>
-    <div class="sub">generative instrument rack · <span id="toolCount">—</span> builds</div>
-  </div>
-  <nav class="hub-nav" aria-label="site sections">
-    <a href="/tools/index.html" class="is-active" aria-current="page">Tools</a>
-    <a href="/components/index.html">Components</a>
-  </nav>
-  <div class="head-coords">
-    <span>A1.2</span><span>X.06</span><span>0x4F3A</span><span class="live">live</span>
-  </div>
-</header>
+<dd-site-header section="tools">
+  <h1>Tools</h1>
+  <p class="sub">generative instrument rack · <span id="toolCount">—</span> builds</p>
+</dd-site-header>
 
 <!-- 4B: Featured Emblem 3D Overlapping Fan Array (2B & 3C) -->
 <section class="emblem-showcase-bar" id="emblem-showcase-bar">
@@ -435,12 +349,10 @@ footer .fill{flex:1;border-right:0;text-align:right}
   <div class="empty" id="empty" hidden>no tools match that filter_</div>
 </main>
 
-<footer>
-  <div class="cell">sys <b>digidelic tools</b></div>
-  <div class="cell">index <b id="footCount">0</b></div>
-  <div class="cell">build <b>standalone + source</b></div>
-  <div class="cell fill">session authenticated · awaiting input_</div>
-</footer>
+<dd-site-footer>
+  <span class="cell">index <b id="footCount">0</b> tools</span>
+  <span class="cell">build <b>standalone + source</b></span>
+</dd-site-footer>
 
 <script>
 'use strict';
@@ -794,6 +706,35 @@ const TOOLS=[
       }
     },
   },
+  {
+    slug:'pixel-bloom', name:'Pixel Bloom', bg:'#040405',
+    blurb:'A living field of pixel glyphs — regions drift, palettes swap and glitch streaks race across the grid.',
+    tags:['animated','interactive'],
+    draw(g,w,h,t){
+      const cell=Math.max(6,Math.round(w/36)), cols=Math.ceil(w/cell), rows=Math.ceil(h/cell);
+      const A=['#0f5a31','#178e4c','#22c96c','#6fe09d','#c4f0d5'], B=['#6a1535','#a8214f','#ec2f76','#f472a3','#f9c3d7'];
+      const acc=['#e8d64a','#6b4cf2','#f3f1e8'], phase=Math.floor(t/2600)%2;
+      g.fillStyle='#040405'; g.fillRect(0,0,w,h);
+      const n=(x,y,z)=>Math.sin(x*1.7+z)*Math.cos(y*1.3-z*.7)+Math.sin((x+y)*.6+z*.4);
+      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+        const z=t*0.00035, v=n(x*.18,y*.18,z);
+        if(v<-.55) continue;                              // black voids
+        const pal=(n(x*.07+9,y*.07+3,z*.6)>.2)!==!!phase?B:A;
+        let col=pal[Math.min(4,Math.max(0,Math.round((v+.55)*2)))];
+        if(n(x*.5+40,y*.5+11,z*1.3)>1.55) col=acc[(x+y)%3];   // accent tiles
+        const px=x*cell, py=y*cell, gp=Math.max(1,cell*.18), I=cell-gp, o=gp/2;
+        g.fillStyle=col;
+        switch(((v*7+x*3+y)|0)&3){
+          case 0: g.fillRect(px+o,py+o,I,I); break;                                   // solid
+          case 1: for(let i=0;i<3;i++) g.fillRect(px+o+i*I*.37,py+o,I*.26,I); break;   // bars
+          case 2: g.fillRect(px+o+I*.28,py+o+I*.28,I*.44,I*.44); break;              // dot
+          default: g.fillRect(px+o,py+o,I*.43,I*.43); g.fillRect(px+o+I*.57,py+o+I*.57,I*.43,I*.43);  // quad
+        }
+      }
+      const sy=Math.floor((Math.sin(t*0.0013)*.5+.5)*rows)*cell;                       // one glitch streak
+      g.fillStyle='#f3f1e8'; for(let i=0;i<9;i++) g.fillRect(((t*0.02|0)%cols+i)*cell%w,sy,cell-1,cell-1);
+    },
+  },
 ];
 
 /* ═══════════════════ BUILD THE GRID ═══════════════════ */
@@ -870,7 +811,7 @@ TOOLS.forEach((tool,i)=>{
 });
 /* The single-file builds only exist where `npm run build` has run (Vercel
    does; a bare `npm run dev` checkout doesn't). Probe one and drop the
-   Standalone links rather than leave thirteen 404s behind them. */
+   Standalone links rather than leave a row of 404s behind them. */
 if(!IN_DIST && location.protocol!=='file:'){
   fetch(standalone(TOOLS[0].slug),{method:'HEAD'})
     .then(r=>{ if(!r.ok) throw 0; })

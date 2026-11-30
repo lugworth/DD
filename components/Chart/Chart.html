@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <title>Chart & Data Viz // Spec</title>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
 <script src="/vendor/react.production.min.js"></script>
 <script>if (!window.React) document.write('<script src="https://unpkg.com/react@18/umd/react.production.min.js"><\\/script>');</script>
 <script src="/vendor/react-dom.production.min.js"></script>
@@ -15,22 +17,22 @@
 <style>
 body {
   margin: 0;
-  background: #000;
-  color: #fff;
-  font-family: 'Geist Mono', 'Red Hat Mono', monospace;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-mono);
   padding: 34px 38px 60px;
 }
-a { color: #00d9ff; text-decoration: none; }
-a:hover { color: #ff2d87; text-decoration: underline; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { color: var(--pink); text-decoration: underline; }
 h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -.02em;
   font-size: 34px;
   margin: 0 0 6px;
 }
-h1 em { font-style: normal; color: #ff2d87; }
+h1 em { font-style: normal; color: var(--pink); }
 .sub {
   color: rgba(255,255,255,.55);
   font-size: 12px;
@@ -57,18 +59,9 @@ h1 em { font-style: normal; color: #ff2d87; }
   max-width: 76ch;
   margin: 0 0 16px;
 }
-.chk {
-  height: 7px;
-  background-color: #ff6050;
-  background-image: linear-gradient(45deg, #2d6cff 25%, transparent 25%, transparent 75%, #2d6cff 75%),
-                    linear-gradient(45deg, #2d6cff 25%, transparent 25%, transparent 75%, #2d6cff 75%);
-  background-size: 14px 14px;
-  background-position: 0 0, 7px 7px;
-  margin: 0 0 26px;
-}
 .chk-accent {
   height: 2px;
-  background: linear-gradient(90deg, #2d6cff 0%, #00d9ff 35%, #39ff6a 70%, #ff2d87 100%);
+  background: linear-gradient(90deg, var(--cobalt) 0%, var(--cyan) 35%, var(--green) 70%, var(--pink) 100%);
   margin: -26px 0 26px;
 }
 .grid-2col {
@@ -81,7 +74,7 @@ h1 em { font-style: normal; color: #ff2d87; }
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  background: #0d0d0c;
+  background: var(--black-panel);
   border: 1px solid rgba(255,255,255,.14);
   padding: 12px 16px;
   margin-bottom: 28px;
@@ -90,8 +83,8 @@ h1 em { font-style: normal; color: #ff2d87; }
 .btn-toggle {
   padding: 6px 14px;
   border: 1px solid rgba(255,255,255,.2);
-  background: #181816;
-  color: #fff;
+  background: var(--black-raised);
+  color: var(--white);
   font-family: inherit;
   font-size: 10px;
   font-weight: 700;
@@ -101,28 +94,28 @@ h1 em { font-style: normal; color: #ff2d87; }
   transition: all 120ms linear;
 }
 .btn-toggle:hover {
-  background: #252522;
-  border-color: #00d9ff;
-  color: #00d9ff;
+  background: var(--black-raised);
+  border-color: var(--cyan);
+  color: var(--cyan);
 }
 .btn-toggle.active {
-  background: #00d9ff;
-  color: #000;
-  border-color: #00d9ff;
+  background: var(--cyan);
+  color: var(--black);
+  border-color: var(--cyan);
 }
 .btn-toggle.danger.active {
-  background: #ff0066;
-  color: #000;
-  border-color: #ff0066;
+  background: var(--pink-hot);
+  color: var(--black);
+  border-color: var(--pink-hot);
 }
 .surface-night {
-  background: #150a1c;
+  background: var(--night);
   border: 1px solid rgba(255,255,255,.1);
   padding: 22px;
   margin-top: 16px;
 }
 .surface-cream {
-  background: #e8e3d0;
+  background: var(--cream);
   color: #0a0a0a;
   border: 1px solid rgba(0,0,0,.15);
   padding: 22px;
@@ -134,11 +127,17 @@ h1 em { font-style: normal; color: #ff2d87; }
 .surface-cream .note {
   color: rgba(10,10,10,.7);
 }
+
+/* site chrome bleeds edge to edge across the page padding */
+dd-site-header{margin:-34px -38px 30px}
+dd-site-footer{margin:56px -38px -60px}
 </style>
 </head>
 <body>
-<div class="chk"></div>
-<div class="chk-accent"></div>
+<dd-site-header section="components">
+  <p class="dd-site-h">Components</p>
+  <p class="sub">chart · 7 exports</p>
+</dd-site-header>
 <h1>Chart & Data Viz <em>// Spec</em></h1>
 <p class="sub">Non-standard telemetry and spatial data visualizers for dense cybernetic instrumentation. Replaces conventional smooth pastel charts with discrete stepped waterfalls, decagonal phase-space cosmoradars, hatched horizon scopes, partitioned sector treemaps, and micro braille sparklines.</p>
 
@@ -1282,6 +1281,8 @@ function Demo() {
 
 ReactDOM.render(h(Demo), document.getElementById('root'));
 </script>
+<dd-site-footer><span class="cell"><a href="/components/">all components</a></span><span class="cell">source <a href="/components/Chart/Chart.jsx">Chart.jsx</a> · <a href="/components/Chart/Chart.d.ts">Chart.d.ts</a></span></dd-site-footer>
+
   <script src="/nav-node.js" defer></script>
 </body>
 </html>
