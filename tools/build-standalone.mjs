@@ -39,6 +39,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, globSync } from 'node:fs';
 import { dirname, resolve, join, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createServer } from 'node:http';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -81,8 +82,24 @@ async function initEncoder(){
     }
     if (!browser) throw new Error('no chromium');
     const page = await browser.newPage();
+    /* Pages are observed over a throwaway local HTTP server rather than
+       file://, so root-relative refs (/tokens.css, /tools/shared/…) load the
+       way the dev server and Vercel serve them. */
+    const TYPES = { ...MIME, html:'text/html', css:'text/css', js:'text/javascript',
+      mjs:'text/javascript', jsx:'text/javascript', json:'application/json', txt:'text/plain' };
+    const server = createServer((req, res) => {
+      let p = join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+      if (!p.startsWith(ROOT)) { res.writeHead(403).end(); return; }
+      if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
+      if (!existsSync(p)) { res.writeHead(404).end(); return; }
+      res.writeHead(200, { 'content-type': TYPES[p.split('.').pop().toLowerCase()] || 'application/octet-stream' });
+      res.end(readFileSync(p));
+    });
+    await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+    const origin = `http://127.0.0.1:${server.address().port}`;
     encoder = {
       browser,
+      server,
       /* load the original page in-repo and record which local assets it
          actually fetches — used to prune unused rules from shared CSS */
       async observe(file){
@@ -90,13 +107,10 @@ async function initEncoder(){
         const used = new Set();
         p.on('request',r=>{
           const u = r.url();
-          if (u.startsWith('file://')){
-            const p = decodeURIComponent(u.slice(7).split(/[?#]/)[0]);
-            used.add(p);
-            used.add(join(ROOT,p));   // root-relative refs load as file:///assets/…
-          }
+          if (u.startsWith(origin + '/'))
+            used.add(join(ROOT, decodeURIComponent(new URL(u).pathname)));
         });
-        try { await p.goto('file://'+file,{timeout:15000}); await p.waitForTimeout(4000); }
+        try { await p.goto(`${origin}/${relative(ROOT,file).replace(/\\/g,'/')}`,{timeout:15000}); await p.waitForTimeout(4000); }
         catch { /* offline CDN failures etc — the local requests still fired */ }
         await p.close();
         return used;
@@ -347,4 +361,4 @@ async function build(file){
 
 await initEncoder();
 for (const t of targets) await build(t);
-if (encoder) await encoder.browser.close();
+if (encoder) { await encoder.browser.close(); encoder.server.close(); }
