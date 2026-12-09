@@ -1,95 +1,73 @@
 # Circuit Matrix
 
-Live **animated + interactive** generative tool — a self-routing circuit
-board on an emulated LED dot panel, after polyhop's TouchDesigner-to-LED-
-matrix research reels: colored rectilinear traces crawl across the matrix,
-turn in right angles, terminate in solder pads, and share the board with
-pad pairs joined by thick links, stacked bar banks, and pin-dot grids —
-yellow / coral / mint / purple / blue on black, with LED bloom and the
-unlit dots faintly visible.
+A **paintable LED logic board**. Paint wire onto a dot-matrix panel, drop
+electrons on it, stamp diodes, gates and clocks, and watch the signals race —
+the board runs [Wireworld](https://en.wikipedia.org/wiki/Wireworld), the
+cellular automaton that is enough to build working logic.
 
-Eighth sibling in the tools family — same shell, same rack UX. Open
-`index.html` in a browser. No build step, no dependencies — single
-self-contained file styled with the digidelic design system.
+Rebuilt in v2.0 on the shared studio kit (`tools/shared/studio.css` +
+`studio.js`). Open `index.html` in a browser — no build step, no dependencies.
 
 ## How it works
 
-Routing walkers spawn on a cell grid and advance two cells per clock tick,
-continuing straight with slider-set probability and cornering 90°
-otherwise. They claim cells in an occupancy grid so traces never cross;
-blocked heads try one turn, then terminate — usually in a solder pad.
-Module templates (pad-links, bar banks, dot grids, blocks) are stamped
-into free areas. When the board fills past a threshold, the oldest
-elements dissolve (`turnover`) so the panel re-routes forever. Fresh
-elements flash in hot; routing heads burn white. **Click the board to
-solder new traces** at that spot.
+Every cell is empty, **wire**, an electron **head** or an electron **tail**.
+Each generation: a head becomes a tail, a tail becomes wire, and wire becomes a
+head when exactly one or two of its eight neighbours are heads. Empty stays
+empty. That is the whole rule — diodes, OR and XOR gates and clocks all fall
+out of the wire's shape.
 
-## Parameter rack
+The parts in the stamp palette were checked by brute-force simulation:
 
-| Section | Control | Effect |
+| Part | Shape | Does |
 |---|---|---|
-| Seed | Hex readout + `⟳ Reseed` | Wipes the board and re-routes deterministically |
-| Routing | Trace rate | Walker spawn frequency and concurrency |
-| | Straightness | Straight-run probability vs 90° corners |
-| | Pads | Chance and size of solder pads at trace ends |
-| | Modules | Placement rate of pad-links, bar banks, dot grids, blocks |
-| | Turnover | How aggressively old elements dissolve to make room |
-| Panel | Grid | LED matrix resolution (48–128 columns) |
-| | Glow | LED bloom |
-| | Dot size | LED diameter within its cell |
-| | Clock | Board ticks per second |
-| Style | Palette | `Breadboard` (reference colors) · `Copper` (gold/copper/tin on dark olive) · `Digidelic` (brand neon) |
-| | Format | 2:1 panel (like the reference hardware) or 1:1 square |
+| Diode | a split block | passes pulses one way only |
+| OR | two inputs merging | a pulse on either input comes out |
+| XOR | two inputs, a gap | one pulse passes, two cancel |
+| Clock 6 / 8 / 12 / 16 | a ring with a tap | emits a pulse every 6, 8, 12 or 16 generations |
+| Pad | a block | a solder pad to end traces on |
 
-`space` = reseed, `p` = play/pause, `e` = export PNG.
+**✣ Generate** grows a random board: clocks placed first, then lattice walkers
+route traces from their taps, branching and turning, without touching other
+traces. The display draws every cell as an LED — idle wire glows faintly, heads
+flare, tails cool — with afterglow, a two-pass bloom and the unlit dots visible.
+Colours follow the wire's network, its state, or a single hue.
 
-## Export
+## Direct interaction
 
-- `▶ Export PNG` — current panel at 2160px wide
-- `⏺ Rec 6s` — 6-second WebM clip of the live routing via `MediaRecorder`
+| Tool | Does |
+|---|---|
+| Wire | paint conductor (brush 1–4) |
+| Line | drag a straight run |
+| Electron | drop a head on a wire; drag to aim its tail |
+| Spark | sweep to scatter pulses on any wire you cross |
+| Part | stamp a component (R rotates) |
+| Erase | clear cells — right-click erases with any tool |
 
-## Sharing & history
+## Rack
 
-The seed readout is a button — click it to copy a **permalink** that
-encodes the seed and every rack setting, so a specific result is a URL.
-Opening a link restores that exact state. `Ctrl+Z` / `Ctrl+Shift+Z`
-(or `Ctrl+Y`) step through parameter **undo/redo**. On devices that
-support the Web Share API a **Share** button appears next to Export and
-hands the rendered PNG straight to the system share sheet.
+| Section | Controls |
+|---|---|
+| Draw | tools, part picker and rotate, brush, undo, clear, generate |
+| Presets | Clockwork, Logic lab, Diode rain, Collider, Sprawl, Riso board |
+| Evolve | mutate, wild, breed, auto-evolve; mutation may change the simulation, the display and the board |
+| Simulation | speed (generations per second), static (random sparks) |
+| Display | grid size, palette, dot shape, bloom, afterglow, idle wire, unlit dots, colour by |
+| Library / Export | saved looks; PNG ×2 / ×4 (crisp re-render), SVG, GIF, MP4, settings code (the board is run-length encoded inside it) |
 
-## GIF capture
+## Keys
 
-**◉ GIF 3s** grabs 36 frames off the live canvas at 12.5fps and packs a
-looping GIF89a — useful where a WebM won't play inline (chat, forums,
-older clients). The encoder is written into the file rather than pulled
-from a CDN, so the tool stays dependency-free: colour is quantised to a
-6·6·6 cube plus a 40-step grey ramp with an ordered dither, then LZW
-packed. Capture is downscaled to 480px on the long edge; the pack step
-takes a second or two at the end.
-
-## Listening
-
-**Listen** turns on microphone input, reduced to one smoothed 0–1 energy
-value that is folded into a single parameter (shown on the button) on top
-of whatever the slider is set to — so the rack still governs the floor and
-the room only ever pushes upward. It is off until asked for, needs a
-permission grant, and any failure quietly falls back to no mic.
-
-## External control
-
-**External** hands the rack to hardware. `MIDI CC` listens on every MIDI
-input and maps continuous-controller *n* to the *n*th slider; `Gamepad`
-maps stick axis *n* the same way. Values are written through each
-slider's own input event, so everything already wired to that slider
-still runs — this needs no per-tool knowledge of what the controls mean.
-
-## MP4 capture
-
-**▣ MP4 6s** encodes six seconds of H.264 with WebCodecs and muxes it
-here in-file — no library, keeping the tool dependency-free. MP4 plays
-inline in the places WebM does not: iOS, Twitter, Discord.
-
-The muxer writes a non-fragmented `ftyp`/`mdat`/`moov` with every sample
-in a single chunk, which keeps `stsc` and `stco` trivial and is
-perfectly legal. It needs a browser with `VideoEncoder`; without one the
-button says so and nothing else changes.
+| Key | Action |
+|---|---|
+| Space | play / pause |
+| S | step one generation |
+| 1–6 | tools |
+| R | rotate the part |
+| Z | undo |
+| N | generate a board |
+| X | clear |
+| M / ⇧M | mutate / wild mutation |
+| B | breed |
+| V | auto-evolve |
+| , / . | variant trail |
+| E | export PNG |
+| F | full screen |

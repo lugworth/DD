@@ -48,7 +48,7 @@
 ## Components and tools
 
 - [Component hub](components/index.html): 13 React components (`components/<Name>/<Name>.jsx` + `.d.ts` + demo page), all compiled into `_ds_bundle.js` on `window.DigidelicDesignSystem_da5439`. Use these before hand-building a pattern.
-- [Tools rack](tools/index.html): 14 generative instruments sharing `tools/shared/` (`digi-shell.css/js`, `rack.css`); chrome accent comes from `--accent`.
+- [Tools rack](tools/index.html): 14 generative instruments sharing `tools/shared/` (`digi-shell.css/js`, `rack.css`); chrome accent comes from `--accent`. Overprint, Circuit Matrix, Signal Scope, Colony Display and Glyph Foundry are built on the studio kit (`studio.css` + `studio.js`: controls, presets, mutate/breed/evolve, variant trail, library, settings codes, PNG/SVG/GIF/MP4 export).
 - [System hub](system/index.html): every spec card, foundation page and kit in one filterable index.
 
 ## Optional

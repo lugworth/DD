@@ -60,17 +60,17 @@
     // Generative Tools — names and codes match tools/shared/digi-shell.js (npm run check enforces)
     { id: 'tool-patchwork', cat: 'tools', name: 'PATCHWORK GENERATOR', desc: 'Recursive patch grid from a seed', path: '/tools/patchwork-generator/index.html', code: '0x01' },
     { id: 'tool-cosmogram', cat: 'tools', name: 'COSMOGRAM GENERATOR', desc: 'Orbital diagrams & glyph borders', path: '/tools/cosmogram-generator/index.html', code: '0x02' },
-    { id: 'tool-glyph', cat: 'tools', name: 'GLYPH FOUNDRY', desc: 'Specimens of invented letterforms', path: '/tools/glyph-foundry/index.html', code: '0x03' },
+    { id: 'tool-glyph', cat: 'tools', name: 'GLYPH FOUNDRY', desc: 'Skeleton type designer', path: '/tools/glyph-foundry/index.html', code: '0x03' },
     { id: 'tool-reaction', cat: 'tools', name: 'DIFFUSION FIELD', desc: 'Gray-Scott reaction–diffusion', path: '/tools/reaction-field/index.html', code: '0x04' },
-    { id: 'tool-colony', cat: 'tools', name: 'COLONY DISPLAY', desc: 'Life colonies on a phosphor matrix', path: '/tools/colony-display/index.html', code: '0x05' },
-    { id: 'tool-scope', cat: 'tools', name: 'SIGNAL SCOPE', desc: 'Harmonograph you can hear', path: '/tools/signal-scope/index.html', code: '0x06' },
-    { id: 'tool-circuit', cat: 'tools', name: 'CIRCUIT MATRIX', desc: 'Self-routing LED panel', path: '/tools/circuit-matrix/index.html', code: '0x07' },
+    { id: 'tool-colony', cat: 'tools', name: 'COLONY DISPLAY', desc: 'Slime-mould colonies you steer', path: '/tools/colony-display/index.html', code: '0x05' },
+    { id: 'tool-scope', cat: 'tools', name: 'SIGNAL SCOPE', desc: 'Draw-to-beam vector scope', path: '/tools/signal-scope/index.html', code: '0x06' },
+    { id: 'tool-circuit', cat: 'tools', name: 'CIRCUIT MATRIX', desc: 'Paintable LED logic board', path: '/tools/circuit-matrix/index.html', code: '0x07' },
     { id: 'tool-echo', cat: 'tools', name: 'PIXEL ECHO', desc: 'Chromatic echo compositor', path: '/tools/pixel-echo/index.html', code: '0x08' },
     { id: 'tool-knit', cat: 'tools', name: 'PIXEL KNIT', desc: 'Video binarised into a knit grid', path: '/tools/pixel-knit/index.html', code: '0x09' },
     { id: 'tool-tension', cat: 'tools', name: 'SURFACE TENSION', desc: 'Metaball pool that moves letters', path: '/tools/surface-tension/index.html', code: '0x0A' },
     { id: 'tool-culture', cat: 'tools', name: 'CULTURE', desc: 'Differential growth studio', path: '/tools/culture/index.html', code: '0x0B' },
     { id: 'tool-readout', cat: 'tools', name: 'READOUT', desc: 'Image → numeric character mosaic', path: '/tools/readout/index.html', code: '0x0C' },
-    { id: 'tool-overprint', cat: 'tools', name: 'OVERPRINT', desc: 'Riso press, eight plate engines', path: '/tools/overprint/index.html', code: '0x0D' },
+    { id: 'tool-overprint', cat: 'tools', name: 'OVERPRINT', desc: 'Riso poster composer', path: '/tools/overprint/index.html', code: '0x0D' },
     { id: 'tool-bloom', cat: 'tools', name: 'PIXEL BLOOM', desc: 'Living field of pixel glyphs', path: '/tools/pixel-bloom/index.html', code: '0x0E' },
 
     // Components — codes match the components hub

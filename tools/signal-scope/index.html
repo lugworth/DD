@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Tools" name="Signal Scope" subtitle="Live phosphor vector display — dual-beam harmonograph with audible signal pair" viewport="1280x720" -->
+<!-- @dsCard group="Tools" name="Signal Scope" subtitle="Draw-to-beam vector scope — your strokes become the beam, then spin, wobble, mirror and morph" viewport="1280x720" -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,1002 +8,595 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/tools/shared/digi-shell.css">
 <link rel="stylesheet" href="/tools/shared/rack.css">
+<link rel="stylesheet" href="/tools/shared/studio.css">
 <style>
-header{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--border);background:var(--black);flex:none}
-.brand{display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid var(--border)}
-.brand .mark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
-.title-block h1{font-family:var(--font-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;line-height:1}
-.head-coords{margin-left:auto;display:flex;align-items:center;gap:20px;padding:0 20px;color:var(--white-dim);font-size:10px;letter-spacing:.18em}
-@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
-.stage{flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;padding:32px;background:var(--black-soft)}
-.frame::before,.frame::after{content:'';position:absolute;width:10px;height:10px;border:1px solid var(--accent);pointer-events:none}
-.frame::before{top:-6px;left:-6px;border-width:1px 0 0 1px}
-.frame::after{bottom:-6px;right:-6px;border-width:0 1px 1px 0}
-canvas#art{
-  display:block;background:#051208;
-  transition:width 120ms var(--e-flow),height 120ms var(--e-flow),transform 120ms var(--e-flow),opacity 120ms var(--e-flow),filter 120ms var(--e-flow),background-color 160ms var(--e-flow);
-  will-change:transform;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-
-.rack{width:340px;flex:none;border-left:1px solid var(--border);background:var(--black);display:flex;flex-direction:column;min-height:0}
-.sect-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.sect-head h2{font-family:var(--font-display);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.2em}
-
-.seed-row{display:flex;gap:8px}
-.seed-read{
-  flex:1;display:flex;align-items:center;justify-content:space-between;
-  border:1px solid var(--border);padding:0 12px;height:36px;
-  font-size:12px;letter-spacing:.08em;color:var(--white-soft);background:var(--black-panel);
-}
-.seed-read .k{color:var(--white-dim);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-.seed-read .v{color:var(--cyan)}
-
-button{
-  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  background:transparent;color:var(--white);border:1px solid var(--border-hi);
-  height:36px;padding:0 14px;cursor:pointer;
-  transition:color var(--d-fast) var(--e-snap),background var(--d-fast) var(--e-snap),border-color var(--d-fast) var(--e-snap);
-}
-button:hover{background:var(--white);color:var(--black);border-color:var(--white)}
-button.primary{background:var(--accent);color:var(--black);border-color:var(--accent);font-weight:600}
-button.primary:hover{background:var(--white);border-color:var(--white)}
-button.is-rec{background:var(--pink);border-color:var(--pink);color:var(--black)}
-button:disabled{opacity:.5;cursor:default}
-.param .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.param .lab .val{font-size:11px;color:var(--accent);letter-spacing:.06em;min-width:44px;text-align:right;font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";transition:color var(--d-fast) var(--e-snap),opacity 80ms ease}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-5px;
-  background:var(--white);border:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform;
-}
-input[type=range]:hover::-webkit-slider-thumb,
-input[type=range]:active::-webkit-slider-thumb{background:var(--accent)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
-input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--white);border:0;border-radius:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform}
-input[type=range]:hover::-moz-range-thumb{background:var(--accent)}
-input[type=range]:active::-moz-range-thumb{transform:scale(1.18)}
-
-.seg{display:flex;border:1px solid var(--border-hi)}
-.seg button{flex:1;border:0;border-right:1px solid var(--border);height:32px;font-size:10px;letter-spacing:.16em}
-.seg button:last-child{border-right:0}
-.seg button.is-active{background:var(--accent);color:var(--black);font-weight:600}
-.seg button.is-active:hover{background:var(--accent);color:var(--black)}
-
-.actions{display:flex;gap:8px;padding:16px 18px;border-top:1px solid var(--border);background:var(--black);flex-wrap:wrap}
-.actions button{flex:1;height:42px;min-width:86px}
-footer .cell b{color:var(--white-soft);font-weight:400}
-
-@media (max-width:860px){
-  body{overflow:auto}
-  .app{height:auto;min-height:100%}  /* page scrolls as one column; footer follows the rack */
-  main{flex-direction:column}
-  .rack{width:100%;border-left:0;border-top:1px solid var(--border)}
-  .stage{padding:20px;min-height:60vh}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+:root{ --accent:#34f2a1; --accent-text:#34f2a1; }
+.stage{background:#020604}
+.tape{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.tape button{flex:none;width:68px;height:50px;padding:0;position:relative;background:#020604}
+.tape button canvas{width:100%;height:100%;display:block}
+.tape button[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tape button .n{position:absolute;left:3px;top:2px;font-size:8px;color:var(--white-dim);letter-spacing:.1em}
+.gen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.gen-grid button{height:30px;padding:0 2px;font-size:9px;letter-spacing:.1em}
+.gen-grid button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
 </style>
 </head>
 <body>
 <div class="app">
-
   <header>
     <div class="brand"><span class="mark">digi<em>delic</em></span></div>
     <div class="title-block">
       <h1>Signal Scope</h1>
-      <div class="sub">dual-beam vector display · live parameter rack</div>
+      <div class="sub">draw-to-beam vector display</div>
     </div>
-    <div class="head-coords">
-      <span>A1.2</span><span>X.06</span><span>0x4F3A</span><span class="live">live</span>
-    </div>
+    <div class="head-coords"><span>A1.2</span><span>X.06</span><span id="hdPts">—</span><span class="live">live</span></div>
   </header>
 
   <main>
-    <section class="stage" aria-label="canvas preview">
-      <span class="corner tl">FRAME ▶ OUT</span>
-      <span class="corner tr">B6</span>
-      <span class="corner bl" id="cornerSeed">seed —</span>
-      <span class="corner br" id="cornerRatio">X:Y —</span>
-      <div class="frame"><canvas id="art"></canvas></div>
-    </section>
+    <div class="stage" id="stage">
+      <canvas class="art" id="art" role="img" aria-label="Vector oscilloscope. Draw on the screen to make the beam's signal."></canvas>
+      <span class="corner tl">X·Y ▶ BEAM</span>
+      <span class="corner tr" id="cornerTool">DRAW</span>
+      <span class="corner bl" id="cornerShape">shape 1/1</span>
+      <span class="corner br" id="cornerPts">— pts</span>
+      <span class="hint" hidden></span>
+      <button class="exit" type="button">× Exit full screen</button>
+    </div>
 
-    <aside class="rack" aria-label="parameter rack">
+    <aside class="rack" aria-label="Scope rack">
       <div class="rack-scroll">
+        <div class="sect">
+          <div class="sect-head"><h2>Draw</h2><span class="coord">S.00</span></div>
+          <div id="palette" aria-label="Drawing tools"></div>
+          <div class="row-btns" style="margin:0 0 12px">
+            <button type="button" id="undo" title="undo (z)">↶ Undo</button>
+            <button type="button" id="clearShape" title="clear this shape (x)">⌫ Clear</button>
+            <button type="button" id="smooth" title="smooth this shape">≈ Smooth</button>
+          </div>
+          <span class="seg-label">Tape — shapes the beam morphs through</span>
+          <div class="tape" id="tape" role="group" aria-label="Tape of shapes"></div>
+          <div class="row-btns" style="margin:0 0 4px">
+            <button type="button" id="addShape" title="new empty shape (a)">＋ New</button>
+            <button type="button" id="dupShape" title="duplicate this shape">⧉ Copy</button>
+            <button type="button" id="delShape" title="delete this shape">✕ Delete</button>
+          </div>
+          <div class="sect-note">Draw sketches strokes · Line clicks out a polyline (double-click to finish) · Move drags the shape · Twist rotates (drag sideways) and scales (drag up/down).</div>
+        </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Seed</h2><span class="coord">S.00</span></div>
-          <div class="seed-row">
-            <div class="seed-read" id="seedReadout" title="click to copy shareable link" style="cursor:pointer"><span class="k">hex</span><span class="v" id="seedHex">—</span></div>
-            <button id="btnRandom" title="new phase constellation">⟳ Reseed</button>
+          <div class="sect-head"><h2>Generate</h2><span class="coord">S.01</span></div>
+          <div class="gen-grid" id="gens" role="group" aria-label="Shape generators"></div>
+          <div id="genParams"></div>
+          <div class="row-btns">
+            <button type="button" id="genReplace" title="replace this shape">↻ Replace</button>
+            <button type="button" id="genAdd" title="add to the tape">＋ Add to tape</button>
           </div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Signal</h2><span class="coord">S.01</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="freqx-lab">Freq X</span><span class="val" data-val="freqx"></span></div>
-            <input aria-labelledby="freqx-lab" type="range" id="freqx" min="1" max="12" step="1" value="3">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="freqy-lab">Freq Y</span><span class="val" data-val="freqy"></span></div>
-            <input aria-labelledby="freqy-lab" type="range" id="freqy" min="1" max="12" step="1" value="4">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="detune-lab">Detune</span><span class="val" data-val="detune"></span></div>
-            <input aria-labelledby="detune-lab" type="range" id="detune" min="-100" max="100" step="1" value="18">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="harm-lab">Harmonics</span><span class="val" data-val="harm"></span></div>
-            <input aria-labelledby="harm-lab" type="range" id="harm" min="0" max="100" step="1" value="30">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="fm-lab">FM wobble</span><span class="val" data-val="fm"></span></div>
-            <input aria-labelledby="fm-lab" type="range" id="fm" min="0" max="100" step="1" value="25">
-          </div>
+          <div class="sect-head"><h2>Presets</h2><span class="coord">S.02</span></div>
+          <div id="presets"></div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Beam</h2><span class="coord">S.02</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="trail-lab">Persistence</span><span class="val" data-val="trail"></span></div>
-            <input aria-labelledby="trail-lab" type="range" id="trail" min="0" max="100" step="1" value="62">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="beam-lab">Beam width</span><span class="val" data-val="beam"></span></div>
-            <input aria-labelledby="beam-lab" type="range" id="beam" min="0.5" max="4" step="0.1" value="1.4">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="glow-lab">Glow</span><span class="val" data-val="glow"></span></div>
-            <input aria-labelledby="glow-lab" type="range" id="glow" min="0" max="100" step="1" value="55">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="speed-lab">Sweep speed</span><span class="val" data-val="speed"></span></div>
-            <input aria-labelledby="speed-lab" type="range" id="speed" min="1" max="100" step="1" value="40">
-          </div>
+          <div class="sect-head"><h2>Evolve</h2><span class="coord">S.03</span></div>
+          <div id="evolve"></div>
+          <span class="seg-label" style="margin-top:4px">Variant trail</span>
+          <div id="trail"></div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Style & Palettes</h2><span class="coord">S.03</span></div>
-          <div class="param">
-            <div class="lab"><span class="name">Palette</span></div>
-            <div class="seg" id="segPalette" role="group" aria-label="palette" style="flex-wrap:wrap">
-              <button data-pal="digidelic" class="is-active" style="flex:1 1 30%; --pal-grad:linear-gradient(90deg, rgb(0,217,255), rgb(255,45,135), rgb(234,255,0))"><span class="pal-chip"></span>Digidelic</button>
-              <button data-pal="hyper" style="flex:1 1 30%; --pal-grad:linear-gradient(90deg, rgb(255,45,135), rgb(176,38,255), rgb(0,217,255))"><span class="pal-chip"></span>Hyper</button>
-              <button data-pal="solar" style="flex:1 1 30%; --pal-grad:linear-gradient(90deg, rgb(234,255,0), rgb(255,100,0), rgb(255,255,255))"><span class="pal-chip"></span>Solar</button>
-              <button data-pal="scope" style="flex:1 1 30%; --pal-grad:linear-gradient(90deg, rgb(80,255,160), rgb(190,255,120), rgb(235,255,240))"><span class="pal-chip"></span>Scope</button>
-              <button data-pal="plotter" style="flex:1 1 30%; --pal-grad:linear-gradient(90deg, rgb(30,28,22), rgb(200,64,47), rgb(30,28,22))"><span class="pal-chip"></span>Plotter</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Sound</span></div>
-            <div class="seg" id="segSound" role="group" aria-label="sound">
-              <button data-snd="off" class="is-active">Off</button>
-              <button data-snd="on">On</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Input</span></div>
-            <div class="seg" id="segInput" role="group" aria-label="beam source">
-              <button data-in="osc" class="is-active">Oscillators</button>
-              <button data-in="mic">Line in ▸ mic</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">External</span></div>
-            <div class="seg" id="segCtl" role="group" aria-label="external control">
-              <button data-ctl="off" class="is-active">Off</button>
-              <button data-ctl="midi">MIDI CC</button>
-              <button data-ctl="pad">Gamepad</button>
-            </div>
-          </div>
+          <div class="sect-head"><h2>Motion</h2><span class="coord">S.04</span></div>
+          <div id="g-motion"></div>
         </div>
 
+        <div class="sect">
+          <div class="sect-head"><h2>Form</h2><span class="coord">S.05</span></div>
+          <div id="g-form"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Tape</h2><span class="coord">S.06</span></div>
+          <div id="g-tape"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Phosphor</h2><span class="coord">S.07</span></div>
+          <div id="g-look"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Library</h2><span class="coord">S.08</span></div>
+          <div id="library"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Export</h2><span class="coord">S.09</span></div>
+          <div id="exports"></div>
+          <label for="code" class="sect-note" style="display:block;margin:14px 0 8px">Settings code — the tape and every setting in one string.</label>
+          <textarea id="code" spellcheck="false"></textarea>
+          <div class="row-btns"><button type="button" id="copy">Copy code</button><button type="button" id="apply">Apply code</button></div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="sect-note">keys · space play/pause · 1–4 tools · a new shape · ← → select shape · z undo · x clear shape · m mutate · ⇧m wild · b breed · v evolve · , . trail · e png · f full screen</div>
+        </div>
       </div>
 
       <div class="actions">
-        <button id="btnPlay">❚❚ Pause</button>
-        <button id="btnHarmonicOverdrive" style="color:var(--accent)">⚡ Overdrive Surge</button>
-        <button id="btnRecord">⏺ Rec 6s</button>
-        <button id="btnExport" class="primary">▶ Export PNG</button>
-        <button id="btnGif" title="capture a 3s looping GIF">◉ GIF 3s</button>
-        <button id="btnMp4" title="capture 6s as MP4 — plays inline where WebM does not">▣ MP4 6s</button>
-        <button id="btnShare" hidden>⇪ Share</button>
+        <button class="primary" id="play" type="button"></button>
+        <button id="morphBtn" type="button" title="hold this shape or morph through the tape (t)"></button>
+        <button id="full" type="button" title="full screen (f)">⛶ Full</button>
       </div>
     </aside>
   </main>
 
   <footer>
-    <div class="cell">sys <b>scopegen v1.0</b></div>
-    <div class="cell">sweep <b id="statSweep">0</b></div>
-    <div class="cell">ratio <b id="statRatio">—</b></div>
-    <div class="cell fill">session authenticated · awaiting input_</div>
+    <div class="cell">sys <b>signalscope v2.0</b></div>
+    <div class="cell">tape <b id="statTape">—</b></div>
+    <div class="cell">beam <b id="statSegs">—</b></div>
+    <div class="cell">rate <b id="statFps">—</b></div>
+    <div class="cell fill" id="statLine" aria-live="polite">beam online · draw on the screen_</div>
   </footer>
 </div>
 
-<script>
-'use strict';
+<script src="/tools/shared/digi-shell.js"></script>
+<script type="module">
+import { $, clamp, lerp, mulberry32, createControls, createStudio, createShell, onCanvasPointer, createPalette, el, hexToRgb } from '/tools/shared/studio.js';
 
-/* ═══════════════════ RNG ═══════════════════ */
-function mulberry32(a){
-  return function(){
-    a|=0; a=a+0x6D2B79F5|0;
-    let t=Math.imul(a^a>>>15,1|a);
-    t=t+Math.imul(t^t>>>7,61|t)^t;
-    return ((t^t>>>14)>>>0)/4294967296;
-  };
-}
-const TAU=Math.PI*2;
+const cv = $('art'), stage = $('stage');
+let ctx = cv.getContext('2d');
+const TAU = Math.PI * 2;
 
-/* ═══════════════════ PALETTES ═══════════════════ */
-const PALETTES={
-  digidelic:{
-    bg:'#000000', grid:'rgba(255,255,255,0.09)',
-    beam1:[0,217,255], beam2:[255,45,135], head:[234,255,0],
-    fadeAlphaMin:0.008, blend:'lighter',
-  },
-  hyper:{
-    bg:'#040008', grid:'rgba(0,217,255,0.12)',
-    beam1:[255,45,135], beam2:[176,38,255], head:[0,217,255],
-    fadeAlphaMin:0.007, blend:'lighter',
-  },
-  solar:{
-    bg:'#080400', grid:'rgba(234,255,0,0.12)',
-    beam1:[234,255,0], beam2:[255,100,0], head:[255,255,255],
-    fadeAlphaMin:0.008, blend:'lighter',
-  },
-  scope:{
-    bg:'#051208', grid:'rgba(80,200,140,0.10)',
-    beam1:[80,255,160], beam2:[190,255,120], head:[235,255,240],
-    fadeAlphaMin:0.008, blend:'lighter',
-  },
-  plotter:{
-    bg:'#efe9dc', grid:'rgba(30,28,22,0.10)',
-    beam1:[30,28,22], beam2:[200,64,47], head:[30,28,22],
-    fadeAlphaMin:0.004, blend:'source-over',
-  },
+const PHOSPHORS = {
+  P1:   { label:'P1 green', beam:'#39ff6a', bg:'#020604', grid:'#0f3a1c' },
+  P7:   { label:'P7 blue', beam:'#a8e4ff', bg:'#01040a', grid:'#10263c' },
+  P3:   { label:'P3 amber', beam:'#ffb000', bg:'#070400', grid:'#3a2606' },
+  cyan: { label:'Cyan', beam:'#34f2c8', bg:'#010806', grid:'#0c3a32' },
+  pink: { label:'Magenta', beam:'#ff48b0', bg:'#08020a', grid:'#3a0c2a' },
+  white:{ label:'White', beam:'#f4f4f0', bg:'#050505', grid:'#2a2a2a' },
+  laser:{ label:'Laser', beam:'#ff2a2a', bg:'#040000', grid:'#2c0808' },
 };
-
-/* ═══════════════════ STATE ═══════════════════ */
-const state={
-  seed:(Math.random()*0xffffffff)>>>0,
-  palette:'digidelic',
-  playing:true,
-  sound:false,
-  theta:0, sweeps:0,
+const dps = v => v + '°/s';
+const spec = {
+  rotX:     { type:'range', label:'Spin X', min:-120, max:120, step:1, group:'motion', fmt:dps },
+  rotY:     { type:'range', label:'Spin Y', min:-120, max:120, step:1, group:'motion', fmt:dps },
+  rotZ:     { type:'range', label:'Spin Z', min:-120, max:120, step:1, group:'motion', fmt:dps },
+  depth:    { type:'range', label:'Depth wave', min:0, max:1, step:.02, group:'motion' },
+  wobAmp:   { type:'range', label:'Wobble', min:0, max:.3, step:.005, group:'motion' },
+  wobFreq:  { type:'range', label:'Wobble freq', min:1, max:48, step:1, group:'motion' },
+  wobSpeed: { type:'range', label:'Wobble drift', min:-3, max:3, step:.05, group:'motion' },
+  pulse:    { type:'range', label:'Pulse', min:0, max:.5, step:.01, group:'motion' },
+  pulseHz:  { type:'range', label:'Pulse rate', min:.05, max:4, step:.05, group:'motion', fmt:v => v + ' Hz' },
+  jitter:   { type:'range', label:'Jitter', min:0, max:.04, step:.001, group:'motion' },
+  sym:      { type:'range', label:'Symmetry', min:1, max:12, step:1, group:'form', fmt:v => v === 1 ? 'off' : v + '-fold' },
+  mirror:   { type:'bool', label:'Mirror', group:'form' },
+  echo:     { type:'range', label:'Echoes', min:0, max:6, step:1, group:'form' },
+  echoScale:{ type:'range', label:'Echo scale', min:.5, max:1.25, step:.01, group:'form' },
+  echoTurn: { type:'range', label:'Echo turn', min:-45, max:45, step:1, group:'form', fmt:v => v + '°' },
+  echoLag:  { type:'range', label:'Echo lag', min:0, max:1, step:.02, group:'form', fmt:v => v + 's' },
+  tapeMode: { type:'choice', label:'Tape', options:[['hold','Hold'],['morph','Morph'],['step','Step']], group:'tape' },
+  morphSec: { type:'range', label:'Per shape', min:.4, max:12, step:.1, group:'tape', fmt:v => v + 's' },
+  points:   { type:'range', label:'Resolution', min:200, max:3000, step:50, group:'tape', evolve:false, fmt:v => v + ' pts' },
+  phosphor: { type:'choice', label:'Phosphor', options:Object.entries(PHOSPHORS).map(([k, v]) => [k, v.label]), group:'look' },
+  persist:  { type:'range', label:'Persistence', min:0, max:.97, step:.01, group:'look' },
+  beam:     { type:'range', label:'Beam width', min:.5, max:5, step:.1, group:'look', fmt:v => v + ' px' },
+  glow:     { type:'range', label:'Glow', min:0, max:1.6, step:.05, group:'look' },
+  speedDim: { type:'range', label:'Speed dimming', min:0, max:1, step:.05, group:'look' },
+  blank:    { type:'bool', label:'Blank jumps', group:'look' },
+  graticule:{ type:'bool', label:'Graticule', group:'look', evolve:false },
+  head:     { type:'bool', label:'Beam head', group:'look' },
 };
-const scope={ ph:[0,0,0,0], m2x:3, m2y:5 };   // per-seed phase constellation + harmonic multipliers
-function applySeed(){
-  const rnd=mulberry32(state.seed);
-  scope.ph=[rnd()*TAU,rnd()*TAU,rnd()*TAU,rnd()*TAU];
-  scope.m2x=2+Math.floor(rnd()*4);            // harmonic partial multipliers 2–5
-  scope.m2y=2+Math.floor(rnd()*4);
-  state.theta=0; state.sweeps=0;
-  trailInitNeeded=true;
-}
+const DEFAULTS = { rotX:0, rotY:0, rotZ:0, depth:0, wobAmp:0, wobFreq:12, wobSpeed:.5, pulse:0, pulseHz:.5, jitter:0, sym:1, mirror:false, echo:0, echoScale:.9, echoTurn:0, echoLag:.1,
+  tapeMode:'morph', morphSec:3, points:1000, phosphor:'P1', persist:.82, beam:1.6, glow:.8, speedDim:.6, blank:true, graticule:true, head:true };
+const state = { ...DEFAULTS };
 
-const sliders=['freqx','freqy','detune','harm','fm','trail','beam','glow','speed'];
-function params(){
-  const g=id=>parseFloat(document.getElementById(id).value);
-  return {
-    fx:g('freqx'), fy:g('freqy'), detune:g('detune')/100,
-    harm:g('harm')/100, fm:g('fm')/100,
-    trail:g('trail')/100, beam:g('beam'), glow:g('glow')/100,
-    speed:g('speed')/100, palette:state.palette,
-  };
-}
+/* ═════ shapes: a shape is { s: [stroke, …] }, a stroke is a flat [x0,y0,x1,y1,…] in −1…1 ═════ */
+const GEN = {
+  circle:  { label:'Circle',  a:['Lobes', 1, 1, 6, 1], b:['Squash', .3, 1, 1, .02], fn:(a, b) => [curve(t => [Math.cos(t), Math.sin(t) * b], 220, a)] },
+  poly:    { label:'Polygon', a:['Sides', 3, 12, 5, 1], b:['Turn', 0, 1, 0, .01], fn:(a, b) => [Array.from({ length: a + 1 }, (_, k) => { const t = k / a * TAU + b * TAU / a - Math.PI / 2; return [Math.cos(t) * .9, Math.sin(t) * .9]; }).flat()] },
+  star:    { label:'Star',    a:['Points', 3, 16, 5, 1], b:['Inner', .1, .9, .45, .01], fn:(a, b) => [Array.from({ length: a * 2 + 1 }, (_, k) => { const t = k / (a * 2) * TAU - Math.PI / 2, r = k % 2 ? b : .92; return [Math.cos(t) * r, Math.sin(t) * r]; }).flat()] },
+  liss:    { label:'Lissajous', a:['Ratio a', 1, 9, 3, 1], b:['Ratio b', 1, 9, 2, 1], fn:(a, b) => [curve(t => [Math.sin(a * t + Math.PI / 2) * .9, Math.sin(b * t) * .9], 600)] },
+  spiro:   { label:'Spiro',   a:['Ring', 2, 12, 7, 1], b:['Pen', .1, 1, .6, .01], fn:(a, b) => { const R = 1, r = 1 / a * 2.6, d = r * b * 1.4, k = (R - r) / r, sc = .9 / (R - r + d); return [curve(t => [((R - r) * Math.cos(t) + d * Math.cos(k * t)) * sc, ((R - r) * Math.sin(t) - d * Math.sin(k * t)) * sc], 1400, a)]; } },
+  rose:    { label:'Rose',    a:['Petals k', 2, 9, 5, 1], b:['Over d', 1, 7, 1, 1], fn:(a, b) => [curve(t => { const r = Math.cos(a / b * t) * .92; return [r * Math.cos(t), r * Math.sin(t)]; }, 900, b)] },
+  heart:   { label:'Heart',   a:['Beat', 0, 1, 0, .01], b:['Tilt', -1, 1, 0, .01], fn:(a, b) => [curve(t => { const x = 16 * Math.sin(t) ** 3, y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)); const s = .052 * (1 + a * .2); return rot(x * s, y * s + .05, b * .5); }, 400)] },
+  spiral:  { label:'Spiral',  a:['Turns', 1, 16, 6, 1], b:['Arms', 1, 6, 1, 1], fn:(a, b) => Array.from({ length: b }, (_, j) => curve(t => { const u = t / TAU, r = u * .92, th = u * a * TAU + j / b * TAU; return [Math.cos(th) * r, Math.sin(th) * r]; }, 500, 1, false)) },
+  knot:    { label:'Knot',    a:['Wraps p', 1, 9, 2, 1], b:['Turns q', 2, 11, 3, 1], fn:(a, b) => [curve(t => { const r = .55 + .32 * Math.cos(b * t); return [r * Math.cos(a * t), r * Math.sin(a * t)]; }, 1200)] },
+  wave:    { label:'Wave',    a:['Cycles', 1, 12, 4, 1], b:['Shape', 0, 1, 0, .01], fn:(a, b) => [curve(t => { const u = t / TAU * 2 - 1, ph = u * a * Math.PI; const sq = Math.sign(Math.sin(ph)) * Math.abs(Math.sin(ph)) ** .2; return [u * .95, -(Math.sin(ph) * (1 - b) + sq * b) * .6]; }, 600, 1, false)] },
+  grid:    { label:'Grid',    a:['Cells', 1, 8, 4, 1], b:['Warp', 0, 1, 0, .01], fn:(a, b) => { const out = []; for (let k = 0; k <= a; k++) { const v = -.9 + 1.8 * k / a; out.push(line(-.9, v, .9, v, b), line(v, -.9, v, .9, b)); } return out; } },
+  scribble:{ label:'Scribble', a:['Loops', 2, 24, 8, 1], b:['Seed', 1, 99, 7, 1], fn:(a, b) => { const r = mulberry32(b * 7919); let x = 0, y = 0, vx = 0, vy = 0; const pts = []; for (let k = 0; k < a * 40; k++) { vx += (r() - .5) * .05 - x * .006; vy += (r() - .5) * .05 - y * .006; vx *= .94; vy *= .94; x = clamp(x + vx, -.95, .95); y = clamp(y + vy, -.95, .95); pts.push(x, y); } return [pts]; } },
+};
+function curve(f, n, turns = 1, closed = true) { const out = []; const m = closed ? n : n - 1; for (let k = 0; k <= m; k++) { const [x, y] = f(k / n * TAU * turns); out.push(x, y); } return out; }
+function rot(x, y, a) { const c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c]; }
+function line(x0, y0, x1, y1, warp) { const out = []; for (let k = 0; k <= 24; k++) { const u = k / 24, x = lerp(x0, x1, u), y = lerp(y0, y1, u); const w = warp * .25 * Math.sin((x + y) * 3); out.push(x + w * (y0 === y1 ? 0 : 1), y + w * (y0 === y1 ? 1 : 0)); } return out; }
 
-/* ═══════════════════ SIGNAL ═══════════════════ */
-function signal(th,p){
-  if(scopeIn.on&&scopeIn.buf){
-    const b=scopeIn.buf, L=b.length;
-    /* sweep the buffer with theta; the delay sets the second axis */
-    const d=Math.max(1,Math.round(L/(8+p.fy*10)));
-    const i=((th*L*0.02)|0)%L;
-    const g=1.6+p.harm*2.4;
-    const x=b[(i%L+L)%L]*g;
-    const y=b[((i+d)%L+L)%L]*g;
-    return [Math.max(-1.6,Math.min(1.6,x)),Math.max(-1.6,Math.min(1.6,y))];
+let tape = [{ s: GEN.liss.fn(3, 2) }], cur = 0;
+const undoStack = [];
+const pushUndo = () => { undoStack.push(JSON.stringify({ tape, cur })); if (undoStack.length > 50) undoStack.shift(); };
+
+/* resample a shape into K points by arc length; jumps between strokes are flagged off */
+const resCache = new Map();
+function resample(shape, K) {
+  const key = shape; let c = resCache.get(key);
+  if (c && c.K === K && c.ver === shape._v) return c;
+  const segs = [];
+  const strokes = shape.s.filter(st => st.length >= 2);
+  if (!strokes.length) { c = { K, ver: shape._v, x: new Float32Array(K), y: new Float32Array(K), pen: new Uint8Array(K) }; resCache.set(key, c); return c; }
+  for (let i = 0; i < strokes.length; i++) {
+    const st = strokes[i];
+    if (st.length === 2) segs.push([st[0], st[1], st[0] + .001, st[1], 1]);
+    for (let k = 2; k < st.length; k += 2) segs.push([st[k - 2], st[k - 1], st[k], st[k + 1], 1]);
+    const nx = strokes[(i + 1) % strokes.length];
+    segs.push([st[st.length - 2], st[st.length - 1], nx[0], nx[1], 0]);
   }
-  const [p1,p2,p3,p4]=scope.ph;
-  const h=p.harm*0.6;
-  const fmx=Math.sin(th*0.037+p3)*p.fm*0.55;
-  const fmy=Math.sin(th*0.029+p4)*p.fm*0.55;
-  const fy=p.fy+p.detune*0.05;
-  const x=(Math.sin(p.fx*th+p1+fmx)+h*Math.sin(scope.m2x*p.fx*th*0.5+p3))/(1+h);
-  const y=(Math.sin(fy*th+p2+fmy)+h*Math.sin(scope.m2y*fy*th*0.5+p4))/(1+h);
-  return [x,y];
-}
-
-/* ═══════════════════ LINE IN ═══════════════════
-   With input set to Mic the beam plots the actual incoming waveform
-   instead of the synthesised pair, which is what a real X/Y scope does.
-   A microphone is mono, so the second axis is the same signal delayed —
-   a phase-space embedding, which is the standard way to get a Lissajous
-   figure out of one channel and still shows genuine harmonic structure. */
-let scopeIn={on:false,an:null,buf:null,stream:null,ctx:null};
-async function scopeInput(mode){
-  if(mode!=='mic'){
-    scopeIn.on=false;
-    if(scopeIn.stream) scopeIn.stream.getTracks().forEach(t=>t.stop());
-    scopeIn.stream=null;
-    return;
+  const len = segs.map(s => Math.hypot(s[2] - s[0], s[3] - s[1]) * (s[4] ? 1 : .25) + 1e-6);
+  const total = len.reduce((a, b) => a + b, 0);
+  const x = new Float32Array(K), y = new Float32Array(K), pen = new Uint8Array(K);
+  let si = 0, acc = 0;
+  for (let k = 0; k < K; k++) {
+    const d = k / K * total;
+    while (si < segs.length - 1 && acc + len[si] < d) { acc += len[si]; si++; }
+    const s = segs[si], u = clamp((d - acc) / len[si], 0, 1);
+    x[k] = lerp(s[0], s[2], u); y[k] = lerp(s[1], s[3], u); pen[k] = s[4];
   }
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    const actx=scopeIn.ctx||new (window.AudioContext||window.webkitAudioContext)();
-    if(actx.state==='suspended') await actx.resume();
-    const an=actx.createAnalyser();
-    an.fftSize=2048;
-    actx.createMediaStreamSource(stream).connect(an);
-    scopeIn={on:true,an,buf:new Float32Array(an.fftSize),stream,ctx:actx};
-    flashStatus('line in live_');
-  }catch{
-    scopeIn.on=false;
-    document.querySelectorAll('#segInput button').forEach(b=>b.classList.toggle('is-active',b.dataset.in==='osc'));
-    flashStatus('no input access_');
-  }
+  c = { K, ver: shape._v, x, y, pen }; resCache.set(key, c); return c;
 }
-function pullInput(){
-  if(!scopeIn.on||!scopeIn.an) return;
-  scopeIn.an.getFloatTimeDomainData(scopeIn.buf);
+const touch = sh => { sh._v = (sh._v || 0) + 1; };
+
+/* ═════ the beam ═════ */
+const phos = document.createElement('canvas'); let phx = phos.getContext('2d');
+const grat = document.createElement('canvas');
+let dpr = 1, CX = 0, CY = 0, RAD = 1, T = 0, playing = true;
+function layout() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = stage.getBoundingClientRect();
+  cv.width = phos.width = grat.width = Math.max(2, Math.round(r.width * dpr));
+  cv.height = phos.height = grat.height = Math.max(2, Math.round(r.height * dpr));
+  CX = cv.width / 2; CY = cv.height / 2; RAD = Math.min(cv.width, cv.height) * .42;
+  phx = phos.getContext('2d'); drawGraticule();
 }
-
-/* ═══════════════════ RENDER ═══════════════════ */
-const canvas=document.getElementById('art');
-const ctx=canvas.getContext('2d');
-const ART=1080;
-const trail=document.createElement('canvas');   // persistent phosphor surface
-const tctx=trail.getContext('2d');
-let trailInitNeeded=true;
-
-function fitCanvas(){
-  const stage=document.querySelector('.stage');
-  const avail=Math.min(stage.clientWidth-80,stage.clientHeight-80,ART);
-  canvas.style.width=avail+'px';
-  canvas.style.height=avail+'px';
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const bs=Math.round(avail*dpr);
-  if(canvas.width!==bs){
-    canvas.width=canvas.height=bs;
-    trail.width=trail.height=bs;
-    trailInitNeeded=true;
-  }
+function drawGraticule() {
+  const g = grat.getContext('2d'), P = PHOSPHORS[state.phosphor];
+  g.clearRect(0, 0, grat.width, grat.height);
+  if (!state.graticule) return;
+  const w = RAD * 2.3, h = RAD * 2.3 * .8, x0 = CX - w / 2, y0 = CY - h / 2;
+  g.strokeStyle = P.grid; g.lineWidth = Math.max(1, dpr);
+  g.beginPath();
+  for (let i = 0; i <= 10; i++) { const x = x0 + w * i / 10; g.moveTo(x, y0); g.lineTo(x, y0 + h); }
+  for (let j = 0; j <= 8; j++) { const y = y0 + h * j / 8; g.moveTo(x0, y); g.lineTo(x0 + w, y); }
+  g.stroke();
+  g.beginPath();
+  for (let i = 0; i <= 50; i++) { const x = x0 + w * i / 50; g.moveTo(x, CY - 3 * dpr); g.lineTo(x, CY + 3 * dpr); }
+  for (let j = 0; j <= 40; j++) { const y = y0 + h * j / 40; g.moveTo(CX - 3 * dpr, y); g.lineTo(CX + 3 * dpr, y); }
+  g.stroke();
 }
-
-function beamStyle(c,a){ return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
-
-function drawBeams(g,size,p,pal,thetaFrom,steps,dth){
-  /* advance the beams and lay phosphor onto the trail surface */
-  g.globalCompositeOperation=pal.blend;
-  g.lineCap='round'; g.lineJoin='round';
-  const cx=size/2, cy=size/2, R=size*0.42;
-  for(const [beam,phase] of [[pal.beam1,0],[pal.beam2,Math.PI/2]]){
-    g.strokeStyle=beamStyle(beam,0.5);
-    g.lineWidth=p.beam*(size/1080);
-    g.beginPath();
-    let th=thetaFrom;
-    let [x0,y0]=signal(th+phase,p);
-    g.moveTo(cx+x0*R,cy+y0*R);
-    for(let s2=0;s2<steps;s2++){
-      th+=dth;
-      const [x,y]=signal(th+phase,p);
-      g.lineTo(cx+x*R,cy+y*R);
+/* the live path at time t, before symmetry and echoes */
+function basePath(t) {
+  const K = state.points;
+  if (!tape.length) return null;
+  if (state.tapeMode === 'hold' || tape.length < 2 || drawing) return resample(tape[cur], K);
+  const ph = Math.max(0, t) / state.morphSec, n = tape.length, i = ((Math.floor(ph) % n) + n) % n, j = (i + 1) % n;
+  let f = ph - Math.floor(ph);
+  f = state.tapeMode === 'step' ? (f < .85 ? 0 : (f - .85) / .15) : f;
+  f = f * f * (3 - 2 * f);
+  const A = resample(tape[i], K), B = resample(tape[j], K);
+  if (f <= 0) return A;
+  const x = new Float32Array(K), y = new Float32Array(K), pen = f < .5 ? A.pen : B.pen;
+  for (let k = 0; k < K; k++) { x[k] = lerp(A.x[k], B.x[k], f); y[k] = lerp(A.y[k], B.y[k], f); }
+  return { K, x, y, pen, i, j, f };
+}
+/* modulate and project one copy; returns screen coordinates */
+function project(P, t, scaleMul, turn, out) {
+  const K = P.K, ax = state.rotX * t * Math.PI / 180, ay = state.rotY * t * Math.PI / 180, az = state.rotZ * t * Math.PI / 180 + turn;
+  const cxr = Math.cos(ax), sxr = Math.sin(ax), cyr = Math.cos(ay), syr = Math.sin(ay), czr = Math.cos(az), szr = Math.sin(az);
+  const pul = 1 + state.pulse * Math.sin(TAU * state.pulseHz * t), sc = RAD * scaleMul * pul;
+  const wa = state.wobAmp, wf = state.wobFreq, ws = state.wobSpeed, dep = state.depth, jit = state.jitter;
+  for (let k = 0; k < K; k++) {
+    let x = P.x[k], y = P.y[k];
+    if (wa) {
+      const kp = (k + 1) % K, km = (k + K - 1) % K, tx = P.x[kp] - P.x[km], ty = P.y[kp] - P.y[km], tl = Math.hypot(tx, ty) || 1;
+      const w = wa * Math.sin(TAU * (wf * k / K + ws * t)); x += -ty / tl * w; y += tx / tl * w;
     }
-    g.stroke();
+    if (jit) { x += (Math.random() - .5) * jit; y += (Math.random() - .5) * jit; }
+    let z = dep ? dep * .6 * Math.sin(TAU * (2 * k / K + t * .25)) : 0;
+    let x1 = x * czr - y * szr, y1 = x * szr + y * czr;
+    let y2 = y1 * cxr - z * sxr, z2 = y1 * sxr + z * cxr;
+    let x3 = x1 * cyr + z2 * syr, z3 = -x1 * syr + z2 * cyr;
+    const persp = 2.6 / (2.6 + z3);
+    out[2 * k] = CX + x3 * sc * persp; out[2 * k + 1] = CY + y2 * sc * persp;
   }
-  g.globalCompositeOperation='source-over';
-}
-
-function drawGraticule(g,size,pal){
-  g.strokeStyle=pal.grid; g.lineWidth=Math.max(1,size/1080);
-  const step=size/10;
-  for(let i=1;i<10;i++){
-    g.beginPath(); g.moveTo(i*step,0); g.lineTo(i*step,size); g.stroke();
-    g.beginPath(); g.moveTo(0,i*step); g.lineTo(size,i*step); g.stroke();
-  }
-  g.beginPath(); g.arc(size/2,size/2,size*0.42,0,TAU); g.stroke();
-  g.beginPath(); g.moveTo(size/2-8,size/2); g.lineTo(size/2+8,size/2);
-  g.moveTo(size/2,size/2-8); g.lineTo(size/2,size/2+8); g.stroke();
-}
-
-function render(g,size,p,tNow){
-  const pal=PALETTES[p.palette];
-  g.fillStyle=pal.bg; g.fillRect(0,0,size,size);
-  drawGraticule(g,size,pal);
-  g.drawImage(trail,0,0,size,size);
-  /* glow pass */
-  if(p.glow>0.02&&pal.blend==='lighter'){
-    g.save();
-    g.globalCompositeOperation='lighter';
-    g.globalAlpha=Math.min(1,p.glow*(0.85+0.15*Math.sin(tNow*0.0011)));
-    g.filter=`blur(${(3+p.glow*10)*(size/1080)}px)`;
-    g.drawImage(trail,0,0,size,size);
-    g.restore();
-  }
-  /* beam heads */
-  const cx=size/2, cy=size/2, R=size*0.42;
-  const pals=[[PALETTES[p.palette].beam1,0],[PALETTES[p.palette].beam2,Math.PI/2]];
-  for(const [beam,phase] of pals){
-    const [x,y]=signal(state.theta+phase,p);
-    const grd=g.createRadialGradient(cx+x*R,cy+y*R,0,cx+x*R,cy+y*R,size*0.012);
-    grd.addColorStop(0,beamStyle(pal.head,0.9));
-    grd.addColorStop(0.4,beamStyle(beam,0.7));
-    grd.addColorStop(1,beamStyle(beam,0));
-    g.fillStyle=grd;
-    g.beginPath(); g.arc(cx+x*R,cy+y*R,size*0.012,0,TAU); g.fill();
-  }
-  /* vignette */
-  const vig=g.createRadialGradient(size/2,size/2,size*0.4,size/2,size/2,size*0.75);
-  vig.addColorStop(0,'rgba(0,0,0,0)'); vig.addColorStop(1,'rgba(0,0,0,0.45)');
-  g.fillStyle=vig; g.fillRect(0,0,size,size);
-}
-
-/* ═══════════════════ AUDIO — the plotted pair, audible ═══════════════════ */
-let audio=null, lastAudioKey=null;
-function audioSync(p){
-  try{
-    if(!state.sound){
-      if(audio){ audio.g.gain.value=0; }
-      lastAudioKey=null;
-      return;
-    }
-    if(!audio){
-      const actx=new (window.AudioContext||window.webkitAudioContext)();
-      const g=actx.createGain(); g.gain.value=0;
-      const o1=actx.createOscillator(), o2=actx.createOscillator();
-      const p1=actx.createStereoPanner(), p2=actx.createStereoPanner();
-      p1.pan.value=-0.6; p2.pan.value=0.6;
-      o1.type='sine'; o2.type='sine';
-      o1.connect(p1); p1.connect(g);
-      o2.connect(p2); p2.connect(g);
-      const dest=actx.createMediaStreamDestination();
-      g.connect(actx.destination); g.connect(dest);
-      o1.start(); o2.start();
-      audio={actx,g,o1,o2,dest};
-    }
-    if(audio.actx.state==='suspended') audio.actx.resume();
-    const key=p.fx+','+p.fy+','+p.detune;
-    if(key===lastAudioKey) return;
-    lastAudioKey=key;
-    audio.g.gain.value=0.05;
-    audio.o1.frequency.value=55*p.fx;
-    audio.o2.frequency.value=55*(p.fy+p.detune*0.05);
-  }catch{ /* no audio here */ }
-}
-
-/* ═══════════════════ LOOP ═══════════════════ */
-let lastT=performance.now();
-function frame(tNow){
-  const p=params();
-  pullInput();
-  fitCanvas();
-  const size=canvas.width;
-  if(trailInitNeeded){
-    tctx.clearRect(0,0,size,size);
-    trailInitNeeded=false;
-  }
-  const dt=Math.min(80,tNow-lastT); lastT=tNow;
-  if(state.playing){
-    /* fade the phosphor — persistence slider sets the memory */
-    const pal=PALETTES[p.palette];
-    const fade=pal.fadeAlphaMin+Math.pow(1-p.trail,2)*0.06;
-    tctx.save();
-    tctx.globalCompositeOperation='destination-out';
-    tctx.fillStyle=`rgba(0,0,0,${fade})`;
-    tctx.fillRect(0,0,size,size);
-    tctx.restore();
-    /* advance the sweep */
-    const dth=0.0025;
-    const steps=Math.max(8,Math.round((10+p.speed*150)*dt/16.7));
-    drawBeams(tctx,size,p,pal,state.theta,steps,dth);
-    state.theta+=steps*dth;
-    state.sweeps=(state.theta/TAU)|0;
-  }
-  render(ctx,size,p,tNow);
-  audioSync(p);
-  document.getElementById('statSweep').textContent=state.sweeps;
-  const ratio=p.fx+':'+(p.detune?p.fy+'~':p.fy);
-  document.getElementById('statRatio').textContent=ratio;
-  document.getElementById('cornerRatio').textContent='X:Y '+ratio;
-  requestAnimationFrame(frame);
-}
-
-/* ═══════════════════ EXPORT / RECORD ═══════════════════ */
-function exportPNG(){
-  const p=params();
-  const off=document.createElement('canvas');
-  off.width=off.height=2160;
-  const octx=off.getContext('2d');
-  render(octx,2160,p,performance.now());
-  off.toBlob(blob=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='digidelic-scope-'+state.seed.toString(16).padStart(8,'0')+'.png';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  },'image/png');
-}
-let recorder=null;
-function recordClip(){
-  const btn=document.getElementById('btnRecord');
-  if(recorder) return;
-  const stream=canvas.captureStream(30);
-  if(state.sound && audio) stream.addTrack(audio.dest.stream.getAudioTracks()[0]);
-  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
-  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8_000_000});
-  const chunks=[];
-  recorder.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
-  recorder.onstop=()=>{
-    const blob=new Blob(chunks,{type:'video/webm'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='digidelic-scope-'+state.seed.toString(16).padStart(8,'0')+'.webm';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    recorder=null;
-    btn.classList.remove('is-rec'); btn.disabled=false; btn.textContent='⏺ Rec 6s';
-  };
-  btn.classList.add('is-rec'); btn.disabled=true; btn.textContent='● recording';
-  recorder.start();
-  setTimeout(()=>{ if(recorder&&recorder.state!=='inactive') recorder.stop(); },6000);
-}
-
-/* ═══════════════════ PERMALINK + UNDO/REDO ═══════════════════ */
-function serializeState(){
-  const vals={};
-  sliders.forEach(id=>{ vals[id]=document.getElementById(id).value; });
-  return {seed:state.seed,palette:state.palette,sound:state.sound,vals};
-}
-function applyState(s){
-  state.seed=s.seed; state.palette=s.palette; state.sound=!!s.sound;
-  sliders.forEach(id=>{
-    if(s.vals[id]===undefined) return;
-    const el=document.getElementById(id);
-    el.value=s.vals[id]; syncSlider(el);
-  });
-  document.querySelectorAll('#segPalette button').forEach(b=>b.classList.toggle('is-active',b.dataset.pal===state.palette));
-  document.querySelectorAll('#segSound button').forEach(b=>b.classList.toggle('is-active',b.dataset.snd===(state.sound?'on':'off')));
-  canvas.style.background=PALETTES[state.palette].bg;
-  applySeed();
-  audioSync(params());
-  updateSeedDisplay();
-}
-function encodeState(s){
-  const json=JSON.stringify(s||serializeState());
-  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-}
-function decodeState(str){
-  try{
-    const b64=str.replace(/-/g,'+').replace(/_/g,'/');
-    return JSON.parse(decodeURIComponent(escape(atob(b64))));
-  }catch{ return null; }
-}
-function flashStatus(msg){
-  const el=document.querySelector('footer .fill');
-  if(!el) return;
-  const prev=el.textContent;
-  el.textContent=msg;
-  clearTimeout(flashStatus._t);
-  flashStatus._t=setTimeout(()=>{ el.textContent=prev; },1600);
-}
-function copyPermalink(){
-  history.replaceState(null,'','#'+encodeState());
-  (navigator.clipboard?.writeText(location.href)||Promise.reject()).then(
-    ()=>flashStatus('link copied_'),
-    ()=>flashStatus('press ctrl+c to copy_')
-  );
-}
-let hist=[], histIdx=-1, histSuppress=false;
-function pushHistory(){
-  if(histSuppress) return;
-  const snap=encodeState();
-  if(hist[histIdx]===snap) return;
-  hist=hist.slice(0,histIdx+1);
-  hist.push(snap);
-  if(hist.length>50) hist.shift();
-  histIdx=hist.length-1;
-}
-function undo(){
-  if(histIdx<=0) return;
-  histIdx--; histSuppress=true;
-  applyState(decodeState(hist[histIdx]));
-  histSuppress=false;
-}
-function redo(){
-  if(histIdx>=hist.length-1) return;
-  histIdx++; histSuppress=true;
-  applyState(decodeState(hist[histIdx]));
-  histSuppress=false;
-}
-async function shareArt(){
-  const p=params();
-  const off=document.createElement('canvas');
-  off.width=off.height=2160;
-  const octx=off.getContext('2d');
-  render(octx,2160,p,performance.now());
-  off.toBlob(async blob=>{
-    if(!blob) return;
-    const file=new File([blob],'digidelic-scope-'+state.seed.toString(16).padStart(8,'0')+'.png',{type:'image/png'});
-    try{
-      if(navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file],title:'digidelic — signal scope'});
-    }catch{ /* user cancelled or unsupported */ }
-  },'image/png');
-}
-
-/* ═══════════════════ MP4 ═══════════════════
-   WebCodecs encodes H.264; this muxes it. Non-fragmented ftyp/mdat/moov
-   with every sample in one chunk, which keeps stsc and stco trivial and
-   is perfectly legal. Written in-file so the tool stays dependency-free.
-   MP4 plays inline where WebM does not — iOS, Twitter, Discord. */
-function mp4Box(type,...payload){
-  let len=8;
-  for(const p of payload) len+=p.length;
-  const out=new Uint8Array(len);
-  out[0]=(len>>>24)&255; out[1]=(len>>>16)&255; out[2]=(len>>>8)&255; out[3]=len&255;
-  for(let i=0;i<4;i++) out[4+i]=type.charCodeAt(i);
-  let o=8;
-  for(const p of payload){ out.set(p,o); o+=p.length; }
   return out;
 }
-function buildMP4(samples,opt){
-  const {width,height,fps,avcC}=opt;
-  const b=(...v)=>Uint8Array.from(v);
-  const u16=v=>b((v>>8)&255,v&255);
-  const u32=v=>b((v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255);
-  const s4=s=>Uint8Array.from([...s].map(c=>c.charCodeAt(0)));
-  const zeros=n=>new Uint8Array(n);
-  const cat=a=>{ let n=0; for(const x of a) n+=x.length;
-    const o=new Uint8Array(n); let p=0; for(const x of a){ o.set(x,p); p+=x.length; } return o; };
-  const TS=90000, dur=Math.round(TS/fps), duration=dur*samples.length;
-  const mdat=mp4Box('mdat',cat(samples.map(s=>s.data)));
-  const ftyp=mp4Box('ftyp',s4('isom'),u32(512),s4('isom'),s4('iso2'),s4('avc1'),s4('mp41'));
-  const chunkOffset=ftyp.length+8;
-  const matrix=cat([u32(0x00010000),u32(0),u32(0),u32(0),u32(0x00010000),u32(0),u32(0),u32(0),u32(0x40000000)]);
-  const mvhd=mp4Box('mvhd',b(0,0,0,0),u32(0),u32(0),u32(TS),u32(duration),
-    u32(0x00010000),u16(0x0100),zeros(10),matrix,zeros(24),u32(2));
-  const tkhd=mp4Box('tkhd',b(0,0,0,3),u32(0),u32(0),u32(1),u32(0),u32(duration),
-    zeros(8),u16(0),u16(0),u16(0),u16(0),matrix,u32(width<<16),u32(height<<16));
-  const mdhd=mp4Box('mdhd',b(0,0,0,0),u32(0),u32(0),u32(TS),u32(duration),u16(0x55C4),u16(0));
-  const hdlr=mp4Box('hdlr',b(0,0,0,0),u32(0),s4('vide'),zeros(12),s4('VideoHandler\0'));
-  const vmhd=mp4Box('vmhd',b(0,0,0,1),u16(0),u16(0),u16(0),u16(0));
-  const dinf=mp4Box('dinf',mp4Box('dref',b(0,0,0,0),u32(1),mp4Box('url ',b(0,0,0,1))));
-  const avc1=mp4Box('avc1',zeros(6),u16(1),u16(0),u16(0),zeros(12),
-    u16(width),u16(height),u32(0x00480000),u32(0x00480000),u32(0),
-    u16(1),new Uint8Array(32),u16(0x0018),u16(0xFFFF),mp4Box('avcC',avcC));
-  const stsd=mp4Box('stsd',b(0,0,0,0),u32(1),avc1);
-  const stts=mp4Box('stts',b(0,0,0,0),u32(1),u32(samples.length),u32(dur));
-  const keys=[];
-  samples.forEach((s,i)=>{ if(s.key) keys.push(i+1); });
-  const stss=mp4Box('stss',b(0,0,0,0),u32(keys.length),cat(keys.map(u32)));
-  const stsc=mp4Box('stsc',b(0,0,0,0),u32(1),u32(1),u32(samples.length),u32(1));
-  const stsz=mp4Box('stsz',b(0,0,0,0),u32(0),u32(samples.length),cat(samples.map(s=>u32(s.data.length))));
-  const stco=mp4Box('stco',b(0,0,0,0),u32(1),u32(chunkOffset));
-  const stbl=mp4Box('stbl',stsd,stts,stss,stsc,stsz,stco);
-  const moov=mp4Box('moov',mvhd,mp4Box('trak',tkhd,
-    mp4Box('mdia',mdhd,hdlr,mp4Box('minf',vmhd,dinf,stbl))));
-  return cat([ftyp,mdat,moov]);
-}
-function recordMP4(){
-  const btn=document.getElementById('btnMp4');
-  if(btn.disabled) return;
-  if(typeof VideoEncoder==='undefined'){ flashStatus('no webcodecs in this browser_'); return; }
-  /* H.264 wants even dimensions */
-  const W=Math.max(2,Math.min(1280,canvas.width)&~1);
-  const H=Math.max(2,Math.round(W*canvas.height/canvas.width)&~1);
-  const off=document.createElement('canvas');
-  off.width=W; off.height=H;
-  const octx=off.getContext('2d');
-  const fps=30, total=fps*6;
-  const samples=[];
-  let avcC=null, broken=false, n=0;
-  const reset=()=>{ btn.disabled=false; btn.classList.remove('is-rec'); btn.textContent='▣ MP4 6s'; };
-  let enc;
-  try{
-    enc=new VideoEncoder({
-      output:(chunk,meta)=>{
-        if(!avcC&&meta&&meta.decoderConfig&&meta.decoderConfig.description)
-          avcC=new Uint8Array(meta.decoderConfig.description);
-        const d=new Uint8Array(chunk.byteLength);
-        chunk.copyTo(d);
-        samples.push({data:d,key:chunk.type==='key'});
-      },
-      error:()=>{ broken=true; },
-    });
-    /* 'avc' format gives length-prefixed samples plus the avcC blob,
-       which is exactly what the muxer above expects */
-    enc.configure({codec:'avc1.42001f',width:W,height:H,bitrate:8000000,framerate:fps,avc:{format:'avc'}});
-  }catch{ flashStatus('h264 encoding unavailable_'); return; }
-  btn.disabled=true; btn.classList.add('is-rec');
-  const grab=()=>{
-    if(broken){ reset(); flashStatus('encoder failed_'); return; }
-    octx.drawImage(canvas,0,0,W,H);
-    try{
-      const frame=new VideoFrame(off,{timestamp:Math.round(n*1000000/fps),duration:Math.round(1000000/fps)});
-      enc.encode(frame,{keyFrame:n%fps===0});
-      frame.close();
-    }catch{ broken=true; }
-    n++;
-    btn.textContent='● '+Math.max(0,Math.ceil((total-n)/fps));
-    if(n<total){ setTimeout(grab,1000/fps); return; }
-    btn.textContent='◍ muxing';
-    enc.flush().then(()=>{
-      try{ enc.close(); }catch{}
-      if(broken||!avcC||!samples.length){ reset(); flashStatus('mp4 encode failed_'); return; }
-      const mp4=buildMP4(samples,{width:W,height:H,fps,avcC});
-      const blob=new Blob([mp4],{type:'video/mp4'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='digidelic-scope-'+Date.now().toString(36)+'.mp4';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      reset();
-    }).catch(()=>{ reset(); flashStatus('mp4 encode failed_'); });
-  };
-  grab();
-}
-
-/* ═══════════════════ GIF ═══════════════════
-   GIF89a written in-file so the tool keeps its no-dependency promise:
-   a fixed 6·6·6 colour cube plus a 40-step grey ramp, ordered-dithered,
-   LZW packed. Frames are grabbed off the live canvas on a timer so the
-   UI keeps breathing, then packed in one go at the end. */
-function gifEncoder(W,H,delayCs){
-  const B=[];
-  const u8=v=>B.push(v&255), u16=v=>{B.push(v&255);B.push((v>>8)&255);},
-        st=s=>{for(let i=0;i<s.length;i++)B.push(s.charCodeAt(i));};
-  const pal=[], L=[0,51,102,153,204,255];
-  for(let r=0;r<6;r++)for(let g=0;g<6;g++)for(let b=0;b<6;b++)pal.push([L[r],L[g],L[b]]);
-  for(let i=0;i<40;i++){const v=Math.round(i*255/39);pal.push([v,v,v]);}
-  st('GIF89a');u16(W);u16(H);u8(0xF7);u8(0);u8(0);
-  for(const c of pal){u8(c[0]);u8(c[1]);u8(c[2]);}
-  u8(0x21);u8(0xFF);u8(11);st('NETSCAPE2.0');u8(3);u8(1);u16(0);u8(0);
-  const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-  return {
-    add(rgba){
-      const idx=new Uint8Array(W*H);
-      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-        const p=(y*W+x)*4, d=(BAY[y&3][x&3]/16-0.5)*51;
-        const r=Math.max(0,Math.min(255,rgba[p]+d));
-        const g=Math.max(0,Math.min(255,rgba[p+1]+d));
-        const b=Math.max(0,Math.min(255,rgba[p+2]+d));
-        let best=Math.round(r/51)*36+Math.round(g/51)*6+Math.round(b/51);
-        if(Math.max(r,g,b)-Math.min(r,g,b)<26){           // neutrals read better off the grey ramp
-          const lum=(r+g+b)/3, gi=216+Math.round(lum/255*39), c=pal[best];
-          if(Math.abs(pal[gi][0]-lum)<Math.abs((c[0]+c[1]+c[2])/3-lum)) best=gi;
-        }
-        idx[y*W+x]=best;
-      }
-      u8(0x21);u8(0xF9);u8(4);u8(4);u16(delayCs);u8(0);u8(0);
-      u8(0x2C);u16(0);u16(0);u16(W);u16(H);u8(0);u8(8);
-      const out=[];
-      let cur=0,bits=0,size=9,next=258,dict=new Map();
-      const emit=c=>{cur|=c<<bits;bits+=size;while(bits>=8){out.push(cur&255);cur>>=8;bits-=8;}};
-      emit(256);
-      let pre=idx[0];
-      for(let i=1;i<idx.length;i++){
-        const k=idx[i], key=pre*4096+k, f=dict.get(key);
-        if(f!==undefined){pre=f;continue;}
-        emit(pre);
-        if(next<4096){ dict.set(key,next++); if(next>(1<<size)&&size<12) size++; }
-        else{ emit(256); dict=new Map(); next=258; size=9; }
-        pre=k;
-      }
-      emit(pre); emit(257);
-      if(bits>0) out.push(cur&255);
-      for(let i=0;i<out.length;i+=255){
-        const n=Math.min(255,out.length-i);
-        u8(n);
-        for(let j=0;j<n;j++) u8(out[i+j]);
-      }
-      u8(0);
-    },
-    finish(){ u8(0x3B); return new Uint8Array(B); },
-  };
-}
-function recordGIF(){
-  const btn=document.getElementById('btnGif');
-  if(btn.disabled) return;
-  const GW=Math.min(480,canvas.width);
-  const GH=Math.max(1,Math.round(GW*canvas.height/canvas.width));
-  const off=document.createElement('canvas');
-  off.width=GW; off.height=GH;
-  const octx=off.getContext('2d',{willReadFrequently:true});
-  const enc=gifEncoder(GW,GH,8);
-  const total=36;
-  let n=0;
-  btn.disabled=true; btn.classList.add('is-rec');
-  const grab=()=>{
-    octx.drawImage(canvas,0,0,GW,GH);
-    enc.add(octx.getImageData(0,0,GW,GH).data);
-    n++;
-    btn.textContent='● '+(total-n);
-    if(n<total){ setTimeout(grab,80); return; }
-    btn.textContent='◍ packing';
-    setTimeout(()=>{
-      const blob=new Blob([enc.finish()],{type:'image/gif'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='digidelic-scope-'+Date.now().toString(36)+'.gif';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      btn.disabled=false; btn.classList.remove('is-rec'); btn.textContent='◉ GIF 3s';
-    },30);
-  };
-  grab();
-}
-
-/* ═══════════════════ EXTERNAL CONTROL ═══════════════════
-   MIDI continuous controllers and gamepad axes drive the rack directly:
-   CC n moves the nth slider, stick axis n likewise. Values are written
-   through the slider's own input event, so every handler already wired
-   to that slider — rebuild, redraw, readout sync — runs unchanged and
-   this needs no per-tool knowledge of what the sliders mean. */
-let extCtl={mode:'off',raf:0};
-function setSliderFromNorm(id,norm){
-  const el=document.getElementById(id);
-  if(!el) return;
-  const min=parseFloat(el.min), max=parseFloat(el.max), step=parseFloat(el.step)||1;
-  let v=min+(max-min)*Math.max(0,Math.min(1,norm));
-  v=Math.round(v/step)*step;
-  if(parseFloat(el.value)===v) return;
-  el.value=v;
-  el.dispatchEvent(new Event('input',{bubbles:true}));
-}
-function extFallback(){
-  extCtl.mode='off';
-  document.querySelectorAll('#segCtl button').forEach(b=>b.classList.toggle('is-active',b.dataset.ctl==='off'));
-}
-async function extControl(mode){
-  cancelAnimationFrame(extCtl.raf);
-  extCtl.mode=mode;
-  if(mode==='midi'){
-    try{
-      if(!navigator.requestMIDIAccess) throw new Error('no webmidi');
-      const access=await navigator.requestMIDIAccess();
-      let n=0;
-      for(const input of access.inputs.values()){
-        n++;
-        input.onmidimessage=ev=>{
-          if(extCtl.mode!=='midi') return;
-          const [status,cc,val]=ev.data;
-          if((status&0xF0)!==0xB0) return;              // control-change only
-          setSliderFromNorm(sliders[cc%sliders.length],val/127);
-        };
-      }
-      flashStatus(n?('midi listening · '+n+' in_'):'midi ready · no inputs_');
-    }catch{
-      extFallback();
-      flashStatus('no midi access_');
+let lastPaths = [], segCount = 0;
+function frame(target = phx, t = T, alphaMul = 1) {
+  const B = basePath(t); lastPaths = [];
+  if (!B) return;
+  const P = PHOSPHORS[state.phosphor], col = hexToRgb(P.beam);
+  const copies = [];
+  for (let e = 0; e <= state.echo; e++) {
+    const te = t - e * state.echoLag, sm = Math.pow(state.echoScale, e), tn = e * state.echoTurn * Math.PI / 180, a = Math.pow(.62, e);
+    for (let s = 0; s < state.sym; s++) {
+      copies.push([te, sm, tn + s / state.sym * TAU, a, false]);
+      if (state.mirror) copies.push([te, sm, tn + s / state.sym * TAU, a, true]);
     }
-  }else if(mode==='pad'){
-    if(!navigator.getGamepads){ extFallback(); flashStatus('no gamepad api_'); return; }
-    const poll=()=>{
-      if(extCtl.mode!=='pad') return;
-      const pad=[...(navigator.getGamepads()||[])].find(Boolean);
-      if(pad) for(let i=0;i<Math.min(pad.axes.length,sliders.length);i++)
-        setSliderFromNorm(sliders[i],(pad.axes[i]+1)/2);
-      extCtl.raf=requestAnimationFrame(poll);
-    };
-    poll();
-    flashStatus('gamepad polling_');
   }
-}
-
-/* ═══════════════════ WIRING ═══════════════════ */
-function syncSlider(el){
-  const min=parseFloat(el.min), max=parseFloat(el.max), v=parseFloat(el.value);
-  el.style.setProperty('--p',((v-min)/(max-min)*100)+'%');
-  const out=document.querySelector('.val[data-val="'+el.id+'"]');
-  if(out){
-    if(['harm','fm','trail','glow','speed'].includes(el.id)) out.textContent=v+'%';
-    else if(el.id==='detune') out.textContent=(v>0?'+':'')+v+'¢';
-    else if(el.id==='beam') out.textContent=v.toFixed(1)+'px';
-    else out.textContent=v;
-  }
-}
-sliders.forEach(id=>{
-  const el=document.getElementById(id);
-  el.addEventListener('input',()=>{ syncSlider(el); });
-  el.addEventListener('change',pushHistory);
-  syncSlider(el);
-});
-
-function wireSeg(segId,attr,onPick){
-  const seg=document.getElementById(segId);
-  seg.addEventListener('click',e=>{
-    const btn=e.target.closest('button'); if(!btn) return;
-    seg.querySelectorAll('button').forEach(b=>b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    onPick(btn.dataset[attr]);
-    pushHistory();
-  });
-}
-wireSeg('segCtl','ctl',extControl);
-wireSeg('segInput','in',scopeInput);
-wireSeg('segPalette','pal',v=>{
-  state.palette=v;
-  canvas.style.background=PALETTES[v].bg;
-  trailInitNeeded=true;
-});
-wireSeg('segSound','snd',v=>{ state.sound=v==='on'; audioSync(params()); });
-
-function updateSeedDisplay(){
-  const hex='0x'+state.seed.toString(16).padStart(8,'0').toUpperCase();
-  document.getElementById('seedHex').textContent=hex;
-  document.getElementById('cornerSeed').textContent='seed '+hex.toLowerCase();
-}
-function newSeed(){
-  state.seed=(Math.random()*0xffffffff)>>>0;
-  applySeed();
-  updateSeedDisplay();
-  pushHistory();
-}
-document.getElementById('btnRandom').addEventListener('click',newSeed);
-document.getElementById('btnPlay').addEventListener('click',()=>{
-  state.playing=!state.playing;
-  document.getElementById('btnPlay').textContent=state.playing?'❚❚ Pause':'▶ Play';
-});
-
-const btnOverdrive = document.getElementById('btnHarmonicOverdrive');
-if(btnOverdrive){
-  btnOverdrive.addEventListener('click', ()=>{
-    const inFm = document.getElementById('fm');
-    if(inFm){ inFm.value = 85; inFm.dispatchEvent(new Event('input')); }
-    const inHarm = document.getElementById('harm');
-    if(inHarm){ inHarm.value = 90; inHarm.dispatchEvent(new Event('input')); }
-    const inDetune = document.getElementById('detune');
-    if(inDetune){ inDetune.value = 65; inDetune.dispatchEvent(new Event('input')); }
-    trailInitNeeded = true;
-    if(window.DigiSynth){
-      window.DigiSynth.glitch();
-      window.DigiSynth.chord(220, [1, 1.5, 2.25, 3.375]);
+  const stride = Math.max(1, Math.ceil(B.K * copies.length / 14000));   // cap the work per frame
+  target.lineCap = 'round'; target.lineJoin = 'round';
+  const prevOp = target.globalCompositeOperation; target.globalCompositeOperation = 'lighter';
+  const buf = new Float32Array(B.K * 2);
+  segCount = 0;
+  for (const [te, sm, tn, a, mir] of copies) {
+    let src = B;
+    if (mir) { const x = new Float32Array(B.K); for (let k = 0; k < B.K; k++) x[k] = -B.x[k]; src = { K: B.K, x, y: B.y, pen: B.pen }; }
+    project(src, te, sm, tn, buf);
+    lastPaths.push({ pts: buf.slice(), pen: src.pen, a });
+    // bin segments by length: a fast beam is a dim beam
+    const bins = [new Path2D(), new Path2D(), new Path2D()], jumps = new Path2D();
+    const ref = RAD * .02 * stride;
+    for (let k = stride; k <= B.K; k += stride) {
+      const i0 = (k - stride) % B.K, i1 = k % B.K;
+      const x0 = buf[2 * i0], y0 = buf[2 * i0 + 1], x1 = buf[2 * i1], y1 = buf[2 * i1 + 1];
+      if (!src.pen[i0]) { if (!state.blank) { jumps.moveTo(x0, y0); jumps.lineTo(x1, y1); } continue; }
+      const L = Math.hypot(x1 - x0, y1 - y0) / ref, b = L < 1 ? 0 : L < 3 ? 1 : 2;
+      bins[state.speedDim < .05 ? 0 : b].moveTo(x0, y0); bins[state.speedDim < .05 ? 0 : b].lineTo(x1, y1); segCount++;
     }
-  });
-}
-
-canvas.addEventListener('pointerdown', ev=>{
-  const rect = canvas.getBoundingClientRect();
-  const nx = (ev.clientX - rect.left)/rect.width;
-  const ny = (ev.clientY - rect.top)/rect.height;
-  const inFx = document.getElementById('freqx');
-  const inFy = document.getElementById('freqy');
-  if(inFx && inFy){
-    inFx.value = Math.max(1, Math.min(12, Math.round(nx * 12)));
-    inFy.value = Math.max(1, Math.min(12, Math.round(ny * 12)));
-    inFx.dispatchEvent(new Event('input'));
-    inFy.dispatchEvent(new Event('input'));
+    const lv = [1, 1 - .45 * state.speedDim, 1 - .8 * state.speedDim];
+    for (let b = 0; b < 3; b++) {
+      const al = a * lv[b] * alphaMul;
+      if (state.glow > 0) { target.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${Math.min(1, .16 * state.glow * al)})`; target.lineWidth = state.beam * dpr * 5; target.stroke(bins[b]); }
+      target.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${Math.min(1, .9 * al)})`; target.lineWidth = state.beam * dpr; target.stroke(bins[b]);
+      target.strokeStyle = `rgba(255,255,255,${Math.min(1, .35 * al * lv[b])})`; target.lineWidth = Math.max(.6, state.beam * dpr * .35); target.stroke(bins[b]);
+    }
+    if (!state.blank) { target.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${.12 * a * alphaMul})`; target.lineWidth = dpr; target.stroke(jumps); }
   }
-  if(window.DigiSynth) window.DigiSynth.click(600 + nx * 800);
-});
-
-document.getElementById('btnExport').addEventListener('click',exportPNG);
-document.getElementById('btnRecord').addEventListener('click',recordClip);
-document.getElementById('btnGif').addEventListener('click',recordGIF);
-document.getElementById('btnMp4').addEventListener('click',recordMP4);
-document.getElementById('seedReadout').addEventListener('click',copyPermalink);
-if(navigator.share) document.getElementById('btnShare').hidden=false;
-document.getElementById('btnShare').addEventListener('click',shareArt);
-window.addEventListener('keydown',e=>{
-  if(e.target.closest('input')) return;
-  if(e.key===' ' && !e.target.closest('button')){ e.preventDefault(); newSeed(); }
-  if(e.key==='e') exportPNG();
-  if(e.key==='p') document.getElementById('btnPlay').click();
-  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='z'){ e.preventDefault(); e.shiftKey?redo():undo(); }
-  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='y'){ e.preventDefault(); redo(); }
-});
-
-/* boot */
-{
-  const fromLink=location.hash?decodeState(location.hash.slice(1)):null;
-  if(fromLink) applyState(fromLink); else applySeed();
-  updateSeedDisplay();
+  target.globalCompositeOperation = prevOp;
+  if (state.head && target === phx && lastPaths.length) {
+    const p = lastPaths[0].pts, K = B.K, k = Math.floor((t * 0.9 % 1) * K) % K;
+    const x = p[2 * k], y = p[2 * k + 1];
+    const g = target.createRadialGradient(x, y, 0, x, y, 9 * dpr * state.beam);
+    g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.3, `rgba(${col[0]},${col[1]},${col[2]},.6)`); g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+    target.fillStyle = g; target.globalCompositeOperation = 'lighter'; target.fillRect(x - 12 * dpr * state.beam, y - 12 * dpr * state.beam, 24 * dpr * state.beam, 24 * dpr * state.beam); target.globalCompositeOperation = prevOp;
+  }
+  const info = B.f !== undefined ? `shape ${B.i + 1}→${B.j + 1}` : `shape ${cur + 1}/${tape.length}`;
+  $('cornerShape').textContent = info;
 }
-pushHistory();
-requestAnimationFrame(frame);
+function render() {
+  const P = PHOSPHORS[state.phosphor];
+  phx.globalCompositeOperation = 'destination-out'; phx.fillStyle = `rgba(0,0,0,${1 - state.persist})`; phx.fillRect(0, 0, phos.width, phos.height);
+  phx.globalCompositeOperation = 'source-over';
+  frame(phx, T);
+  ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = P.bg; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(grat, 0, 0); ctx.drawImage(phos, 0, 0);
+  drawOverlay();
+  $('statSegs').textContent = segCount + ' seg';
+}
+/* in-progress stroke / polyline / transform handles */
+let drawing = null, poly = null, polyHover = null;
+function drawOverlay() {
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = dpr; ctx.setLineDash([4 * dpr, 4 * dpr]);
+  const sx = v => CX + v * RAD, sy = v => CY + v * RAD;
+  const pts = drawing || poly;
+  if (pts && pts.length >= 2) { ctx.beginPath(); ctx.moveTo(sx(pts[0]), sy(pts[1])); for (let k = 2; k < pts.length; k += 2) ctx.lineTo(sx(pts[k]), sy(pts[k + 1])); if (poly && polyHover) ctx.lineTo(sx(polyHover[0]), sy(polyHover[1])); ctx.stroke(); }
+  if (tool === 'move' || tool === 'twist') {
+    const sh = tape[cur]; let minx = 9, miny = 9, maxx = -9, maxy = -9;
+    for (const st of sh.s) for (let k = 0; k < st.length; k += 2) { minx = Math.min(minx, st[k]); maxx = Math.max(maxx, st[k]); miny = Math.min(miny, st[k + 1]); maxy = Math.max(maxy, st[k + 1]); }
+    if (maxx > minx) ctx.strokeRect(sx(minx), sy(miny), (maxx - minx) * RAD, (maxy - miny) * RAD);
+  }
+  ctx.restore();
+}
+
+/* ═════ interaction ═════ */
+let tool = 'draw', dragStart = null, dragShape = null;
+const toN = p => [(p.x - CX) / RAD, (p.y - CY) / RAD];
+onCanvasPointer(cv, {
+  down(p) {
+    const [x, y] = toN(p);
+    genOwned = null;
+    if ((tool === 'draw' || tool === 'line') && state.tapeMode !== 'hold') { state.tapeMode = 'hold'; controls.refresh(); paintMorph(); shell.showHint('holding this shape while you draw — Morph plays the tape'); }
+    if (tool === 'draw') { pushUndo(); drawing = [x, y]; }
+    else if (tool === 'line') {
+      if (!poly) { pushUndo(); poly = [x, y]; }
+      else {
+        const dx = (x - poly[0]) * RAD, dy = (y - poly[1]) * RAD;
+        if (poly.length > 4 && Math.hypot(dx, dy) < 10 * dpr) { poly.push(poly[0], poly[1]); finishPoly(); }
+        else poly.push(x, y);
+      }
+    } else if (tool === 'move' || tool === 'twist') { pushUndo(); dragStart = [x, y]; dragShape = JSON.parse(JSON.stringify(tape[cur].s)); }
+  },
+  move(p) {
+    const [x, y] = toN(p);
+    if (drawing) { const lx = drawing[drawing.length - 2], ly = drawing[drawing.length - 1]; if (Math.hypot(x - lx, y - ly) > .008) drawing.push(x, y); }
+    else if (dragStart && dragShape) {
+      const dx = x - dragStart[0], dy = y - dragStart[1], sh = tape[cur];
+      if (tool === 'move') sh.s = dragShape.map(st => st.map((v, k) => v + (k % 2 ? dy : dx)));
+      else { const a = dx * 3, s = Math.exp(-dy * 1.5), c = Math.cos(a), sn = Math.sin(a); sh.s = dragShape.map(st => { const o = []; for (let k = 0; k < st.length; k += 2) o.push((st[k] * c - st[k + 1] * sn) * s, (st[k] * sn + st[k + 1] * c) * s); return o; }); }
+      touch(sh); drawTape();
+    }
+  },
+  up() {
+    if (drawing) { if (drawing.length >= 4) { tape[cur].s.push(drawing.map(v => clamp(v, -1.4, 1.4))); touch(tape[cur]); drawTape(); studio.save(); } drawing = null; }
+    if (dragStart) { dragStart = null; dragShape = null; studio.save(); }
+  },
+  hover(p) { if (poly) polyHover = toN(p); },
+});
+cv.addEventListener('dblclick', () => { if (poly) finishPoly(); });
+function finishPoly() { if (poly && poly.length >= 4) { tape[cur].s.push(poly); touch(tape[cur]); drawTape(); studio.save(); } poly = null; polyHover = null; }
+
+const TOOLS = [['draw','✎','Draw','sketch strokes (1)'],['line','⟋','Line','click out a polyline (2)'],['move','✥','Move','drag the shape (3)'],['twist','⟲','Twist','rotate and scale (4)']];
+const palette = createPalette($('palette'), TOOLS, k => { finishPoly(); tool = k; stage.dataset.tool = k; $('cornerTool').textContent = k.toUpperCase(); });
+
+/* tape UI */
+function drawTape() {
+  const box = $('tape'); box.innerHTML = '';
+  tape.forEach((sh, i) => {
+    const c = document.createElement('canvas'); c.width = 136; c.height = 100;
+    const g = c.getContext('2d'), P = PHOSPHORS[state.phosphor];
+    g.strokeStyle = P.beam; g.lineWidth = 1.5; g.beginPath();
+    for (const st of sh.s) { for (let k = 0; k < st.length; k += 2) { const x = 68 + st[k] * 44, y = 50 + st[k + 1] * 44; k ? g.lineTo(x, y) : g.moveTo(x, y); } }
+    g.stroke();
+    const b = el('button', { type: 'button', 'aria-label': 'Shape ' + (i + 1), 'aria-current': String(i === cur), onclick: () => { cur = i; drawTape(); } }, c, el('span', { class: 'n', text: String(i + 1) }));
+    box.append(b);
+  });
+  $('statTape').textContent = tape.length + (tape.length === 1 ? ' shape' : ' shapes');
+  $('hdPts').textContent = state.points + 'pt'; $('cornerPts').textContent = state.points + ' pts';
+}
+$('addShape').onclick = () => { pushUndo(); tape.splice(cur + 1, 0, { s: [] }); cur++; drawTape(); shell.showHint('new shape — draw on the screen'); };
+$('dupShape').onclick = () => { pushUndo(); tape.splice(cur + 1, 0, { s: JSON.parse(JSON.stringify(tape[cur].s)) }); cur++; drawTape(); };
+$('delShape').onclick = () => { if (tape.length < 2) { pushUndo(); tape[0] = { s: [] }; } else { pushUndo(); tape.splice(cur, 1); cur = Math.min(cur, tape.length - 1); } drawTape(); studio.save(); };
+$('clearShape').onclick = () => { pushUndo(); tape[cur].s = []; touch(tape[cur]); drawTape(); studio.save(); };
+$('undo').onclick = () => { const s = undoStack.pop(); if (!s) return; ({ tape, cur } = JSON.parse(s)); drawTape(); };
+$('smooth').onclick = () => {
+  pushUndo(); const sh = tape[cur];
+  sh.s = sh.s.map(st => { if (st.length < 8) return st; const o = st.slice(); for (let pass = 0; pass < 2; pass++) for (let k = 2; k < st.length - 2; k += 2) { o[k] = (o[k - 2] + 2 * o[k] + o[k + 2]) / 4; o[k + 1] = (o[k - 1] + 2 * o[k + 1] + o[k + 3]) / 4; } return o; });
+  touch(sh); drawTape(); studio.save();
+};
+
+/* generators UI */
+let gen = 'liss', gA = 3, gB = 2;
+const genBtns = Object.entries(GEN).map(([k, g]) => { const b = el('button', { type: 'button', text: g.label, onclick: () => selectGen(k) }); $('gens').append(b); return [k, b]; });
+function selectGen(k) {
+  if (gen !== k) genOwned = null;
+  gen = k; const g = GEN[k]; gA = g.a[3]; gB = g.b[3];
+  genBtns.forEach(([kk, b]) => b.setAttribute('aria-pressed', String(kk === k)));
+  const box = $('genParams'); box.innerHTML = '';
+  for (const [which, d] of [['a', g.a], ['b', g.b]]) {
+    const val = el('span', { class: 'val' }), inp = el('input', { type: 'range', min: d[1], max: d[2], step: d[4], 'aria-label': d[0] });
+    const sync = () => { const v = which === 'a' ? gA : gB; inp.value = v; val.textContent = v; inp.style.setProperty('--p', ((v - d[1]) / (d[2] - d[1]) * 100) + '%'); };
+    inp.addEventListener('input', () => { if (which === 'a') gA = +inp.value; else gB = +inp.value; sync(); previewGen(); });
+    sync(); box.append(el('div', { class: 'param' }, el('div', { class: 'lab' }, el('span', { class: 'name', text: d[0] }), val), inp));
+  }
+}
+/* sliders re-shape live only while the current shape is the one the generator just placed */
+let genOwned = null;
+function previewGen() { if (genOwned !== tape[cur]) return; tape[cur].s = GEN[gen].fn(gA, gB); touch(tape[cur]); drawTape(); }
+$('genReplace').onclick = () => { pushUndo(); tape[cur].s = GEN[gen].fn(gA, gB); touch(tape[cur]); genOwned = tape[cur]; drawTape(); studio.save(); shell.status(GEN[gen].label.toLowerCase() + ' placed_'); };
+$('genAdd').onclick = () => { pushUndo(); tape.splice(cur + 1, 0, { s: GEN[gen].fn(gA, gB) }); cur++; genOwned = tape[cur]; drawTape(); studio.save(); shell.status('added to tape_'); };
+
+/* ═════ tape as content ═════ */
+const q = v => Math.round(v * 1000);
+const encodeTape = () => ({ cur, t: tape.map(sh => sh.s.map(st => st.map(q))) });
+function decodeTape(c) {
+  if (!c || !Array.isArray(c.t)) return;
+  tape = c.t.map(sh => ({ s: sh.map(st => st.map(v => v / 1000)) })); if (!tape.length) tape = [{ s: [] }];
+  cur = clamp(c.cur || 0, 0, tape.length - 1); resCache.clear(); drawTape();
+}
+function mutateTape(c, amount, rnd) {
+  decodeTape(c);
+  const r = rnd();
+  if (r < .45) {                                    // bend a shape with a smooth field
+    const sh = tape[Math.floor(rnd() * tape.length)], f1 = 1 + rnd() * 4, f2 = 1 + rnd() * 4, p1 = rnd() * TAU, p2 = rnd() * TAU, a = amount * .25;
+    sh.s = sh.s.map(st => st.map((v, k) => k % 2 ? v + a * Math.sin(st[k - 1] * f2 + p2) : v + a * Math.sin(st[k + 1] * f1 + p1)));
+  } else if (r < .75 || tape.length > 5) {          // swap one shape for a fresh generated one
+    const keys = Object.keys(GEN), k = keys[Math.floor(rnd() * keys.length)], g = GEN[k];
+    const pick = d => { const v = d[1] + rnd() * (d[2] - d[1]); return Math.round(v / d[4]) * d[4]; };
+    tape[Math.floor(rnd() * tape.length)] = { s: g.fn(pick(g.a), pick(g.b)) };
+  } else {                                          // grow the tape
+    const keys = Object.keys(GEN), g = GEN[keys[Math.floor(rnd() * keys.length)]];
+    tape.push({ s: g.fn(g.a[3], g.b[3]) });
+  }
+  return encodeTape();
+}
+const breedTape = (a, b, rnd) => { const t = []; const A = a.t || [], B = b.t || []; for (let i = 0; i < Math.max(A.length, B.length); i++) { const pick = rnd() < .5 ? A[i] : B[i]; if (pick) t.push(pick); } return { cur: 0, t: t.length ? t : A }; };
+
+/* ═════ studio ═════ */
+function renderTo(s) {
+  const keep = { ctx, CX, CY, RAD, dpr };
+  const W2 = Math.round(cv.width * s), H2 = Math.round(cv.height * s); if (W2 > 12000 || H2 > 12000) return null;
+  const off = document.createElement('canvas'); off.width = W2; off.height = H2;
+  const g = off.getContext('2d'); CX *= s; CY *= s; RAD *= s; dpr *= s;
+  const P = PHOSPHORS[state.phosphor];
+  g.fillStyle = P.bg; g.fillRect(0, 0, W2, H2);
+  if (state.graticule) { const gc = grat; g.drawImage(gc, 0, 0, W2, H2); }
+  const layer = document.createElement('canvas'); layer.width = W2; layer.height = H2; const lx = layer.getContext('2d');
+  const steps = Math.round(state.persist * 14);      // re-create the persistence trail as a stack of earlier frames
+  for (let k = steps; k >= 0; k--) frame(lx, T - k / 60, Math.pow(state.persist, k));
+  g.drawImage(layer, 0, 0);
+  ({ ctx, CX, CY, RAD, dpr } = keep);
+  return off;
+}
+function toSVG() {
+  frame(document.createElement('canvas').getContext('2d'), T);
+  const P = PHOSPHORS[state.phosphor], w = cv.width, h = cv.height;
+  const parts = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${3 * dpr * state.glow}"/></filter></defs><rect width="100%" height="100%" fill="${P.bg}"/>`];
+  const runs = [];
+  for (const { pts, pen, a } of lastPaths) {
+    let run = [];
+    for (let k = 0; k < pen.length; k++) { if (pen[k]) run.push(pts[2 * k].toFixed(1) + ',' + pts[2 * k + 1].toFixed(1)); else if (run.length) { runs.push([run, a]); run = []; } }
+    if (run.length) runs.push([run, a]);
+  }
+  const poly = (sw, op) => runs.map(([r, a]) => `<polyline points="${r.join(' ')}" fill="none" stroke="${P.beam}" stroke-width="${sw}" stroke-opacity="${(op * a).toFixed(3)}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  if (state.glow > 0) parts.push(`<g filter="url(#g)">${poly(state.beam * dpr * 3, .5)}</g>`);
+  parts.push(poly(state.beam * dpr, .95));
+  return parts.join('') + '</svg>';
+}
+const shell = createShell({
+  id: 'signal-scope', stage, canvas: cv, statusEl: $('statLine'), fpsEl: $('statFps'), exportsEl: $('exports'),
+  exports: ['png2', 'png4', 'svg', 'gif', 'mp4'], idle: 'beam online_', onResize: () => { layout(); render(); }, png: renderTo, svg: toSVG,
+  keys: {
+    ' ': () => setPlaying(!playing), t: () => toggleMorph(),
+    1: () => palette.set('draw'), 2: () => palette.set('line'), 3: () => palette.set('move'), 4: () => palette.set('twist'),
+    a: () => $('addShape').click(), z: () => $('undo').click(), x: () => $('clearShape').click(), Enter: () => finishPoly(),
+    ArrowLeft: () => { cur = (cur + tape.length - 1) % tape.length; drawTape(); }, ArrowRight: () => { cur = (cur + 1) % tape.length; drawTape(); },
+    m: e => studio.mutate(e.shiftKey ? .85 : .3), M: () => studio.mutate(.85), b: () => studio.breed(), v: () => studio.toggleEvolve(),
+    ',': () => studio.back(), '.': () => studio.forward(), e: () => shell.actions.png2(),
+  },
+});
+const controls = createControls(state, spec, (k, phase) => {
+  if (k === 'graticule' || k === 'phosphor') { drawGraticule(); drawTape(); }
+  if (k === 'points') { resCache.clear(); drawTape(); }
+  if (k === 'tapeMode') paintMorph();
+  if (phase === 'commit') studio.save();
+  if (!playing) render();
+});
+controls.mount($('g-motion'), ['rotX', 'rotY', 'rotZ', 'depth', 'wobAmp', 'wobFreq', 'wobSpeed', 'pulse', 'pulseHz', 'jitter']);
+controls.mount($('g-form'), ['sym', 'mirror', 'echo', 'echoScale', 'echoTurn', 'echoLag']);
+controls.mount($('g-tape'), ['tapeMode', 'morphSec', 'points']);
+controls.mount($('g-look'), ['phosphor', 'persist', 'beam', 'glow', 'speedDim', 'blank', 'graticule', 'head']);
+
+const shape = (k, a, b) => GEN[k].fn(a ?? GEN[k].a[3], b ?? GEN[k].b[3]).map(st => st.map(q));
+const PRESETS = [
+  { name:'Lissajous', note:'classic X·Y figures morphing', params:{ phosphor:'P1', tapeMode:'morph', morphSec:3, rotY:12, persist:.85 }, content:{ cur:0, t:[shape('liss',3,2), shape('liss',5,4), shape('liss',1,2), shape('liss',3,4)] } },
+  { name:'Spirograph', note:'hypotrochoids under a slow spin', params:{ phosphor:'P7', tapeMode:'morph', morphSec:4, rotZ:20, glow:1, persist:.9 }, content:{ cur:0, t:[shape('spiro',7,.6), shape('spiro',5,.9), shape('spiro',11,.4)] } },
+  { name:'Mandala', note:'a star in eight-fold symmetry with echoes', params:{ phosphor:'pink', sym:8, mirror:true, echo:3, echoScale:.8, echoTurn:12, echoLag:.15, rotZ:15, persist:.7, tapeMode:'hold' }, content:{ cur:0, t:[shape('star',5,.42).map(st => st.map(v => Math.round(v * .62)))] } },
+  { name:'Heartbeat', note:'a pulsing heart in amber', params:{ phosphor:'P3', pulse:.18, pulseHz:1.2, wobAmp:.02, wobFreq:30, persist:.88, tapeMode:'hold' }, content:{ cur:0, t:[shape('heart')] } },
+  { name:'Tunnel', note:'squares falling into depth', params:{ phosphor:'cyan', echo:6, echoScale:.78, echoTurn:9, echoLag:.08, rotZ:25, persist:.6, tapeMode:'morph', morphSec:2.5 }, content:{ cur:0, t:[shape('poly',4,0), shape('poly',3,0), shape('poly',6,0)] } },
+  { name:'Knotwork', note:'torus knots tumbling in 3D', params:{ phosphor:'white', rotX:30, rotY:22, depth:.8, persist:.92, glow:1.1, tapeMode:'morph', morphSec:5 }, content:{ cur:0, t:[shape('knot',2,3), shape('knot',3,5), shape('knot',2,7)] } },
+  { name:'Rose garden', note:'roses with a drifting wobble', params:{ phosphor:'laser', wobAmp:.04, wobFreq:24, wobSpeed:1.2, persist:.8, tapeMode:'morph', morphSec:3 }, content:{ cur:0, t:[shape('rose',5,1), shape('rose',7,3), shape('rose',4,1)] } },
+  { name:'Test signal', note:'waveforms and a grid like a bench scope', params:{ phosphor:'P1', persist:.5, tapeMode:'step', morphSec:2, speedDim:.9 }, content:{ cur:0, t:[shape('wave',4,0), shape('wave',4,1), shape('grid',4,0), shape('wave',7,.4)] } },
+  { name:'Scribble', note:'a hand-drawn loop, tumbling', params:{ phosphor:'P7', rotY:40, depth:.4, jitter:.004, persist:.86, tapeMode:'hold' }, content:{ cur:0, t:[shape('scribble',10,7)] } },
+];
+const studio = createStudio({
+  id: 'signal-scope', spec, state, presets: PRESETS, defaults: DEFAULTS, canvas: cv, status: shell.status, thumbDelay: 700,
+  groups: [['motion', 'Motion'], ['form', 'Form'], ['tape', 'Tape'], ['look', 'Phosphor']], contentLabel: 'Shapes',
+  content: { get: encodeTape, set: decodeTape, mutate: mutateTape, breed: breedTape },
+  apply: () => { controls.refresh(); drawGraticule(); paintMorph(); if (!playing) render(); },
+  el: { presets: $('presets'), evolve: $('evolve'), trail: $('trail'), library: $('library') },
+});
+
+$('code').addEventListener('focus', () => { $('code').value = studio.code(); });
+$('copy').onclick = async () => { $('code').value = studio.code(); try { await navigator.clipboard.writeText($('code').value); $('msg').textContent = 'copied_'; } catch { $('code').select(); $('msg').textContent = 'select and copy_'; } };
+$('apply').onclick = () => { if (studio.applyCode($('code').value)) $('msg').textContent = 'applied_'; };
+
+/* ═════ loop ═════ */
+function setPlaying(on) { playing = on; $('play').textContent = on ? '❚❚ Pause' : '▶ Play'; }
+function paintMorph() { $('morphBtn').textContent = state.tapeMode === 'hold' ? '▷ Morph' : '■ Hold'; }
+function toggleMorph() { state.tapeMode = state.tapeMode === 'hold' ? 'morph' : 'hold'; controls.refresh(); paintMorph(); studio.save(); }
+$('play').onclick = () => setPlaying(!playing);
+$('morphBtn').onclick = toggleMorph;
+$('full').onclick = () => shell.full();
+let last = performance.now();
+function loop(now) {
+  const dt = clamp((now - last) / 1000, 0, .1); last = now;
+  if (playing) { T += dt; render(); } else if (drawing || poly || dragStart) render();
+  shell.tick();
+  requestAnimationFrame(loop);
+}
+new ResizeObserver(() => { layout(); render(); }).observe(stage);
+layout(); selectGen('liss');
+if (!studio.loadLast()) studio.loadPreset(0);
+drawTape(); paintMorph();
+setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+render(); requestAnimationFrame(loop);
 </script>
-  <script src="/tools/shared/digi-shell.js"></script>
-  <script src="/nav-node.js" defer></script>
+<script src="/nav-node.js" defer></script>
 </body>
 </html>

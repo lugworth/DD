@@ -1,98 +1,76 @@
 # Signal Scope
 
-Live **animated + audible** generative tool — a phosphor vector display
-plotting a dual-beam harmonograph. Two signals (X and Y oscillators with
-harmonic partials, detune, and FM wobble) drive a pair of beams across a
-scope graticule; the detune makes the Lissajous figure precess forever, so
-the phosphor weaves layered ribbons and webs that never repeat exactly.
+A **draw-to-beam vector scope**. Whatever you sketch on the screen becomes the
+beam's signal: the phosphor dot traces it, spins it in three dimensions, wobbles
+and pulses it, repeats it in symmetry and echoes, and morphs through a *tape*
+of shapes — like a vector display or an oscilloscope in X·Y mode.
 
-Sixth sibling in the tools family — same shell, same rack UX. Open
-`index.html` in a browser. No build step, no dependencies — single
-self-contained file styled with the digidelic design system.
+Rebuilt in v2.0 on the shared studio kit (`tools/shared/studio.css` +
+`studio.js`). Open `index.html` in a browser — no build step, no dependencies.
 
 ## How it works
 
-`x = sin(fx·θ+φ₁)+h·sin(m₂ₓfx·θ/2)`, `y = sin((fy+detune)·θ+φ₂)+…`, with
-slow sinusoidal FM on the phases. The seed fixes the phase constellation
-and the harmonic partial multipliers. Two beams draw the same figure a
-quarter-cycle apart in two colors. Trails accumulate on a persistent
-phosphor surface faded by `destination-out` each frame — the persistence
-slider sets the memory — with an additive blurred pass for bloom and hot
-beam-head dots. With **sound on**, the actual signal pair plays as two
-sine tones panned left/right (X at 55·fx Hz, Y at 55·fy Hz — you hear the
-same ratio you see).
+A **shape** is a set of strokes in scope units (−1…1). Before drawing, the
+active shape is resampled by arc length into a fixed number of points
+(**resolution**), with the jumps between strokes flagged so the beam can blank
+them like a real vector display. Two shapes resampled to the same count can be
+morphed point for point, so the tape **holds** one shape, **morphs** smoothly
+through all of them, or **steps** with a quick snap.
 
-## Parameter rack
+Each frame the points are wobbled (a travelling sine along the path), pulsed,
+jittered, rotated about X, Y and Z, given a depth wave and projected with
+perspective. Symmetry repeats the path around the centre (optionally mirrored),
+and echoes add smaller, turned, time-lagged copies.
 
-| Section | Control | Effect |
-|---|---|---|
-| Seed | Hex readout + `⟳ Reseed` | Phase constellation + harmonic partial multipliers |
-| Signal | Freq X / Freq Y | The Lissajous ratio (1–12 each) |
-| | Detune | Precession rate — how fast the figure rotates through itself |
-| | Harmonics | Blend of the seeded higher partials — knots and lobes |
-| | FM wobble | Slow frequency modulation — organic drift |
-| Beam | Persistence | Phosphor memory (trail length) |
-| | Beam width | Stroke width of the beams |
-| | Glow | Additive bloom, breathing slowly |
-| | Sweep speed | How fast the beams travel |
-| Style | Palette | `Scope` (green phosphor) · `Plotter` (ink + vermillion on paper) · `Digidelic` (cyan × pink dual beam on void) |
-| | Sound | The plotted pair as audible sine tones, panned L/R |
+The beam is drawn additively. Segments are binned by length — a fast beam is a
+dim beam (**speed dimming**) — and drawn as glow, core and a white-hot centre.
+Phosphor persistence comes from fading the previous frames with
+`destination-out` rather than clearing them; crisp PNG export rebuilds that
+persistence by stacking past frames at the export resolution.
 
-`space` = reseed, `p` = play/pause, `e` = export PNG.
+## Direct interaction
 
-## Export
+| Tool | Does |
+|---|---|
+| Draw | sketch freehand strokes (drawing switches the tape to hold) |
+| Line | click out a polyline; double-click to finish |
+| Move | drag the shape |
+| Twist | drag sideways to rotate, up and down to scale |
 
-- `▶ Export PNG` — current phosphor state at 2160×2160. This upscales the
-  live trail canvas rather than re-rendering the beam history at target
-  resolution, so sharpness tracks whatever size the canvas was actually
-  drawn at (larger browser window = crisper export) — not a fixed 2160px
-  render.
-- `⏺ Rec 6s` — 6-second WebM clip of the live sweep via `MediaRecorder`,
-  including audio when Sound is on
+**Generate** places a shape from a generator — circle, polygon, star, Lissajous,
+spirograph, rose, heart, spiral, torus knot, waveform, grid or scribble — each
+with two parameters you can scrub live. Replace the current shape or add it to
+the tape. Undo, clear and smooth act on the current shape.
 
-## Sharing & history
+## Rack
 
-The seed readout is a button — click it to copy a **permalink** that
-encodes the seed and every rack setting, so a specific result is a URL.
-Opening a link restores that exact state. `Ctrl+Z` / `Ctrl+Shift+Z`
-(or `Ctrl+Y`) step through parameter **undo/redo**. On devices that
-support the Web Share API a **Share** button appears next to Export and
-hands the rendered PNG straight to the system share sheet.
+| Section | Controls |
+|---|---|
+| Draw | tools, undo, clear, smooth, the tape (thumbnails, new, copy, delete) |
+| Generate | twelve generators, their two parameters, replace / add to tape |
+| Presets | Lissajous, Spirograph, Mandala, Heartbeat, Tunnel, Knotwork, Rose garden, Test signal, Scribble |
+| Evolve | mutate, wild, breed, auto-evolve; mutation may change motion, form, tape, phosphor and the shapes |
+| Motion | spin X / Y / Z, depth wave, wobble (amount, frequency, drift), pulse and rate, jitter |
+| Form | symmetry, mirror, echoes (count, scale, turn, lag) |
+| Tape | hold / morph / step, seconds per shape, resolution |
+| Phosphor | P1 green, P7 blue, P3 amber, cyan, magenta, white, laser; persistence, beam width, glow, speed dimming, blank jumps, graticule, beam head |
+| Library / Export | saved looks; PNG ×2 / ×4, SVG (the current frame as glowing polylines), GIF, MP4, settings code (the whole tape inside it) |
 
-## GIF capture
+## Keys
 
-**◉ GIF 3s** grabs 36 frames off the live canvas at 12.5fps and packs a
-looping GIF89a — useful where a WebM won't play inline (chat, forums,
-older clients). The encoder is written into the file rather than pulled
-from a CDN, so the tool stays dependency-free: colour is quantised to a
-6·6·6 cube plus a 40-step grey ramp with an ordered dither, then LZW
-packed. Capture is downscaled to 480px on the long edge; the pack step
-takes a second or two at the end.
-
-## External control
-
-**External** hands the rack to hardware. `MIDI CC` listens on every MIDI
-input and maps continuous-controller *n* to the *n*th slider; `Gamepad`
-maps stick axis *n* the same way. Values are written through each
-slider's own input event, so everything already wired to that slider
-still runs — this needs no per-tool knowledge of what the controls mean.
-
-## Line in
-
-**Input** switches the beam from the synthesised pair to the actual
-incoming waveform, which is what a real X/Y scope does. A microphone is
-mono, so the second axis is the same signal delayed — a phase-space
-embedding, the standard way to get a Lissajous figure from one channel
-while still showing genuine harmonic structure. Freq Y sets the delay
-and Harmonics acts as input gain in this mode.
-
-## MP4 capture
-
-**▣ MP4 6s** encodes six seconds of H.264 with WebCodecs and muxes it
-here in-file — no library, keeping the tool dependency-free. MP4 plays
-inline in the places WebM does not: iOS, Twitter, Discord.
-
-The muxer writes a non-fragmented `ftyp`/`mdat`/`moov` with every sample
-in a single chunk, which keeps `stsc` and `stco` trivial and is
-perfectly legal. It needs a browser with `VideoEncoder`; without one the
-button says so and nothing else changes.
+| Key | Action |
+|---|---|
+| Space | play / pause |
+| T | hold / morph |
+| 1–4 | tools |
+| A | new empty shape |
+| ← / → | previous / next shape on the tape |
+| Enter | finish the polyline |
+| Z | undo |
+| X | clear the shape |
+| M / ⇧M | mutate / wild mutation |
+| B | breed |
+| V | auto-evolve |
+| , / . | variant trail |
+| E | export PNG |
+| F | full screen |

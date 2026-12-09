@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Tools" name="Overprint" subtitle="Generative riso press — exotic plate engines overprinted in misregistered spot inks" viewport="1280x720" -->
+<!-- @dsCard group="Tools" name="Overprint" subtitle="Riso poster composer — drag type and shapes onto ink plates, then pull a misregistered halftone print" viewport="1280x720" -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,1196 +8,653 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/tools/shared/digi-shell.css">
 <link rel="stylesheet" href="/tools/shared/rack.css">
+<link rel="stylesheet" href="/tools/shared/studio.css">
 <style>
-header{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--border);background:var(--black);flex:none}
-.brand{display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid var(--border)}
-.brand .mark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
-.title-block h1{font-family:var(--font-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;line-height:1}
-.head-coords{margin-left:auto;display:flex;align-items:center;gap:20px;padding:0 20px;color:var(--white-dim);font-size:10px;letter-spacing:.18em}
-@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
-.stage{flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;padding:32px;background:var(--black-soft)}
-.frame::before,.frame::after{content:'';position:absolute;width:10px;height:10px;border:1px solid var(--accent);pointer-events:none}
-.frame::before{top:-6px;left:-6px;border-width:1px 0 0 1px}
-.frame::after{bottom:-6px;right:-6px;border-width:0 1px 1px 0}
-canvas#art{
-  display:block;background:#0a0a0a;cursor:crosshair;touch-action:none;
-  transition:width 120ms var(--e-flow),height 120ms var(--e-flow),transform 120ms var(--e-flow),opacity 120ms var(--e-flow),filter 120ms var(--e-flow),background-color 160ms var(--e-flow);
-  will-change:transform;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-.stage .hint{
-  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
-  color:var(--white-dim);font-size:10px;letter-spacing:.2em;text-transform:uppercase;pointer-events:none;
-}
-
-.rack{width:340px;flex:none;border-left:1px solid var(--border);background:var(--black);display:flex;flex-direction:column;min-height:0}
-.sect-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.sect-head h2{font-family:var(--font-display);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.2em}
-
-.seed-row{display:flex;gap:8px}
-.seed-read{
-  flex:1;display:flex;align-items:center;justify-content:space-between;
-  border:1px solid var(--border);padding:0 12px;height:36px;
-  font-size:12px;letter-spacing:.08em;color:var(--white-soft);background:var(--black-panel);
-}
-.seed-read .k{color:var(--white-dim);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-.seed-read .v{color:var(--cyan)}
-
-button{
-  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  background:transparent;color:var(--white);border:1px solid var(--border-hi);
-  height:36px;padding:0 14px;cursor:pointer;
-  transition:color var(--d-fast) var(--e-snap),background var(--d-fast) var(--e-snap),border-color var(--d-fast) var(--e-snap);
-}
-button:hover{background:var(--white);color:var(--black);border-color:var(--white)}
-button.primary{background:var(--accent);color:var(--black);border-color:var(--accent);font-weight:600}
-button.primary:hover{background:var(--white);border-color:var(--white)}
-button:disabled{opacity:.5;cursor:default}
-.param .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.param .lab .val{font-size:11px;color:var(--accent);letter-spacing:.06em;min-width:44px;text-align:right;font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";transition:color var(--d-fast) var(--e-snap),opacity 80ms ease}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-5px;
-  background:var(--white);border:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform;
-}
-input[type=range]:hover::-webkit-slider-thumb,
-input[type=range]:active::-webkit-slider-thumb{background:var(--accent)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
-input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--white);border:0;border-radius:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform}
-input[type=range]:hover::-moz-range-thumb{background:var(--accent)}
-input[type=range]:active::-moz-range-thumb{transform:scale(1.18)}
-
-.seg{display:flex;flex-wrap:wrap;border:1px solid var(--border-hi)}
-.seg button{flex:1;border:0;border-right:1px solid var(--border);height:32px;font-size:10px;letter-spacing:.16em;min-width:0;padding:0 6px}
-.seg button:last-child{border-right:0}
-.seg button.is-active{background:var(--accent);color:var(--black);font-weight:600}
-.seg button.is-active:hover{background:var(--accent);color:var(--black)}
-
-.plate-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.plate-chip{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  border:1px solid var(--border);background:var(--black-panel);padding:0 10px;height:30px;
-  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--white-soft);cursor:pointer;
-}
-.plate-chip:hover{border-color:var(--border-hi);color:var(--white)}
-.plate-chip .swatch{width:12px;height:12px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
-.plate-chip .eng{flex:1;text-align:left}
-.plate-chip .re{color:var(--white-dim);font-size:9px}
-
-.actions{display:flex;gap:8px;padding:16px 18px;border-top:1px solid var(--border);background:var(--black);flex-wrap:wrap}
-.actions button{flex:1;height:42px;min-width:86px}
-footer .cell b{color:var(--white-soft);font-weight:400}
-
-@media (max-width:860px){
-  body{overflow:auto}
-  .app{height:auto;min-height:100%}  /* page scrolls as one column; footer follows the rack */
-  main{flex-direction:column}
-  .rack{width:100%;border-left:0;border-top:1px solid var(--border)}
-  .stage{padding:20px;min-height:60vh}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+:root{ --accent:#ff48b0; --accent-text:#ff48b0; }
+.stage{background:#2a2925}
+.add-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.add-grid button{height:auto;display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;font-size:8px;letter-spacing:.1em;color:var(--white-dim)}
+.add-grid button .ic{font-size:15px;line-height:1;color:var(--white)}
+.add-grid button:hover .ic{color:var(--black)}
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.plates button{height:34px;padding:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:9px}
+.plates button i{width:12px;height:12px;display:inline-block;border:1px solid rgba(255,255,255,.3)}
+.plates button[aria-pressed="true"]{border-color:var(--white);box-shadow:inset 0 -3px 0 var(--white)}
+.ink-row{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.ink-row label{font-size:9px;letter-spacing:.18em;color:var(--white-dim);text-transform:uppercase;min-width:52px}
+.ink-row select{height:30px;background:var(--black-panel);border:1px solid var(--border);color:var(--white);font:11px var(--font-mono);padding:0 6px}
+.inspector[hidden],.inspector [hidden]{display:none !important}
+.empty-note{color:var(--white-dim);font-size:10px;letter-spacing:.1em;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="app">
-
   <header>
     <div class="brand"><span class="mark">digi<em>delic</em></span></div>
     <div class="title-block">
       <h1>Overprint</h1>
-      <div class="sub">generative riso press · eight plate engines</div>
+      <div class="sub">riso poster composer · spot inks · halftone</div>
     </div>
-    <div class="head-coords">
-      <span>A1.2</span><span>X.06</span><span id="headPlates">4C</span><span class="live">press</span>
-    </div>
+    <div class="head-coords"><span>A1.2</span><span>X.0D</span><span id="hdPlates">—</span><span class="live">live</span></div>
   </header>
 
   <main>
-    <section class="stage" aria-label="canvas preview">
-      <span class="corner tl">PLATE ▶ STOCK</span>
-      <span class="corner tr">B6</span>
-      <span class="corner bl" id="cornerSeed">seed —</span>
-      <span class="corner br" id="cornerEngines">—</span>
-      <div class="frame"><canvas id="art"></canvas></div>
-      <span class="hint">click the sheet ▶ re-roll the nearest plate</span>
-    </section>
+    <div class="stage" id="stage">
+      <canvas class="art" id="art" role="img" aria-label="Riso poster. Select, drag and resize blocks; add new ones from the rack."></canvas>
+      <span class="corner tr" id="cornerSel">—</span>
+      <span class="corner bl" id="cornerPaper">paper —</span>
+      <span class="corner br" id="cornerSize">—</span>
+      <div class="view-seg" role="group" aria-label="View">
+        <button type="button" data-view="print">Print</button><button type="button" data-view="proof">Proof</button><button type="button" data-view="plates">Plates</button>
+      </div>
+      <span class="hint" hidden></span>
+      <button class="exit" type="button">× Exit full screen</button>
+    </div>
 
-    <aside class="rack" aria-label="parameter rack">
+    <aside class="rack" aria-label="Press rack">
       <div class="rack-scroll">
-
         <div class="sect">
-          <div class="sect-head"><h2>Seed</h2><span class="coord">S.00</span></div>
-          <div class="seed-row">
-            <div class="seed-read" id="seedReadout" title="click to copy shareable link" style="cursor:pointer"><span class="k">hex</span><span class="v" id="seedHex">—</span></div>
-            <button id="btnRandom" title="new press run">⟳ Reseed</button>
+          <div class="sect-head"><h2>Add</h2><span class="coord">S.00</span></div>
+          <div class="add-grid" id="addGrid" role="group" aria-label="Add a block"></div>
+          <input type="file" id="imgFile" accept="image/*" class="sr-only" aria-label="Choose an image to halftone">
+          <div class="row-btns" style="margin-top:0">
+            <button type="button" id="compose" title="compose a new poster (n)">✣ Compose</button>
+            <button type="button" id="undo" title="undo (z)">↶ Undo</button>
+            <button type="button" id="clearAll" title="remove every block">⌫ Clear</button>
           </div>
-          <div class="plate-list" id="plateList"></div>
+          <div class="sect-note">Click a block to select it · drag to move · corner squares resize · the top dot rotates · Delete removes · arrows nudge (⇧ ×10).</div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Plates</h2><span class="coord">S.01</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="plates-lab">Plate count</span><span class="val" data-val="plates"></span></div>
-            <input aria-labelledby="plates-lab" type="range" id="plates" min="1" max="4" step="1" value="3">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Engine pool</span></div>
-            <div class="seg" id="segPool" role="group" aria-label="engine pool">
-              <button data-pool="auto" class="is-active">Auto</button>
-              <button data-pool="bio">Bio</button>
-              <button data-pool="wave">Wave</button>
-              <button data-pool="tech">Tech</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="density-lab">Density</span><span class="val" data-val="density"></span></div>
-            <input aria-labelledby="density-lab" type="range" id="density" min="0" max="100" step="1" value="55">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="complexity-lab">Complexity</span><span class="val" data-val="complexity"></span></div>
-            <input aria-labelledby="complexity-lab" type="range" id="complexity" min="0" max="100" step="1" value="50">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="scale-lab">Scale</span><span class="val" data-val="scale"></span></div>
-            <input aria-labelledby="scale-lab" type="range" id="scale" min="0" max="100" step="1" value="50">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="growth-lab">Growth</span><span class="val" data-val="growth"></span></div>
-            <input aria-labelledby="growth-lab" type="range" id="growth" min="20" max="200" step="5" value="90">
-          </div>
-        </div>
-
-        <div class="sect">
-          <div class="sect-head"><h2>Press</h2><span class="coord">S.02</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="misreg-lab">Misregistration</span><span class="val" data-val="misreg"></span></div>
-            <input aria-labelledby="misreg-lab" type="range" id="misreg" min="0" max="100" step="1" value="34">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="freq-lab">Screen freq</span><span class="val" data-val="freq"></span></div>
-            <input aria-labelledby="freq-lab" type="range" id="freq" min="30" max="170" step="1" value="86">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="opacity-lab">Ink density</span><span class="val" data-val="opacity"></span></div>
-            <input aria-labelledby="opacity-lab" type="range" id="opacity" min="20" max="100" step="1" value="82">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="grain-lab">Paper grain</span><span class="val" data-val="grain"></span></div>
-            <input aria-labelledby="grain-lab" type="range" id="grain" min="0" max="100" step="1" value="38">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="margin-lab">Margin</span><span class="val" data-val="margin"></span></div>
-            <input aria-labelledby="margin-lab" type="range" id="margin" min="0" max="130" step="2" value="64">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Trim marks</span></div>
-            <div class="seg" id="segMarks" role="group" aria-label="trim marks">
-              <button data-marks="on" class="is-active">On</button>
-              <button data-marks="off">Off</button>
+          <div class="sect-head"><h2>Block</h2><span class="coord" id="selLabel">S.01</span></div>
+          <p class="empty-note" id="noSel">Nothing selected — click a block on the poster, or add one.</p>
+          <div class="inspector" id="inspector" hidden>
+            <span class="seg-label">Plate</span>
+            <div class="plates" id="blockPlates" role="group" aria-label="Plate"></div>
+            <div class="field" id="textField"><label for="blockText">Text</label><textarea id="blockText" rows="2" style="min-height:52px"></textarea></div>
+            <div id="fontField"><span class="seg-label">Face</span><div class="seg wrap" id="blockFont" role="group" aria-label="Typeface"></div></div>
+            <div id="blockSliders"></div>
+            <div class="row-btns">
+              <button type="button" id="front" title="bring to front">▲ Front</button>
+              <button type="button" id="back" title="send to back">▼ Back</button>
+              <button type="button" id="dup" title="duplicate (d)">⧉ Copy</button>
+              <button type="button" id="del" title="delete (Delete)">✕</button>
             </div>
           </div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Style & Inks</h2><span class="coord">S.03</span></div>
-          <div class="param">
-            <div class="lab"><span class="name">Ink set</span></div>
-            <div class="seg" id="segInk" role="group" aria-label="ink set" style="flex-wrap:wrap">
-              <button data-ink="digidelic" class="is-active" style="flex:1 1 30%">Digidelic</button>
-              <button data-ink="acid" style="flex:1 1 30%">Acid</button>
-              <button data-ink="cyber" style="flex:1 1 30%">Cyber</button>
-              <button data-ink="riso" style="flex:1 1 30%">Riso</button>
-              <button data-ink="process" style="flex:1 1 30%">CMYK</button>
-              <button data-ink="mono" style="flex:1 1 30%">Mono</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Format</span></div>
-            <div class="seg" id="segFormat" role="group" aria-label="format">
-              <button data-fmt="square" class="is-active">1:1</button>
-              <button data-fmt="portrait">4:5</button>
-              <button data-fmt="poster">2:3</button>
-            </div>
-          </div>
+          <div class="sect-head"><h2>Inks &amp; paper</h2><span class="coord">S.02</span></div>
+          <div id="inkRows"></div>
+          <div id="g-inks"></div>
         </div>
 
+        <div class="sect">
+          <div class="sect-head"><h2>Press</h2><span class="coord">S.03</span></div>
+          <div id="g-press"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Presets</h2><span class="coord">S.04</span></div>
+          <div id="presets"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Evolve</h2><span class="coord">S.05</span></div>
+          <div id="evolve"></div>
+          <span class="seg-label" style="margin-top:4px">Variant trail</span>
+          <div id="trail"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Library</h2><span class="coord">S.06</span></div>
+          <div id="library"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Export</h2><span class="coord">S.07</span></div>
+          <div id="exports"></div>
+          <label for="code" class="sect-note" style="display:block;margin:14px 0 8px">Settings code — poster, inks and press in one string (images included).</label>
+          <textarea id="code" spellcheck="false"></textarea>
+          <div class="row-btns"><button type="button" id="copy">Copy code</button><button type="button" id="apply">Apply code</button></div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="sect-note">keys · p print/proof · n compose · d duplicate · delete remove · arrows nudge · z undo · m mutate · ⇧m wild · b breed · v evolve · , . trail · e png · f full screen</div>
+        </div>
       </div>
 
       <div class="actions">
-        <button id="btnRegen">⟳ Re-press</button>
-        <button id="btnMisregPulse" style="color:#ff2d87">⚡ Misreg Shift</button>
-        <button id="btnShare" hidden>⇪ Share</button>
-        <button id="btnExport" class="primary">▶ Export PNG</button>
+        <button class="primary" id="pull" type="button" title="pull a new print — re-roll the misregistration (space)">⎙ Pull</button>
+        <button id="viewBtn" type="button" title="print / proof (p)">Proof</button>
+        <button id="full" type="button" title="full screen (f)">⛶ Full</button>
       </div>
     </aside>
   </main>
 
   <footer>
-    <div class="cell">sys <b>overprint v1.0</b></div>
-    <div class="cell">plates <b id="statPlates">0</b></div>
-    <div class="cell">bake <b id="statBake">0ms</b></div>
-    <div class="cell">press <b id="statPress">0ms</b></div>
-    <div class="cell fill">stock loaded · awaiting impression_</div>
+    <div class="cell">sys <b>overprint v2.0</b></div>
+    <div class="cell">plates <b id="statPlates">—</b></div>
+    <div class="cell">blocks <b id="statBlocks">—</b></div>
+    <div class="cell">pull <b id="statPull">—</b></div>
+    <div class="cell fill" id="statLine" aria-live="polite">press ready_</div>
   </footer>
 </div>
 
-<script>
-'use strict';
+<script src="/tools/shared/digi-shell.js"></script>
+<script type="module">
+import { $, clamp, lerp, mulberry32, createControls, createStudio, createShell, onCanvasPointer, el, hexToRgb } from '/tools/shared/studio.js';
 
-/* ═══════════════════ RNG ═══════════════════ */
-function mulberry32(a){
-  return function(){
-    a|=0; a=a+0x6D2B79F5|0;
-    let t=Math.imul(a^a>>>15,1|a);
-    t=t+Math.imul(t^t>>>7,61|t)^t;
-    return ((t^t>>>14)>>>0)/4294967296;
+const cv = $('art'), stage = $('stage');
+let ctx = cv.getContext('2d');
+
+/* ═════ inks, papers, faces ═════ */
+const INKS = {
+  'Fluo pink':'#ff48b0', 'Blue':'#0078bf', 'Yellow':'#ffe800', 'Teal':'#00838a', 'Orange':'#ff6c2f', 'Purple':'#765ba7',
+  'Black':'#1a1a1a', 'Bright red':'#f15060', 'Green':'#00a95c', 'Sunflower':'#ffb511', 'Mint':'#82d8d5', 'Federal blue':'#3d5588',
+  'Burgundy':'#914e72', 'Flat gold':'#bb8b41', 'Aqua':'#5ec8e5', 'Light grey':'#88898a', 'Violet':'#9d7ad2', 'Scarlet':'#f65058',
+};
+const PAPERS = { white:'#f7f5f0', cream:'#f1ead8', newsprint:'#e6e1d3', kraft:'#c9a679', grey:'#d6d3cc', blush:'#f4d9d6', mint:'#d8ece4', sky:'#d6e4ef' };
+const FACES = { display:['Display', "700 1px 'Space Grotesk', sans-serif"], heavy:['Heavy', "900 1px 'Arial Black', 'Helvetica Neue', Impact, sans-serif"], mono:['Mono', "600 1px 'Geist Mono', monospace"], serif:['Serif', "700 1px Georgia, 'Times New Roman', serif"], thin:['Light', "300 1px 'Space Grotesk', sans-serif"] };
+const ASPECTS = { a:['A-series', 1.4142], square:['Square', 1], '45':['4 : 5', 1.25], land:['Landscape', 1 / 1.4142], story:['Story 9:16', 16 / 9] };
+const inkOpts = Object.keys(INKS).map(k => [k, k]);
+const spec = {
+  ink1:     { type:'choice', label:'Plate 1', options:inkOpts, group:'inks' },
+  ink2:     { type:'choice', label:'Plate 2', options:inkOpts, group:'inks' },
+  ink3:     { type:'choice', label:'Plate 3', options:inkOpts, group:'inks' },
+  ink4:     { type:'choice', label:'Plate 4', options:inkOpts, group:'inks' },
+  paper:    { type:'choice', label:'Paper', options:Object.keys(PAPERS).map(k => [k, k]), group:'inks' },
+  aspect:   { type:'choice', label:'Format', options:Object.entries(ASPECTS).map(([k, v]) => [k, v[0]]), evolve:false },
+  screen:   { type:'choice', label:'Screen', options:[['dots','Dots'],['lines','Lines'],['grain','Grain'],['solid','Solid']], group:'press' },
+  lpi:      { type:'range', label:'Screen size', min:3, max:24, step:.5, group:'press', fmt:v => v + ' px' },
+  misreg:   { type:'range', label:'Misregistration', min:0, max:24, step:.5, group:'press', fmt:v => v + ' px' },
+  density:  { type:'range', label:'Ink density', min:.45, max:1, step:.01, group:'press' },
+  grain:    { type:'range', label:'Ink grain', min:0, max:.6, step:.01, group:'press' },
+  paperTex: { type:'range', label:'Paper tooth', min:0, max:1, step:.05, group:'press' },
+  marks:    { type:'bool', label:'Crop & colour bar', group:'press', evolve:false },
+};
+const DEFAULTS = { ink1:'Fluo pink', ink2:'Blue', ink3:'Yellow', ink4:'Black', paper:'cream', aspect:'a', screen:'dots', lpi:7, misreg:6, density:.9, grain:.22, paperTex:.5, marks:true };
+const state = { ...DEFAULTS };
+const ANGLES = [15, 75, 0, 45];
+
+/* ═════ blocks ═════ */
+const KINDS = {
+  text:    { ic:'T',  label:'Text' },
+  rect:    { ic:'■',  label:'Rect' },
+  ellipse: { ic:'●',  label:'Circle' },
+  tri:     { ic:'▲',  label:'Triangle' },
+  ring:    { ic:'◯',  label:'Ring', p1:['Thickness', .04, .48, .18] },
+  half:    { ic:'◗',  label:'Half' },
+  stripes: { ic:'≡',  label:'Stripes', p1:['Stripes', 2, 24, 7] },
+  dots:    { ic:'⁘',  label:'Dots', p1:['Dots across', 2, 24, 8] },
+  star:    { ic:'✶',  label:'Star', p1:['Points', 3, 16, 6] },
+  grad:    { ic:'◐',  label:'Fade', p1:['Angle', 0, 360, 90] },
+  image:   { ic:'▣',  label:'Image', p1:['Contrast', .3, 3, 1.2] },
+};
+let blocks = [], sel = -1, uid = 1;
+const newBlock = (kind, o = {}) => ({ id: uid++, kind, x: 500, y: 700, w: 400, h: 400, rot: 0, plate: 0, tint: 1, text: kind === 'text' ? 'OVERPRINT' : undefined, font: 'display', p1: KINDS[kind].p1 ? KINDS[kind].p1[3] : undefined, ...o });
+let PW = 1000, PH = 1414;
+const undoStack = [];
+const pushUndo = () => { undoStack.push(JSON.stringify(blocks)); if (undoStack.length > 60) undoStack.shift(); };
+
+/* images: an uploaded picture becomes a coverage map (dark = ink) */
+const imgCache = new Map();
+function coverageFor(b) {
+  const key = b.src + '|' + b.p1;
+  if (imgCache.has(key)) return imgCache.get(key);
+  imgCache.set(key, null);
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height), a = d.data, k = b.p1 || 1;
+    for (let i = 0; i < a.length; i += 4) { const l = (a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114) / 255; const cov = clamp((1 - l - .5) * k + .5, 0, 1); a[i] = a[i + 1] = a[i + 2] = 255; a[i + 3] = cov * 255; }
+    g.putImageData(d, 0, 0); imgCache.set(key, c); schedule();
   };
+  im.src = b.src;
+  return null;
 }
-const TAU=Math.PI*2;
-const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const lerp=(a,b,t)=>a+(b-a)*t;
+async function loadImageFile(file) {
+  const url = URL.createObjectURL(file), im = new Image();
+  await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; });
+  const s = Math.min(1, 640 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+  c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+  const g = c.getContext('2d'); g.filter = 'grayscale(1)'; g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+  return { src: c.toDataURL('image/jpeg', .8), ratio: c.height / c.width };
+}
 
-/* value noise + fbm — shared substrate for several engines */
-function makeNoise(rnd){
-  const perm=new Uint8Array(512);
-  const src=new Uint8Array(256);
-  for(let i=0;i<256;i++) src[i]=i;
-  for(let i=255;i>0;i--){ const j=(rnd()*(i+1))|0; const t=src[i]; src[i]=src[j]; src[j]=t; }
-  for(let i=0;i<512;i++) perm[i]=src[i&255];
-  const fade=t=>t*t*t*(t*(t*6-15)+10);
-  const grad=(h,x,y)=>{
-    switch(h&3){
-      case 0: return x+y;
-      case 1: return -x+y;
-      case 2: return x-y;
-      default: return -x-y;
+/* draw one block in local coordinates with a fill (colour or white-for-coverage) */
+function drawBlock(g, b, fill) {
+  g.save(); g.translate(b.x, b.y); g.rotate(b.rot * Math.PI / 180);
+  const w = b.w, h = b.h, hw = w / 2, hh = h / 2;
+  g.fillStyle = fill; g.globalAlpha *= b.tint;
+  switch (b.kind) {
+    case 'rect': g.fillRect(-hw, -hh, w, h); break;
+    case 'ellipse': g.beginPath(); g.ellipse(0, 0, hw, hh, 0, 0, Math.PI * 2); g.fill(); break;
+    case 'tri': g.beginPath(); g.moveTo(0, -hh); g.lineTo(hw, hh); g.lineTo(-hw, hh); g.closePath(); g.fill(); break;
+    case 'half': g.beginPath(); g.ellipse(0, hh, hw, h, 0, Math.PI, Math.PI * 2); g.closePath(); g.fill(); break;
+    case 'ring': { const t = b.p1 ?? .18; g.beginPath(); g.ellipse(0, 0, hw, hh, 0, 0, Math.PI * 2); g.ellipse(0, 0, hw * (1 - t * 2), hh * (1 - t * 2), 0, 0, Math.PI * 2); g.fill('evenodd'); break; }
+    case 'stripes': { const n = Math.round(b.p1 ?? 7), sh = h / (n * 2 - 1); for (let k = 0; k < n; k++) g.fillRect(-hw, -hh + k * sh * 2, w, sh); break; }
+    case 'dots': { const n = Math.round(b.p1 ?? 8), cell = w / n, rows = Math.max(1, Math.round(h / cell)), ch = h / rows; g.beginPath(); for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) { const cx = -hw + (i + .5) * cell, cy = -hh + (j + .5) * ch; g.moveTo(cx + Math.min(cell, ch) * .38, cy); g.arc(cx, cy, Math.min(cell, ch) * .38, 0, Math.PI * 2); } g.fill(); break; }
+    case 'star': { const n = Math.round(b.p1 ?? 6); g.beginPath(); for (let k = 0; k <= n * 2; k++) { const a = k / (n * 2) * Math.PI * 2 - Math.PI / 2, r = k % 2 ? .45 : 1; g.lineTo(Math.cos(a) * hw * r, Math.sin(a) * hh * r); } g.closePath(); g.fill(); break; }
+    case 'grad': {
+      const a = (b.p1 ?? 90) * Math.PI / 180, dx = Math.cos(a) * hw, dy = Math.sin(a) * hh;
+      const gr = g.createLinearGradient(-dx, -dy, dx, dy), col = typeof fill === 'string' ? fill : '#fff';
+      gr.addColorStop(0, col); gr.addColorStop(1, hexA(col, 0)); g.fillStyle = gr; g.fillRect(-hw, -hh, w, h); break;
     }
-  };
-  const n2=(x,y)=>{
-    const X=Math.floor(x)&255, Y=Math.floor(y)&255;
-    const xf=x-Math.floor(x), yf=y-Math.floor(y);
-    const u=fade(xf), v=fade(yf);
-    const aa=perm[perm[X]+Y], ab=perm[perm[X]+Y+1];
-    const ba=perm[perm[X+1]+Y], bb=perm[perm[X+1]+Y+1];
-    const x1=lerp(grad(aa,xf,yf),grad(ba,xf-1,yf),u);
-    const x2=lerp(grad(ab,xf,yf-1),grad(bb,xf-1,yf-1),u);
-    return lerp(x1,x2,v);
-  };
-  return {
-    n2,
-    fbm(x,y,oct,gain){
-      let amp=1,freq=1,sum=0,norm=0;
-      for(let i=0;i<oct;i++){ sum+=n2(x*freq,y*freq)*amp; norm+=amp; amp*=gain; freq*=2; }
-      return sum/norm;
+    case 'image': {
+      const c = coverageFor(b); if (!c) break;
+      if (fill === '#ffffff') g.drawImage(c, -hw, -hh, w, h);
+      else { const t = tinted(c, fill); g.drawImage(t, -hw, -hh, w, h); }
+      break;
     }
-  };
-}
-
-/* ═══════════════════ INK SETS ═══════════════════
-   Real riso/process separations: each ink carries its own screen
-   angle, the way a print shop offsets screens to dodge moiré. */
-const INKS={
-  riso:{
-    paper:'#f3eee1', blend:'multiply', dark:false,
-    inks:[
-      {name:'fluoro pink', hex:'#ff48b0', angle:15},
-      {name:'federal blue',hex:'#0069b4', angle:75},
-      {name:'yellow',      hex:'#ffd400', angle:0},
-      {name:'black',       hex:'#1c1a18', angle:45},
-    ],
-  },
-  process:{
-    paper:'#fbfbf9', blend:'multiply', dark:false,
-    inks:[
-      {name:'cyan',   hex:'#00a8e0', angle:15},
-      {name:'magenta',hex:'#e5007d', angle:75},
-      {name:'yellow', hex:'#ffed00', angle:0},
-      {name:'key',    hex:'#141414', angle:45},
-    ],
-  },
-  digidelic:{
-    paper:'#000000', blend:'screen', dark:true,
-    inks:[
-      {name:'electric yellow',hex:'#eaff00', angle:15},
-      {name:'hot pink',       hex:'#ff2d87', angle:75},
-      {name:'biolume green',  hex:'#39ff6a', angle:0},
-      {name:'data cyan',      hex:'#00d9ff', angle:45},
-    ],
-  },
-  acid:{
-    paper:'#020c06', blend:'screen', dark:true,
-    inks:[
-      {name:'acid green', hex:'#39ff6a', angle:15},
-      {name:'solar yellow', hex:'#eaff00', angle:60},
-      {name:'flux cyan', hex:'#00d9ff', angle:0},
-      {name:'pure white', hex:'#ffffff', angle:45},
-    ],
-  },
-  cyber:{
-    paper:'#090210', blend:'screen', dark:true,
-    inks:[
-      {name:'neon magenta', hex:'#ff2d87', angle:15},
-      {name:'hyper violet', hex:'#b026ff', angle:75},
-      {name:'laser cyan', hex:'#00d9ff', angle:45},
-      {name:'deep blue', hex:'#2d4cff', angle:0},
-    ],
-  },
-  mono:{
-    paper:'#efe9dc', blend:'multiply', dark:false,
-    inks:[
-      {name:'ink',      hex:'#151313', angle:45},
-      {name:'warm grey',hex:'#6d6459', angle:15},
-      {name:'vermilion',hex:'#c8402a', angle:75},
-      {name:'bone',     hex:'#9a9384', angle:0},
-    ],
-  },
-};
-
-/* ═══════════════════ ENGINE REGISTRY ═══════════════════ */
-const POOLS={
-  bio:  ['physarum','dla','contour'],
-  wave: ['quasicrystal','superformula','sortfield'],
-  tech: ['weave','typering'],
-};
-POOLS.auto=[...POOLS.bio,...POOLS.wave,...POOLS.tech];
-
-/* ═══════════════════ STATE ═══════════════════ */
-const state={
-  seed:(Math.random()*0xffffffff)>>>0,
-  ink:'digidelic',
-  format:'square',
-  pool:'auto',
-  marks:true,
-};
-const sliders=['plates','density','complexity','scale','growth','misreg','freq','opacity','grain','margin'];
-function params(){
-  const g=id=>parseFloat(document.getElementById(id).value);
-  return {
-    plates:g('plates')|0,
-    density:g('density')/100, complexity:g('complexity')/100,
-    scale:g('scale')/100, growth:g('growth')|0,
-    misreg:g('misreg')/100, freq:g('freq')|0,
-    opacity:g('opacity')/100, grain:g('grain')/100, margin:g('margin')|0,
-    ink:state.ink, format:state.format, pool:state.pool, marks:state.marks,
-  };
-}
-
-const ART_W=1080;
-function artHeight(fmt){ return fmt==='portrait'?1350:fmt==='poster'?1620:1080; }
-
-/* ═══════════════════ PLATE ENGINES ═══════════════════
-   Each engine paints opaque black coverage on a transparent plate
-   raster. The press later reads that coverage as ink density and
-   re-screens it into halftone dots, so engines never deal in colour. */
-
-/* — physarum: slime-mould agents sense a pheromone trail, steer toward
-     the strongest reading, deposit, and the trail diffuses + decays.
-     Produces the vein/network structures the feed is full of. */
-function engPhysarum(mctx,W,H,rnd,p){
-  const TW=W>>1, TH=H>>1;                 // trail runs at half res for speed
-  const trail=new Float32Array(TW*TH);
-  const next=new Float32Array(TW*TH);
-  const n=Math.round(900+p.density*5200);
-  const steps=p.growth;
-  const sensAng=0.28+p.complexity*1.15;
-  const sensDist=2.5+p.scale*11;
-  const turn=0.22+p.complexity*0.85;
-  const speed=0.7+p.scale*1.5;
-  const ax=new Float32Array(n), ay=new Float32Array(n), ah=new Float32Array(n);
-  const startR=Math.min(TW,TH)*(0.30+p.scale*0.24);
-  for(let i=0;i<n;i++){
-    const a=rnd()*TAU, r=Math.sqrt(rnd())*startR;
-    ax[i]=TW/2+Math.cos(a)*r; ay[i]=TH/2+Math.sin(a)*r; ah[i]=rnd()*TAU;
+    case 'text': {
+      const lines = String(b.text || '').split('\n'), face = FACES[b.font] || FACES.display;
+      g.font = face[1].replace('1px', '100px'); g.textBaseline = 'alphabetic'; g.textAlign = 'center';
+      const widths = lines.map(l => g.measureText(l || ' ').width), maxW = Math.max(...widths, 1);
+      const lineH = 100 * .86, sx = w / maxW, sy = h / (lineH * lines.length);
+      g.scale(sx, sy);
+      lines.forEach((l, k) => g.fillText(l, 0, -lineH * lines.length / 2 + lineH * (k + 1) - 100 * .1));
+      break;
+    }
   }
-  const sample=(x,y)=>{
-    const xi=((x|0)%TW+TW)%TW, yi=((y|0)%TH+TH)%TH;
-    return trail[yi*TW+xi];
-  };
-  for(let s=0;s<steps;s++){
-    for(let i=0;i<n;i++){
-      const h=ah[i], x=ax[i], y=ay[i];
-      const f =sample(x+Math.cos(h)*sensDist,           y+Math.sin(h)*sensDist);
-      const l =sample(x+Math.cos(h-sensAng)*sensDist,   y+Math.sin(h-sensAng)*sensDist);
-      const r2=sample(x+Math.cos(h+sensAng)*sensDist,   y+Math.sin(h+sensAng)*sensDist);
-      let nh=h;
-      if(f>l&&f>r2){ /* hold course */ }
-      else if(l>r2) nh=h-turn*(0.5+rnd()*0.5);
-      else if(r2>l) nh=h+turn*(0.5+rnd()*0.5);
-      else nh=h+(rnd()-0.5)*turn*2;
-      ah[i]=nh;
-      let nx=x+Math.cos(nh)*speed, ny=y+Math.sin(nh)*speed;
-      nx=(nx%TW+TW)%TW; ny=(ny%TH+TH)%TH;
-      ax[i]=nx; ay[i]=ny;
-      trail[(ny|0)*TW+(nx|0)]+=1;
+  g.restore();
+}
+const hexA = (hex, a) => { const [r, gg, bb] = hexToRgb(hex); return `rgba(${r},${gg},${bb},${a})`; };
+const tintCache = new Map();
+function tinted(c, col) { const k = col; let m = tintCache.get(c); if (!m) { m = new Map(); tintCache.set(c, m); } if (m.has(k)) return m.get(k); const t = document.createElement('canvas'); t.width = c.width; t.height = c.height; const g = t.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, t.width, t.height); m.set(k, t); return t; }
+
+/* ═════ press ═════ */
+let pullSeed = 1, view = 'print', S = 1, PX = 0, PY = 0, dpr = 1, printCv = document.createElement('canvas'), printDirty = true;
+const plateCv = [0, 1, 2, 3].map(() => document.createElement('canvas'));
+const inkOf = p => INKS[state['ink' + (p + 1)]] || '#000';
+const usedPlates = () => { const u = new Set(blocks.map(b => b.plate)); return [0, 1, 2, 3].filter(p => u.has(p)); };
+function offsets(seed) { const r = mulberry32(seed * 7919 + 3); return [0, 1, 2, 3].map(() => [(r() - .5) * 2 * state.misreg, (r() - .5) * 2 * state.misreg, (r() - .5) * state.misreg * .0016]); }
+
+/* coverage of each plate at resolution res (px per poster unit) */
+function coverage(res) {
+  const w = Math.round(PW * res), h = Math.round(PH * res), used = usedPlates();
+  return plateCv.map((c, p) => {
+    if (!used.includes(p)) { c.width = c.height = 1; return c; }
+    c.width = w; c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.setTransform(res, 0, 0, res, 0, 0);
+    for (const b of blocks) if (b.plate === p) drawBlock(g, b, '#ffffff');
+    return c;
+  });
+}
+/* the print: halftone each plate, misregister, multiply onto paper */
+function printTo(res, seed) {
+  const cov = coverage(res), w = Math.round(PW * res), h = Math.round(PH * res);
+  const out = document.createElement('canvas'); out.width = w; out.height = h;
+  const g = out.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+  const paper = hexToRgb(PAPERS[state.paper]), offs = offsets(seed), cell = state.lpi * res * 1.4;
+  const tex = state.paperTex, grain = state.grain, dens = state.density;
+  for (let i = 0, k = 0; i < w * h; i++, k += 4) { const n = tex ? ((hash(i % w, (i / w) | 0, 9) - .5) * 14 * tex) : 0; d[k] = paper[0] + n; d[k + 1] = paper[1] + n; d[k + 2] = paper[2] + n * .9; d[k + 3] = 255; }
+  for (const p of usedPlates()) {
+    const A = cov[p].getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, ink = hexToRgb(inkOf(p));
+    const th = ANGLES[p] * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
+    const [ox, oy, rot] = offs[p], ox2 = ox * res, oy2 = oy * res, cr = Math.cos(rot), sr = Math.sin(rot), cxm = w / 2, cym = h / 2;
+    const m0 = 1 - ink[0] / 255, m1 = 1 - ink[1] / 255, m2 = 1 - ink[2] / 255, soft = Math.max(1.2, cell * .18);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        // sample the plate where this pixel lands after misregistration
+        const rx = x - cxm, ry = y - cym, sx = Math.round(cr * rx + sr * ry + cxm - ox2), sy = Math.round(-sr * rx + cr * ry + cym - oy2);
+        if (sx < 0 || sy < 0 || sx >= w || sy >= h) continue;
+        const cv0 = A[(sy * w + sx) * 4 + 3] / 255; if (cv0 <= .004) continue;
+        let inked;
+        if (state.screen === 'solid') inked = cv0 > .5 ? 1 : cv0 * 2 * hash(x, y, p);
+        else if (state.screen === 'grain') inked = hash(x, y, p + 5) < cv0 ? 1 : 0;
+        else {
+          const u = (x * c + y * s) / cell, v = (-x * s + y * c) / cell;
+          if (state.screen === 'lines') { const fv = v - Math.floor(v) - .5; inked = clamp((cv0 / 2 - Math.abs(fv)) * cell / soft + .5, 0, 1); }
+          else { const fu = u - Math.floor(u) - .5, fv = v - Math.floor(v) - .5; inked = clamp((cv0 - Math.PI * (fu * fu + fv * fv)) * cell * 1.2 / soft + .5, 0, 1); }
+        }
+        if (!inked) continue;
+        const a = inked * dens * (grain ? 1 - grain * hash(x >> 1, y >> 1, p + 11) * hash(x, y, p + 17) * 1.6 : 1);
+        const k = (y * w + x) * 4;
+        d[k] *= 1 - m0 * a; d[k + 1] *= 1 - m1 * a; d[k + 2] *= 1 - m2 * a;
+      }
     }
-    if(s%2===0){                          // diffuse on alternate steps — same look, half the cost
-      for(let y=0;y<TH;y++){
-        const y0=y*TW, ym=((y-1+TH)%TH)*TW, yp=((y+1)%TH)*TW;
-        for(let x=0;x<TW;x++){
-          const xm=(x-1+TW)%TW, xp=(x+1)%TW;
-          next[y0+x]=(trail[y0+x]*0.4+(trail[y0+xm]+trail[y0+xp]+trail[ym+x]+trail[yp+x])*0.15)*0.965;
+  }
+  g.putImageData(img, 0, 0);
+  if (state.marks) drawMarks(g, res);
+  if (w * h > 4e6) plateCv.forEach(c => { c.width = c.height = 1; });   // free the big plate buffers
+  return out;
+}
+function hash(x, y, s) { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+/* the fast proof: flat inks multiplied, misregistered */
+function proofTo(g, res, seed) {
+  const offs = offsets(seed), w = Math.round(PW * res), h = Math.round(PH * res);
+  g.fillStyle = PAPERS[state.paper]; g.fillRect(0, 0, w, h);
+  for (const p of usedPlates()) {
+    const c = plateCv[p]; c.width = w; c.height = h;
+    const pg = c.getContext('2d', { willReadFrequently: true }); pg.setTransform(res, 0, 0, res, 0, 0);
+    for (const b of blocks) if (b.plate === p) drawBlock(pg, b, inkOf(p));
+    g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = state.density;
+    g.translate(w / 2 + offs[p][0] * res, h / 2 + offs[p][1] * res); g.rotate(offs[p][2]); g.drawImage(c, -w / 2, -h / 2); g.restore();
+  }
+  if (state.marks) drawMarks(g, res);
+}
+function drawMarks(g, res) {
+  const w = PW * res, h = PH * res, m = 26 * res, L = 18 * res;
+  g.save(); g.strokeStyle = '#1a1a1a'; g.globalAlpha = .55; g.lineWidth = Math.max(1, res * 1.2);
+  for (const [x, y, sx, sy] of [[m, m, -1, -1], [w - m, m, 1, -1], [m, h - m, -1, 1], [w - m, h - m, 1, 1]]) { g.beginPath(); g.moveTo(x, y + sy * 4 * res); g.lineTo(x, y + sy * L); g.moveTo(x + sx * 4 * res, y); g.lineTo(x + sx * L, y); g.stroke(); }
+  const r = 7 * res; g.beginPath(); g.arc(w / 2, m * .6, r, 0, Math.PI * 2); g.moveTo(w / 2 - r * 1.6, m * .6); g.lineTo(w / 2 + r * 1.6, m * .6); g.moveTo(w / 2, m * .6 - r * 1.6); g.lineTo(w / 2, m * .6 + r * 1.6); g.stroke();
+  g.globalAlpha = 1; const used = usedPlates();
+  used.forEach((p, k) => { g.fillStyle = inkOf(p); g.globalCompositeOperation = 'multiply'; g.fillRect(w - m - (used.length - k) * 16 * res, h - m * .7, 14 * res, 9 * res); });
+  g.restore();
+}
+/* separations side by side, black on white, labelled */
+function platesTo(res) {
+  const used = usedPlates(); if (!used.length) return null;
+  const cov = coverage(res), w = Math.round(PW * res), h = Math.round(PH * res), gap = 20 * res;
+  const out = document.createElement('canvas'); out.width = used.length * (w + gap) + gap; out.height = h + gap * 3;
+  const g = out.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, out.width, out.height);
+  used.forEach((p, k) => {
+    const x = gap + k * (w + gap); g.save(); g.translate(x, gap);
+    g.fillStyle = '#f3f3f3'; g.fillRect(0, 0, w, h);
+    const t = document.createElement('canvas'); t.width = w; t.height = h; const tg = t.getContext('2d'); tg.drawImage(cov[p], 0, 0); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = '#111'; tg.fillRect(0, 0, w, h);
+    g.drawImage(t, 0, 0); g.restore();
+    g.fillStyle = inkOf(p); g.fillRect(x, gap + h + gap * .5, 14 * res, 14 * res);
+    g.fillStyle = '#111'; g.font = `${12 * res}px 'Geist Mono', monospace`; g.fillText(`PLATE ${p + 1} · ${state['ink' + (p + 1)].toUpperCase()} · ${ANGLES[p]}°`, x + 20 * res, gap + h + gap * .5 + 11 * res);
+  });
+  return out;
+}
+
+/* ═════ stage ═════ */
+function layout() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = stage.getBoundingClientRect();
+  cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr));
+  PH = Math.round(1000 * ASPECTS[state.aspect][1]);
+  S = Math.min((cv.width - 70 * dpr) / PW, (cv.height - 90 * dpr) / PH);
+  PX = Math.round((cv.width - PW * S) / 2); PY = Math.round((cv.height - PH * S) / 2 + 10 * dpr);
+  printDirty = true;
+  $('cornerSize').textContent = `${ASPECTS[state.aspect][0]} · ${PW}×${PH}`;
+}
+let printTimer = 0, interacting = false;
+function schedule() { printDirty = true; clearTimeout(printTimer); printTimer = setTimeout(() => { if (view === 'print') { printCv = printTo(S, pullSeed); printDirty = false; draw(); } }, 140); draw(); }
+function draw() {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#2a2925'; ctx.fillRect(0, 0, cv.width, cv.height);
+  if (view !== 'plates') { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(PX + 8 * dpr, PY + 10 * dpr, PW * S, PH * S); }
+  if (view === 'plates') {
+    const pl = platesTo(Math.min(S, .5));
+    if (pl) { const k = Math.min(cv.width * .94 / pl.width, cv.height * .86 / pl.height); ctx.drawImage(pl, (cv.width - pl.width * k) / 2, (cv.height - pl.height * k) / 2, pl.width * k, pl.height * k); }
+  } else if (view === 'print' && !printDirty && !interacting) ctx.drawImage(printCv, PX, PY);
+  else { ctx.save(); ctx.translate(PX, PY); proofTo(ctx, S, pullSeed); ctx.restore(); }
+  if (view !== 'plates') drawSelection();
+  $('statBlocks').textContent = blocks.length; $('statPlates').textContent = usedPlates().length; $('hdPlates').textContent = usedPlates().length + ' plates';
+  $('cornerPaper').textContent = 'paper ' + state.paper + (view === 'print' && (printDirty || interacting) ? ' · proofing' : ''); $('statPull').textContent = '#' + pullSeed;
+}
+function corners(b) {
+  const a = b.rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => { const lx = sx * b.w / 2, ly = sy * b.h / 2; return [PX + (b.x + lx * c - ly * s) * S, PY + (b.y + lx * s + ly * c) * S]; });
+}
+function rotHandle(b) { const a = b.rot * Math.PI / 180, d = b.h / 2 + 34 / S * dpr; return [PX + (b.x + Math.sin(a) * d) * S, PY + (b.y - Math.cos(a) * d) * S]; }
+function drawSelection() {
+  const b = blocks[sel]; if (!b) return;
+  const cs = corners(b), hs = 5 * dpr;
+  ctx.save(); ctx.strokeStyle = '#2d6cff'; ctx.lineWidth = 1.5 * dpr; ctx.setLineDash([5 * dpr, 4 * dpr]);
+  ctx.beginPath(); cs.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+  const [rx, ry] = rotHandle(b), top = [(cs[0][0] + cs[1][0]) / 2, (cs[0][1] + cs[1][1]) / 2];
+  ctx.beginPath(); ctx.moveTo(top[0], top[1]); ctx.lineTo(rx, ry); ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  for (const [x, y] of cs) { ctx.fillRect(x - hs, y - hs, hs * 2, hs * 2); ctx.strokeRect(x - hs, y - hs, hs * 2, hs * 2); }
+  ctx.beginPath(); ctx.arc(rx, ry, hs * 1.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+/* ═════ interaction ═════ */
+const toPoster = p => [(p.x - PX) / S, (p.y - PY) / S];
+function hitBlock(px, py) {
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    const b = blocks[i], a = -b.rot * Math.PI / 180, dx = px - b.x, dy = py - b.y;
+    const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+    if (Math.abs(lx) <= b.w / 2 && Math.abs(ly) <= b.h / 2) return i;
+  }
+  return -1;
+}
+let drag = null;
+onCanvasPointer(cv, {
+  down(p) {
+    const [x, y] = toPoster(p), b = blocks[sel];
+    if (b) {
+      const [rx, ry] = rotHandle(b);
+      if (Math.hypot(p.x - rx, p.y - ry) < 12 * dpr) { pushUndo(); drag = { mode: 'rot', b }; interacting = true; return; }
+      const cs = corners(b);
+      for (let k = 0; k < 4; k++) if (Math.hypot(p.x - cs[k][0], p.y - cs[k][1]) < 12 * dpr) { pushUndo(); drag = { mode: 'size', b, k, start: { ...b }, px: x, py: y }; interacting = true; return; }
+    }
+    const i = hitBlock(x, y); select(i);
+    if (i >= 0) { pushUndo(); drag = { mode: 'move', b: blocks[i], dx: x - blocks[i].x, dy: y - blocks[i].y }; interacting = true; }
+    draw();
+  },
+  move(p) {
+    if (!drag) return;
+    const [x, y] = toPoster(p), b = drag.b;
+    if (drag.mode === 'move') { b.x = Math.round(x - drag.dx); b.y = Math.round(y - drag.dy); }
+    else if (drag.mode === 'rot') { let a = Math.atan2(x - b.x, -(y - b.y)) * 180 / Math.PI; if (p.e.shiftKey) a = Math.round(a / 15) * 15; b.rot = Math.round(a); }
+    else {
+      const a = b.rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), st = drag.start;
+      const lx = (x - st.x) * c + (y - st.y) * s, ly = -(x - st.x) * s + (y - st.y) * c;
+      const sx = [-1, 1, 1, -1][drag.k], sy = [-1, -1, 1, 1][drag.k];
+      // keep the opposite corner pinned
+      const ax = -sx * st.w / 2, ay = -sy * st.h / 2;
+      let nw = Math.max(20, Math.abs(lx - ax)), nh = Math.max(20, Math.abs(ly - ay));
+      if (p.e.shiftKey) { const k = Math.max(nw / st.w, nh / st.h); nw = st.w * k; nh = st.h * k; }
+      const mx = ax + sx * nw / 2, my = ay + sy * nh / 2;
+      b.w = Math.round(nw); b.h = Math.round(nh); b.x = Math.round(st.x + mx * c - my * s); b.y = Math.round(st.y + mx * s + my * c);
+    }
+    paintInspector(); draw();
+  },
+  up() { if (drag) { drag = null; interacting = false; schedule(); studio.save(); } },
+});
+function select(i) { sel = i; paintInspector(); $('cornerSel').textContent = i >= 0 ? `${blocks[i].kind} · plate ${blocks[i].plate + 1}` : '—'; }
+
+/* add */
+Object.entries(KINDS).forEach(([k, d]) => $('addGrid').append(el('button', { type: 'button', title: 'add ' + d.label.toLowerCase(), onclick: () => addBlock(k) }, el('span', { class: 'ic', 'aria-hidden': 'true', text: d.ic }), d.label)));
+async function addBlock(kind) {
+  if (kind === 'image') { $('imgFile').click(); return; }
+  pushUndo();
+  const plate = blocks[sel] ? (blocks[sel].plate + 1) % 4 : 0;
+  const o = kind === 'text' ? { w: 760, h: 200, y: PH * .3 } : kind === 'stripes' || kind === 'dots' ? { w: 560, h: 420 } : {};
+  blocks.push(newBlock(kind, { plate, y: PH / 2, ...o })); select(blocks.length - 1); schedule(); studio.save();
+}
+$('imgFile').addEventListener('change', async () => {
+  const f = $('imgFile').files[0]; if (!f) return;
+  try { const { src, ratio } = await loadImageFile(f); pushUndo(); const w = 640; blocks.push(newBlock('image', { src, w, h: Math.round(w * ratio), y: PH / 2, plate: 3 })); select(blocks.length - 1); schedule(); studio.save(); shell.status('image halftoned_'); }
+  catch { shell.status('could not read that image_'); }
+  $('imgFile').value = '';
+});
+
+/* inspector */
+const plateBtns = [0, 1, 2, 3].map(p => { const b = el('button', { type: 'button', onclick: () => edit(bl => bl.plate = p) }, el('i'), 'P' + (p + 1)); $('blockPlates').append(b); return b; });
+const fontBtns = Object.entries(FACES).map(([k, f]) => { const b = el('button', { type: 'button', text: f[0], onclick: () => edit(bl => bl.font = k) }); $('blockFont').append(b); return [k, b]; });
+function edit(fn) { const b = blocks[sel]; if (!b) return; pushUndo(); fn(b); paintInspector(); schedule(); studio.save(); }
+$('blockText').addEventListener('input', () => { const b = blocks[sel]; if (!b) return; b.text = $('blockText').value; schedule(); });
+$('blockText').addEventListener('change', () => studio.save());
+function sliderRow(label, min, max, step, get, set, fmt = v => v) {
+  const val = el('span', { class: 'val' }), inp = el('input', { type: 'range', min, max, step, 'aria-label': label });
+  const sync = () => { const v = get(); inp.value = v; val.textContent = fmt(v); inp.style.setProperty('--p', ((v - min) / (max - min) * 100) + '%'); };
+  inp.addEventListener('pointerdown', () => pushUndo());
+  inp.addEventListener('input', () => { set(+inp.value); sync(); interacting = true; draw(); });
+  inp.addEventListener('change', () => { interacting = false; schedule(); studio.save(); });
+  sync(); return el('div', { class: 'param' }, el('div', { class: 'lab' }, el('span', { class: 'name', text: label }), val), inp);
+}
+function paintInspector() {
+  const b = blocks[sel];
+  $('inspector').hidden = !b; $('noSel').hidden = !!b;
+  $('selLabel').textContent = b ? b.kind.toUpperCase() : 'S.01';
+  if (!b) return;
+  plateBtns.forEach((btn, p) => { btn.setAttribute('aria-pressed', String(b.plate === p)); btn.querySelector('i').style.background = inkOf(p); btn.title = state['ink' + (p + 1)]; });
+  $('textField').hidden = b.kind !== 'text'; $('fontField').hidden = b.kind !== 'text';
+  if (b.kind === 'text' && document.activeElement !== $('blockText')) $('blockText').value = b.text;
+  fontBtns.forEach(([k, btn]) => btn.setAttribute('aria-pressed', String(b.font === k)));
+  const box = $('blockSliders'); box.innerHTML = '';
+  box.append(sliderRow('Tint', .05, 1, .05, () => b.tint, v => b.tint = v, v => Math.round(v * 100) + '%'));
+  box.append(sliderRow('Rotate', -180, 180, 1, () => b.rot, v => b.rot = v, v => v + '°'));
+  box.append(sliderRow('Width', 20, 1400, 1, () => b.w, v => b.w = v));
+  box.append(sliderRow('Height', 20, 1800, 1, () => b.h, v => b.h = v));
+  const d = KINDS[b.kind].p1;
+  if (d) box.append(sliderRow(d[0], d[1], d[2], (d[2] - d[1]) > 30 ? 1 : (d[2] - d[1]) > 10 ? 1 : .01, () => b.p1, v => b.p1 = v));
+}
+$('front').onclick = () => { const b = blocks[sel]; if (!b) return; pushUndo(); blocks.splice(sel, 1); blocks.push(b); select(blocks.length - 1); schedule(); studio.save(); };
+$('back').onclick = () => { const b = blocks[sel]; if (!b) return; pushUndo(); blocks.splice(sel, 1); blocks.unshift(b); select(0); schedule(); studio.save(); };
+$('dup').onclick = () => { const b = blocks[sel]; if (!b) return; pushUndo(); blocks.push({ ...b, id: uid++, x: b.x + 30, y: b.y + 30 }); select(blocks.length - 1); schedule(); studio.save(); };
+$('del').onclick = () => { if (!blocks[sel]) return; pushUndo(); blocks.splice(sel, 1); select(-1); schedule(); studio.save(); };
+$('undo').onclick = () => { const s = undoStack.pop(); if (!s) { shell.status('nothing to undo_'); return; } blocks = JSON.parse(s); select(Math.min(sel, blocks.length - 1)); schedule(); studio.save(); };
+$('clearAll').onclick = () => { pushUndo(); blocks = []; select(-1); schedule(); studio.save(); };
+
+/* ═════ compose: a random poster from a grid ═════ */
+const WORDS = ['NIGHT\nSIGNAL', 'OVER\nPRINT', 'DIGI\nDELIC', 'LIVE\n12.12', 'NO\nWAVE', 'SPOT\nINK', 'MIS\nREG', 'DRUM\nROLL', 'LOW\nTIDE', 'HALF\nTONE', 'GRAIN', 'STATIC', 'BLOOM', 'SOFT\nCORE', 'ZINE', 'RISO'];
+function compose(seed) {
+  const r = mulberry32(seed), pick = a => a[Math.floor(r() * a.length)], out = [];
+  const cols = 6, gx = PW / cols, nPlates = 2 + Math.floor(r() * 3);
+  const shapes = ['ellipse', 'rect', 'tri', 'ring', 'half', 'stripes', 'dots', 'star', 'grad'];
+  const n = 2 + Math.floor(r() * 4);
+  for (let k = 0; k < n; k++) {
+    const kind = pick(shapes), wC = 2 + Math.floor(r() * 4), w = gx * wC, h = kind === 'stripes' || kind === 'rect' || kind === 'grad' ? gx * (1 + Math.floor(r() * 5)) : w;
+    out.push(newBlock(kind, { x: Math.round(gx * (Math.floor(r() * (cols - wC + 1)) + wC / 2)), y: Math.round(PH * (.2 + r() * .65)), w: Math.round(w), h: Math.round(h), plate: Math.floor(r() * nPlates), rot: r() < .25 ? Math.round((r() - .5) * 60) : 0, tint: r() < .3 ? .4 + r() * .5 : 1 }));
+  }
+  const word = pick(WORDS), lines = word.split('\n').length;
+  out.push(newBlock('text', { text: word, font: pick(['display', 'heavy', 'heavy', 'mono', 'serif']), x: PW / 2, y: Math.round(PH * (r() < .5 ? .26 : .7)), w: Math.round(PW * (.7 + r() * .2)), h: Math.round(PH * .14 * lines), plate: Math.floor(r() * nPlates), rot: r() < .2 ? -90 : 0 }));
+  out.push(newBlock('text', { text: pick(['DOORS 9PM · ALL AGES', 'VOL. 02 — LIMITED RUN', 'PRINTED IN 4 SPOT INKS', 'A1.2 // X.0D', 'NO PHOTOS · NO SLEEP']), font: 'mono', x: PW / 2, y: Math.round(PH * .93), w: Math.round(PW * .7), h: 36, plate: Math.floor(r() * nPlates) }));
+  return out;
+}
+$('compose').onclick = () => { pushUndo(); blocks = compose((Date.now() ^ (Math.random() * 1e9)) >>> 0); select(-1); schedule(); studio.push(); studio.save(); shell.status('composed_'); };
+
+/* ═════ content mutation ═════ */
+function mutateBlocks(c, amount, rnd) {
+  const bs = JSON.parse(JSON.stringify(c.blocks || []));
+  for (const b of bs) {
+    if (rnd() < .7) { b.x = Math.round(clamp(b.x + (rnd() - .5) * 400 * amount, 0, PW)); b.y = Math.round(clamp(b.y + (rnd() - .5) * 400 * amount, 0, PH)); }
+    if (rnd() < .4) { const k = 1 + (rnd() - .5) * amount; b.w = Math.round(clamp(b.w * k, 20, 1600)); b.h = Math.round(clamp(b.h * k, 20, 2000)); }
+    if (rnd() < .25 * amount) b.rot = Math.round(b.rot + (rnd() - .5) * 90 * amount);
+    if (rnd() < .3 * amount) b.plate = Math.floor(rnd() * 4);
+    if (b.kind !== 'text' && b.kind !== 'image' && rnd() < .15 * amount) b.kind = ['ellipse', 'rect', 'tri', 'ring', 'half', 'stripes', 'dots', 'star'][Math.floor(rnd() * 8)], b.p1 = KINDS[b.kind].p1 ? KINDS[b.kind].p1[3] : undefined;
+    if (rnd() < .2 * amount) b.tint = +clamp(b.tint + (rnd() - .5) * .6, .2, 1).toFixed(2);
+  }
+  if (rnd() < .25 * amount) bs.splice(Math.floor(rnd() * (bs.length + 1)), 0, newBlock(['ellipse', 'rect', 'stripes', 'dots'][Math.floor(rnd() * 4)], { x: Math.round(rnd() * PW), y: Math.round(rnd() * PH), w: 200 + Math.round(rnd() * 400), h: 200 + Math.round(rnd() * 400), plate: Math.floor(rnd() * 4) }));
+  return { blocks: bs };
+}
+const breedBlocks = (a, b, rnd) => { const A = a.blocks || [], B = b.blocks || []; const out = []; for (let i = 0; i < Math.max(A.length, B.length); i++) { const x = rnd() < .5 ? A[i] : B[i]; if (x) out.push({ ...x, id: uid++ }); } return { blocks: out }; };
+
+/* ═════ studio ═════ */
+const n2 = v => +(+v).toFixed(2);
+const svgEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function toSVG() {
+  const parts = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" width="${PW}" height="${PH}"><rect width="100%" height="100%" fill="${PAPERS[state.paper]}"/>`];
+  const offs = offsets(pullSeed);
+  for (const p of usedPlates()) {
+    const ink = inkOf(p);
+    parts.push(`<g style="mix-blend-mode:multiply" opacity="${state.density}" transform="translate(${offs[p][0].toFixed(2)} ${offs[p][1].toFixed(2)})"><title>Plate ${p + 1} · ${svgEsc(state['ink' + (p + 1)])}</title>`);
+    for (const b of blocks.filter(b => b.plate === p)) {
+      const t = `translate(${b.x} ${b.y}) rotate(${b.rot})`, w = b.w, h = b.h, o = `fill="${ink}" fill-opacity="${b.tint}"`;
+      let s = '';
+      switch (b.kind) {
+        case 'rect': s = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" ${o}/>`; break;
+        case 'ellipse': s = `<ellipse rx="${w / 2}" ry="${h / 2}" ${o}/>`; break;
+        case 'tri': s = `<polygon points="0,${-h / 2} ${w / 2},${h / 2} ${-w / 2},${h / 2}" ${o}/>`; break;
+        case 'half': s = `<path d="M${-w / 2},${h / 2} A${w / 2},${h} 0 0 1 ${w / 2},${h / 2} Z" ${o}/>`; break;
+        case 'ring': { const k = 1 - (b.p1 ?? .18) * 2; s = `<path fill-rule="evenodd" d="M${-w / 2},0 a${w / 2},${h / 2} 0 1,0 ${w},0 a${w / 2},${h / 2} 0 1,0 ${-w},0 M${-w / 2 * k},0 a${w / 2 * k},${h / 2 * k} 0 1,0 ${w * k},0 a${w / 2 * k},${h / 2 * k} 0 1,0 ${-w * k},0" ${o}/>`; break; }
+        case 'stripes': { const n = Math.round(b.p1 ?? 7), sh = h / (n * 2 - 1); for (let k = 0; k < n; k++) s += `<rect x="${-w / 2}" y="${n2(-h / 2 + k * sh * 2)}" width="${w}" height="${n2(sh)}" ${o}/>`; break; }
+        case 'dots': { const n = Math.round(b.p1 ?? 8), cell = w / n, rows = Math.max(1, Math.round(h / cell)), ch = h / rows, r = Math.min(cell, ch) * .38; for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) s += `<circle cx="${n2(-w / 2 + (i + .5) * cell)}" cy="${n2(-h / 2 + (j + .5) * ch)}" r="${n2(r)}" ${o}/>`; break; }
+        case 'star': { const n = Math.round(b.p1 ?? 6), pts = []; for (let k = 0; k < n * 2; k++) { const a = k / (n * 2) * Math.PI * 2 - Math.PI / 2, r = k % 2 ? .45 : 1; pts.push((Math.cos(a) * w / 2 * r).toFixed(1) + ',' + (Math.sin(a) * h / 2 * r).toFixed(1)); } s = `<polygon points="${pts.join(' ')}" ${o}/>`; break; }
+        case 'grad': { const id = 'g' + b.id, a = (b.p1 ?? 90); s = `<defs><linearGradient id="${id}" gradientTransform="rotate(${a} .5 .5)"><stop offset="0" stop-color="${ink}"/><stop offset="1" stop-color="${ink}" stop-opacity="0"/></linearGradient></defs><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="url(#${id})" fill-opacity="${b.tint}"/>`; break; }
+        case 'image': { const c = coverageFor(b); if (c) { const t2 = tinted(c, ink); s = `<image href="${t2.toDataURL('image/png')}" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" opacity="${b.tint}" preserveAspectRatio="none"/>`; } break; }
+        case 'text': {
+          const g = document.createElement('canvas').getContext('2d'), face = FACES[b.font] || FACES.display, lines = String(b.text || '').split('\n');
+          g.font = face[1].replace('1px', '100px'); const maxW = Math.max(...lines.map(l => g.measureText(l || ' ').width), 1), lh = 86, sx = w / maxW, sy = h / (lh * lines.length);
+          const fam = face[1].replace(/^\d+ 1px /, ''), wt = face[1].split(' ')[0];
+          s = `<g transform="scale(${sx.toFixed(4)} ${sy.toFixed(4)})">` + lines.map((l, k) => `<text x="0" y="${(-lh * lines.length / 2 + lh * (k + 1) - 10).toFixed(1)}" text-anchor="middle" font-family="${svgEsc(fam)}" font-weight="${wt}" font-size="100" ${o}>${svgEsc(l)}</text>`).join('') + '</g>';
+          break;
         }
       }
-      trail.set(next);
-    }else{
-      for(let i=0;i<trail.length;i++) trail[i]*=0.985;
+      parts.push(`<g transform="${t}">${s}</g>`);
     }
+    parts.push('</g>');
   }
-  let max=0.0001;
-  for(let i=0;i<trail.length;i++) if(trail[i]>max) max=trail[i];
-  const img=mctx.createImageData(W,H);
-  const d=img.data;
-  const gamma=0.30+p.complexity*0.32;
-  for(let y=0;y<H;y++){
-    const ty=(y>>1)*TW;
-    for(let x=0;x<W;x++){
-      const v=Math.pow(clamp(trail[ty+(x>>1)]/max,0,1),gamma);
-      const i=(y*W+x)*4;
-      d[i]=d[i+1]=d[i+2]=0;
-      d[i+3]=(clamp(v*1.9,0,1)*255)|0;
-    }
-  }
-  mctx.putImageData(img,0,0);
+  return parts.join('') + '</svg>';
 }
-
-/* — quasicrystal: sum N plane waves at irrational-ish angles. The
-     interference is aperiodic, which is why it never tiles and why it
-     reads like the moiré/oil-slick references. */
-function engQuasicrystal(mctx,W,H,rnd,p){
-  const waves=3+Math.round(p.complexity*7);
-  const freq=(0.05+p.scale*0.30);
-  const phase=[], ca=[], sa=[];
-  const spin=rnd()*TAU;
-  for(let i=0;i<waves;i++){
-    const a=spin+i*Math.PI/waves+(rnd()-0.5)*0.12;
-    ca.push(Math.cos(a)); sa.push(Math.sin(a));
-    phase.push(rnd()*TAU);
-  }
-  const levels=1+Math.round(p.density*6);
-  /* normalise by sqrt(waves): summing N random-phase cosines is a random
-     walk, so dividing by N would flatten contrast as waves climb. */
-  const norm=Math.sqrt(waves*1.6);
-  const bias=0.74-p.density*0.62;                       // how much of the field takes ink
-  const img=mctx.createImageData(W,H);
-  const d=img.data;
-  const cx=W/2, cy=H/2;
-  for(let y=0;y<H;y++){
-    for(let x=0;x<W;x++){
-      const dx=(x-cx)*freq, dy=(y-cy)*freq;
-      let s=0;
-      for(let i=0;i<waves;i++) s+=Math.cos(dx*ca[i]+dy*sa[i]+phase[i]);
-      let v=Math.abs(s)/norm;                           // ridge distance, aperiodic
-      v=clamp((v-bias)/(1-bias),0,1);
-      v=Math.round(v*levels)/levels;                    // posterised ink steps
-      const i2=(y*W+x)*4;
-      d[i2]=d[i2+1]=d[i2+2]=0;
-      d[i2+3]=(v*255)|0;
-    }
-  }
-  mctx.putImageData(img,0,0);
+function savePlates() {
+  const c = platesTo(Math.max(1, S * 2)); if (!c) { shell.status('no plates yet_'); return; }
+  c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = shell.em.defaultFilename('png').replace('.png', '-plates.png'); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); shell.status('separations exported_'); }, 'image/png');
 }
-
-/* — diffusion-limited aggregation: random walkers freeze on contact,
-     growing dendrites. Frost, corrosion, lightning. */
-function engDLA(mctx,W,H,rnd,p){
-  const GW=W>>1, GH=H>>1;
-  const grid=new Uint8Array(GW*GH);
-  const cx=GW>>1, cy=GH>>1;
-  const target=Math.round(1400+p.density*11000);
-  const maxR=Math.min(GW,GH)*0.48;
-  let placed=0, radius=3, budget=9_000_000;
-  const arms=1+Math.round(p.complexity*5);
-  for(let a=0;a<arms;a++){                              // seed a few nuclei, not just one
-    const ang=(a/arms)*TAU+rnd()*0.4;
-    const r=a===0?0:Math.min(GW,GH)*0.16*p.scale;
-    grid[((cy+Math.sin(ang)*r)|0)*GW+((cx+Math.cos(ang)*r)|0)]=1;
-  }
-  const stick=0.35+p.complexity*0.6;
-  while(placed<target&&budget>0){
-    const a=rnd()*TAU;
-    const sr=Math.min(maxR,radius+6);
-    let x=(cx+Math.cos(a)*sr)|0, y=(cy+Math.sin(a)*sr)|0;
-    for(let step=0;step<2600;step++){
-      budget--;
-      if(budget<=0) break;
-      x+=((rnd()*3)|0)-1; y+=((rnd()*3)|0)-1;
-      const dx=x-cx, dy=y-cy;
-      const rr=Math.sqrt(dx*dx+dy*dy);
-      if(rr>sr*1.9||x<1||y<1||x>=GW-1||y>=GH-1) break;
-      if((grid[y*GW+x-1]||grid[y*GW+x+1]||grid[(y-1)*GW+x]||grid[(y+1)*GW+x])&&rnd()<stick){
-        grid[y*GW+x]=1; placed++;
-        if(rr>radius) radius=rr;
-        break;
-      }
-    }
-  }
-  const img=mctx.createImageData(W,H);
-  const d=img.data;
-  for(let y=0;y<H;y++){
-    const gy=(y>>1)*GW;
-    for(let x=0;x<W;x++){
-      const i=(y*W+x)*4;
-      d[i]=d[i+1]=d[i+2]=0;
-      d[i+3]=grid[gy+(x>>1)]?255:0;
-    }
-  }
-  mctx.putImageData(img,0,0);
-}
-
-/* — contour: marching squares over fbm, stacked at many thresholds.
-     Topographic plates; the blobSketch outline language. */
-function engContour(mctx,W,H,rnd,p){
-  const noise=makeNoise(rnd);
-  const G=40+Math.round(p.density*120);
-  const cw=W/G, ch=H/G;
-  const f=0.9+p.scale*4.5;
-  const oct=2+Math.round(p.complexity*4);
-  const field=new Float32Array((G+1)*(G+1));
-  const warp=p.complexity*1.4;
-  for(let y=0;y<=G;y++)for(let x=0;x<=G;x++){
-    const u=x/G*f, v=y/G*f;
-    const wx=warp?noise.fbm(u+5.2,v+1.3,2,0.5)*warp:0;
-    const wy=warp?noise.fbm(u+9.7,v+4.1,2,0.5)*warp:0;
-    field[y*(G+1)+x]=noise.fbm(u+wx,v+wy,oct,0.55);
-  }
-  const levels=3+Math.round(p.density*16);
-  mctx.strokeStyle='#000';
-  mctx.lineWidth=Math.max(1,(0.8+p.scale*2.4));
-  mctx.lineJoin='round';
-  mctx.beginPath();
-  const at=(x,y)=>field[y*(G+1)+x];
-  for(let L=0;L<levels;L++){
-    const t=-0.5+ (L+0.5)/levels;
-    for(let y=0;y<G;y++)for(let x=0;x<G;x++){
-      const a=at(x,y), b=at(x+1,y), c=at(x+1,y+1), e=at(x,y+1);
-      const idx=(a>t?8:0)|(b>t?4:0)|(c>t?2:0)|(e>t?1:0);
-      if(idx===0||idx===15) continue;
-      const X=x*cw, Y=y*ch;
-      const top   =[X+cw*((t-a)/(b-a||1e-6)), Y];
-      const right =[X+cw, Y+ch*((t-b)/(c-b||1e-6))];
-      const bottom=[X+cw*((t-e)/(c-e||1e-6)), Y+ch];
-      const left  =[X, Y+ch*((t-a)/(e-a||1e-6))];
-      const seg=(m,n)=>{ mctx.moveTo(m[0],m[1]); mctx.lineTo(n[0],n[1]); };
-      switch(idx){
-        case 1: case 14: seg(left,bottom); break;
-        case 2: case 13: seg(bottom,right); break;
-        case 3: case 12: seg(left,right); break;
-        case 4: case 11: seg(top,right); break;
-        case 6: case 9:  seg(top,bottom); break;
-        case 7: case 8:  seg(left,top); break;
-        case 5: seg(left,top); seg(bottom,right); break;
-        case 10: seg(left,bottom); seg(top,right); break;
-      }
-    }
-  }
-  mctx.stroke();
-}
-
-/* — superformula (Gielis): one polar equation that collapses stars,
-     gears, petals and lozenges into a single parameter space. */
-function engSuper(mctx,W,H,rnd,p){
-  const count=1+Math.round(p.density*8);
-  const cx=W/2, cy=H/2;
-  const maxR=Math.min(W,H)*(0.16+p.scale*0.34);
-  mctx.fillStyle='#000';
-  mctx.strokeStyle='#000';
-  for(let k=0;k<count;k++){
-    const m=2+Math.round(rnd()*(4+p.complexity*18));
-    const n1=0.3+rnd()*(0.4+p.complexity*3.2);
-    const n2=0.3+rnd()*2.4, n3=0.3+rnd()*2.4;
-    const a=1, b=1;
-    const R=maxR*(0.32+rnd()*0.85)/(1+k*0.06);
-    const ox=cx+(rnd()-0.5)*W*0.44*p.density;
-    const oy=cy+(rnd()-0.5)*H*0.44*p.density;
-    const spin=rnd()*TAU;
-    const outline=rnd()<0.45;
-    const steps=520;
-    mctx.beginPath();
-    for(let i=0;i<=steps;i++){
-      const th=i/steps*TAU;
-      const t1=Math.pow(Math.abs(Math.cos(m*th/4)/a),n2);
-      const t2=Math.pow(Math.abs(Math.sin(m*th/4)/b),n3);
-      const r=Math.pow(t1+t2,-1/n1);
-      if(!isFinite(r)) continue;
-      const rr=clamp(r,0,6)*R;
-      const x=ox+Math.cos(th+spin)*rr, y=oy+Math.sin(th+spin)*rr;
-      if(i===0) mctx.moveTo(x,y); else mctx.lineTo(x,y);
-    }
-    mctx.closePath();
-    if(outline){ mctx.lineWidth=1+p.scale*4; mctx.stroke(); }
-    else mctx.fill('evenodd');
+const shell = createShell({
+  id: 'overprint', stage, canvas: cv, statusEl: $('statLine'), exportsEl: $('exports'),
+  exports: ['png2', 'png4', 'svg'], exportLabels: { png2: '▣ Print ×2', png4: '▣ Print ×4' }, extraExports: [['▤ Plates', savePlates, 'every separation, black on white, labelled']],
+  idle: 'press ready_', onResize: () => { layout(); schedule(); },
+  png: s => printTo(Math.min(s, Math.sqrt(16e6 / (PW * PH))), pullSeed), svg: toSVG,   // ×2 = 2000 px wide, ×4 up to a 16 MP budget
+  keys: {
+    ' ': () => pull(), p: () => setView(view === 'print' ? 'proof' : 'print'), n: () => $('compose').click(), d: () => $('dup').click(), z: () => $('undo').click(),
+    Delete: () => $('del').click(), Backspace: () => $('del').click(),
+    ArrowLeft: e => nudge(-1, 0, e), ArrowRight: e => nudge(1, 0, e), ArrowUp: e => nudge(0, -1, e), ArrowDown: e => nudge(0, 1, e),
+    m: e => studio.mutate(e.shiftKey ? .85 : .3), M: () => studio.mutate(.85), b: () => studio.breed(), v: () => studio.toggleEvolve(),
+    ',': () => studio.back(), '.': () => studio.forward(), e: () => shell.actions.png2(),
+  },
+});
+let nudgeSave = 0;
+function nudge(dx, dy, e) { const b = blocks[sel]; if (!b) return; const k = e.shiftKey ? 10 : 2; b.x += dx * k; b.y += dy * k; schedule(); clearTimeout(nudgeSave); nudgeSave = setTimeout(() => studio.save(), 400); }
+function inkRows() {
+  const box = $('inkRows'); box.innerHTML = '';
+  for (let p = 0; p < 4; p++) {
+    const key = 'ink' + (p + 1), sw = el('i', { style: `display:inline-block;width:10px;height:10px;margin-right:6px;background:${inkOf(p)}` });
+    const select = el('select', { id: 'sel-' + key, 'aria-label': 'Plate ' + (p + 1) + ' ink' }, ...Object.keys(INKS).map(k => el('option', { value: k, text: k })));
+    select.value = state[key];
+    select.addEventListener('change', () => { state[key] = select.value; inkRows(); paintInspector(); schedule(); studio.save(); });
+    box.append(el('div', { class: 'ink-row' }, el('label', { for: 'sel-' + key }, sw, 'Plate ' + (p + 1)), select));
   }
 }
+const controls = createControls(state, spec, (k, phase) => {
+  if (k === 'aspect') { const old = PH; layout(); if (old !== PH) { blocks.forEach(b => { b.y = Math.round(b.y * PH / old); }); paintInspector(); } }
+  if (phase === 'commit') { schedule(); studio.save(); } else { interacting = true; draw(); interacting = false; clearTimeout(printTimer); printTimer = setTimeout(() => schedule(), 120); }
+});
+controls.mount($('g-inks'), ['paper', 'aspect']);
+controls.mount($('g-press'), ['screen', 'lpi', 'misreg', 'density', 'grain', 'paperTex', 'marks']);
 
-/* — sortfield: pixel-sorting. Rows are cut into runs wherever a noise
-     mask crosses threshold, and each run is re-ordered by luminance,
-     which is exactly the datamosh smear in the reference grid. */
-function engSortField(mctx,W,H,rnd,p){
-  const SW=W>>1, SH=H>>1;
-  const noise=makeNoise(rnd);
-  const f=1.2+p.scale*5;
-  const src=new Float32Array(SW*SH);
-  for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){
-    src[y*SW+x]=noise.fbm(x/SW*f,y/SH*f,2+Math.round(p.complexity*4),0.55)*0.5+0.5;
-  }
-  const thr=0.30+ (1-p.density)*0.26;   // stays under the fbm ceiling so density 0 still inks
-  const img=mctx.createImageData(W,H);
-  const d=img.data;
-  const bucket=[];
-  for(let y=0;y<SH;y++){
-    let x=0;
-    while(x<SW){
-      if(src[y*SW+x]<thr){ x++; continue; }
-      let end=x;
-      while(end<SW&&src[y*SW+end]>=thr) end++;
-      bucket.length=0;
-      for(let i=x;i<end;i++) bucket.push(src[y*SW+i]);
-      bucket.sort((a,b)=>a-b);
-      for(let i=x;i<end;i++){
-        const v=bucket[i-x];
-        const alpha=clamp((v-thr)/(1-thr),0,1);
-        const a8=(Math.pow(alpha,0.6)*255)|0;
-        for(let sy=0;sy<2;sy++)for(let sx=0;sx<2;sx++){
-          const px=(( (y*2+sy)*W + (i*2+sx) )*4);
-          d[px]=d[px+1]=d[px+2]=0;
-          d[px+3]=a8;
-        }
-      }
-      x=end;
-    }
-  }
-  mctx.putImageData(img,0,0);
-}
-
-/* — weave: adjacency-constrained tile collapse. Every tile carries
-     four edge connectors and may only sit beside tiles whose facing
-     connector matches, so the sheet resolves into continuous circuitry
-     rather than noise. A deliberately small WFC. */
-function engWeave(mctx,W,H,rnd,p){
-  const G=5+Math.round(p.density*22);
-  const cw=W/G, ch=H/G;
-  /* connectors: [N,E,S,W] as 0|1 */
-  const TILES=[
-    {c:[0,0,0,0], draw:(g,s)=>{ if(rnd()<0.5){g.fillRect(s*0.34,s*0.34,s*0.32,s*0.32);} }},
-    {c:[1,1,0,0], draw:(g,s)=>{ g.beginPath(); g.moveTo(s/2,0); g.quadraticCurveTo(s/2,s/2,s,s/2); g.stroke(); }},
-    {c:[0,1,1,0], draw:(g,s)=>{ g.beginPath(); g.moveTo(s,s/2); g.quadraticCurveTo(s/2,s/2,s/2,s); g.stroke(); }},
-    {c:[0,0,1,1], draw:(g,s)=>{ g.beginPath(); g.moveTo(s/2,s); g.quadraticCurveTo(s/2,s/2,0,s/2); g.stroke(); }},
-    {c:[1,0,0,1], draw:(g,s)=>{ g.beginPath(); g.moveTo(0,s/2); g.quadraticCurveTo(s/2,s/2,s/2,0); g.stroke(); }},
-    {c:[1,0,1,0], draw:(g,s)=>{ g.beginPath(); g.moveTo(s/2,0); g.lineTo(s/2,s); g.stroke(); }},
-    {c:[0,1,0,1], draw:(g,s)=>{ g.beginPath(); g.moveTo(0,s/2); g.lineTo(s,s/2); g.stroke(); }},
-    {c:[1,1,1,1], draw:(g,s)=>{ g.beginPath(); g.moveTo(s/2,0); g.lineTo(s/2,s); g.moveTo(0,s/2); g.lineTo(s,s/2); g.stroke();
-                                g.beginPath(); g.arc(s/2,s/2,s*0.17,0,TAU); g.stroke(); }},
-    {c:[1,0,1,1], draw:(g,s)=>{ g.beginPath(); g.moveTo(s/2,0); g.lineTo(s/2,s); g.moveTo(0,s/2); g.lineTo(s/2,s/2); g.stroke();
-                                g.fillRect(s/2-s*0.09,s/2-s*0.09,s*0.18,s*0.18); }},
-    {c:[0,1,1,1], draw:(g,s)=>{ g.beginPath(); g.moveTo(0,s/2); g.lineTo(s,s/2); g.moveTo(s/2,s/2); g.lineTo(s/2,s); g.stroke(); }},
-    {c:[1,1,0,1], draw:(g,s)=>{ g.beginPath(); g.moveTo(0,s/2); g.lineTo(s,s/2); g.moveTo(s/2,0); g.lineTo(s/2,s/2); g.stroke(); }},
-    {c:[1,1,1,0], draw:(g,s)=>{ g.beginPath(); g.moveTo(s/2,0); g.lineTo(s/2,s); g.moveTo(s/2,s/2); g.lineTo(s,s/2); g.stroke();
-                                g.beginPath(); g.arc(s*0.78,s/2,s*0.1,0,TAU); g.fill(); }},
-  ];
-  const chosen=new Array(G*G).fill(null);
-  for(let y=0;y<G;y++)for(let x=0;x<G;x++){
-    const up   = y>0 ? chosen[(y-1)*G+x] : null;
-    const left = x>0 ? chosen[y*G+x-1]   : null;
-    const options=TILES.filter(t=>
-      (up===null   || t.c[0]===up.c[2]) &&
-      (left===null || t.c[3]===left.c[1]) &&
-      (y<G-1       || true) && (x<G-1 || true)
-    );
-    const pool=options.length?options:TILES;
-    chosen[y*G+x]=pool[(rnd()*pool.length)|0];
-  }
-  mctx.strokeStyle='#000'; mctx.fillStyle='#000';
-  mctx.lineWidth=Math.max(1.2,cw*(0.06+p.scale*0.16));
-  mctx.lineCap='round';
-  for(let y=0;y<G;y++)for(let x=0;x<G;x++){
-    mctx.save();
-    mctx.translate(x*cw,y*ch);
-    mctx.scale(cw/100,ch/100);
-    chosen[y*G+x].draw(mctx,100);
-    mctx.restore();
-  }
-}
-
-/* — typering: concentric rings of set type, letter by letter around
-     each arc. The BROADCAST poster, generatively. */
-function engTypering(mctx,W,H,rnd,p){
-  const WORDS=['OVERPRINT','TRANSMISSION','SIGNAL LOST','NO CARRIER','PLATE','IMPRESSION',
-               'DIGIDELIC','FREQUENCY','REGISTER','OFFSET','A1.2','X.06','0x4F3A','NIGHT GARDEN',
-               'PRESS RUN','SPOT COLOUR','HALFTONE','MOIRÉ','SEPARATION','STOCK'];
-  const cx=W/2, cy=H/2;
-  const rings=2+Math.round(p.density*9);
-  const maxR=Math.min(W,H)*(0.2+p.scale*0.32);
-  mctx.fillStyle='#000';
-  mctx.textBaseline='middle';
-  for(let r=0;r<rings;r++){
-    const t=(r+1)/rings;
-    const radius=maxR*t;
-    const size=Math.max(7,(maxR*0.16)*(1-t*0.55)*(0.6+p.complexity*1.1));
-    mctx.font='700 '+size.toFixed(1)+'px "Space Grotesk", system-ui, sans-serif';
-    let text='';
-    const target=Math.max(8,Math.round(TAU*radius/(size*0.62)));
-    while(text.length<target) text+=WORDS[(rnd()*WORDS.length)|0]+'  ·  ';
-    text=text.slice(0,target);
-    const dir=rnd()<0.5?1:-1;
-    let ang=rnd()*TAU;
-    for(const ch of text){
-      const w=mctx.measureText(ch).width;
-      const step=(w/radius)*dir;
-      mctx.save();
-      mctx.translate(cx+Math.cos(ang)*radius, cy+Math.sin(ang)*radius);
-      mctx.rotate(ang+(dir>0?Math.PI/2:-Math.PI/2));
-      mctx.fillText(ch,-w/2,0);
-      mctx.restore();
-      ang+=step;
-    }
-    if(rnd()<0.5){
-      mctx.strokeStyle='#000';
-      mctx.lineWidth=Math.max(0.8,size*0.05);
-      mctx.beginPath();
-      mctx.arc(cx,cy,radius+size*0.75,0,TAU);
-      mctx.stroke();
-    }
-  }
-}
-
-const ENGINES={
-  physarum:engPhysarum, quasicrystal:engQuasicrystal, dla:engDLA, contour:engContour,
-  superformula:engSuper, sortfield:engSortField, weave:engWeave, typering:engTypering,
-};
-const ENGINE_LABEL={
-  physarum:'physarum', quasicrystal:'quasicrystal', dla:'aggregation', contour:'contour',
-  superformula:'superformula', sortfield:'pixel sort', weave:'tile collapse', typering:'type ring',
-};
-
-/* ═══════════════════ PLATE BAKING ═══════════════════ */
-const canvas=document.getElementById('art');
-const ctx=canvas.getContext('2d');
-let plates=[];          // {engine, cv, data, ink, jitter:[dx,dy], sub}
-let bakeMs=0, pressMs=0;
-
-function plateSize(fmt){
-  const H=artHeight(fmt);
-  const W=560;
-  return [W,Math.round(W*H/ART_W)];
-}
-
-function bakePlates(p,only){
-  const t0=performance.now();
-  const [PW,PH]=plateSize(p.format);
-  const pool=POOLS[p.pool]||POOLS.auto;
-  const base=mulberry32(state.seed);
-  const picks=[];
-  for(let i=0;i<p.plates;i++) picks.push(pool[(base()*pool.length)|0]);
-  if(plates.length!==p.plates) only=undefined;
-  for(let i=0;i<p.plates;i++){
-    if(only!==undefined&&only!==i&&plates[i]&&plates[i].w===PW&&plates[i].h===PH){ continue; }
-    const sub=(only===i&&plates[i])?((plates[i].sub+1)>>>0):0;
-    const rnd=mulberry32((state.seed^Math.imul(i+1,0x9E3779B1)^Math.imul(sub+1,0x85EBCA6B))>>>0);
-    const engine=(only===i&&plates[i])?pool[(rnd()*pool.length)|0]:picks[i];
-    const cv=document.createElement('canvas');
-    cv.width=PW; cv.height=PH;
-    const mctx=cv.getContext('2d',{willReadFrequently:true});
-    mctx.clearRect(0,0,PW,PH);
-    ENGINES[engine](mctx,PW,PH,rnd,p);
-    plates[i]={
-      engine, cv, w:PW, h:PH, sub,
-      data:mctx.getImageData(0,0,PW,PH).data,
-      jitter:[(rnd()-0.5)*2,(rnd()-0.5)*2],
-      angleJit:(rnd()-0.5)*8,
-    };
-  }
-  plates.length=p.plates;
-  bakeMs=performance.now()-t0;
-  renderPlateList();
-}
-
-/* ═══════════════════ THE PRESS ═══════════════════
-   Coverage is re-screened as a rotated halftone lattice per ink, at
-   that ink's own screen angle, with a misregistration offset. Dots are
-   drawn vectorially at output resolution, so exports stay crisp even
-   though the plate raster itself is modest. */
-function screenPlate(g,plate,W,H,inkDef,p,scale){
-  const {data,w:PW,h:PH,jitter,angleJit}=plate;
-  const cell=Math.max(2.2,(W/p.freq));
-  const ang=(inkDef.angle+angleJit*p.misreg)*Math.PI/180;
-  const ca=Math.cos(ang), sa=Math.sin(ang);
-  const off=p.misreg*14*scale;
-  const dx=jitter[0]*off, dy=jitter[1]*off;
-  const diag=Math.sqrt(W*W+H*H);
-  const N=Math.ceil(diag/cell/2)+2;
-  const cx=W/2, cy=H/2;
-  const sx=PW/W, sy=PH/H;
-  const rmax=cell*0.62;
-  g.fillStyle=inkDef.hex;
-  g.globalAlpha=p.opacity;
-  g.beginPath();
-  for(let v=-N;v<=N;v++){
-    for(let u=-N;u<=N;u++){
-      const x=cx+(u*cell)*ca-(v*cell)*sa;
-      const y=cy+(u*cell)*sa+(v*cell)*ca;
-      if(x<-cell||y<-cell||x>W+cell||y>H+cell) continue;
-      const mx=((x-dx)*sx)|0, my=((y-dy)*sy)|0;
-      if(mx<0||my<0||mx>=PW||my>=PH) continue;
-      const a=data[(my*PW+mx)*4+3]/255;
-      if(a<0.035) continue;
-      const r=rmax*Math.sqrt(a);
-      if(r<0.28) continue;
-      g.moveTo(x+r,y);
-      g.arc(x,y,r,0,TAU);
-    }
-  }
-  g.fill();
-  g.globalAlpha=1;
-}
-
-function drawGrain(g,W,H,p,rnd){
-  if(p.grain<=0.01) return;
-  const cells=Math.round(120+p.grain*220);
-  const step=W/cells;
-  g.save();
-  g.globalAlpha=p.grain*0.16;
-  g.fillStyle='#000';
-  for(let y=0;y<H;y+=step){
-    for(let x=0;x<W;x+=step){
-      if(rnd()<0.5) continue;
-      g.fillRect(x,y,step*0.9,step*0.9);
-    }
-  }
-  g.restore();
-}
-
-function drawMarks(g,W,H,p,set){
-  const m=Math.max(18,p.margin*0.62);
-  g.save();
-  g.strokeStyle=set.dark?'rgba(255,255,255,.5)':'rgba(0,0,0,.62)';
-  g.fillStyle=g.strokeStyle;
-  g.lineWidth=1.1;
-  const cross=(x,y)=>{
-    const s=9;
-    g.beginPath();
-    g.moveTo(x-s,y); g.lineTo(x+s,y);
-    g.moveTo(x,y-s); g.lineTo(x,y+s);
-    g.stroke();
-    g.beginPath(); g.arc(x,y,4.2,0,TAU); g.stroke();
-  };
-  cross(m,m); cross(W-m,m); cross(m,H-m); cross(W-m,H-m);
-  /* colour bar along the foot — one chip per plate, print-shop style */
-  const chip=Math.min(26,(W-m*2)/12);
-  let bx=m;
-  plates.forEach((pl,i)=>{
-    g.globalAlpha=0.92;
-    g.fillStyle=set.inks[i%set.inks.length].hex;
-    g.fillRect(bx,H-m-chip,chip,chip);
-    bx+=chip+4;
-  });
-  g.globalAlpha=1;
-  g.fillStyle=set.dark?'rgba(255,255,255,.55)':'rgba(0,0,0,.55)';
-  g.font='500 11px "Geist Mono", ui-monospace, monospace';
-  g.textBaseline='alphabetic';
-  const tag=plates.map(pl=>ENGINE_LABEL[pl.engine]).join(' · ');
-  g.fillText(tag,bx+6,H-m-chip*0.28);
-  g.fillText('0x'+state.seed.toString(16).padStart(8,'0'),m,m-10);
-  g.restore();
-}
-
-function press(g,W,H,p){
-  const t0=performance.now();
-  const set=INKS[p.ink];
-  const rnd=mulberry32((state.seed^0xC0FFEE)>>>0);
-  g.save();
-  g.fillStyle=set.paper;
-  g.fillRect(0,0,W,H);
-  const m=p.margin*(W/ART_W);
-  g.save();
-  g.beginPath();
-  g.rect(m,m,W-m*2,H-m*2);
-  g.clip();
-  g.globalCompositeOperation=set.blend;
-  const scale=W/ART_W;
-  plates.forEach((plate,i)=>{
-    screenPlate(g,plate,W,H,set.inks[i%set.inks.length],p,scale);
-  });
-  g.restore();
-  drawGrain(g,W,H,p,rnd);
-  if(p.marks) drawMarks(g,W,H,p,set);
-  g.restore();
-  pressMs=performance.now()-t0;
-  document.getElementById('statBake').textContent=bakeMs.toFixed(0)+'ms';
-  document.getElementById('statPress').textContent=pressMs.toFixed(0)+'ms';
-  document.getElementById('statPlates').textContent=plates.length;
-  document.getElementById('headPlates').textContent=plates.length+'C';
-  document.getElementById('cornerEngines').textContent=plates.map(pl=>ENGINE_LABEL[pl.engine]).join(' / ');
-}
-
-/* the render entry point the export/share helpers share */
-function render(g,W,H,p){ press(g,W,H,p); }
-
-/* ═══════════════════ CANVAS FIT + DRAW ═══════════════════ */
-function fitCanvas(){
-  const H=artHeight(state.format);
-  const stage=document.querySelector('.stage');
-  const availW=stage.clientWidth-80, availH=stage.clientHeight-80;
-  const scale=Math.min(availW/ART_W,availH/H,1);
-  canvas.style.width=(ART_W*scale)+'px';
-  canvas.style.height=(H*scale)+'px';
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const bw=Math.round(ART_W*scale*dpr), bh=Math.round(H*scale*dpr);
-  if(canvas.width!==bw||canvas.height!==bh){ canvas.width=bw; canvas.height=bh; }
-}
-let rafPending=false;
-function draw(){
-  rafPending=false;
-  const p=params();
-  fitCanvas();
-  const H=artHeight(p.format);
-  ctx.setTransform(canvas.width/ART_W,0,0,canvas.height/H,0,0);
-  press(ctx,ART_W,H,p);
-  updateSeedDisplay();
-}
-function requestDraw(){ if(!rafPending){ rafPending=true; requestAnimationFrame(draw); } }
-function rebake(only){ bakePlates(params(),only); requestDraw(); }
-/* Baking a physarum or DLA plate is hundreds of ms, so a structural
-   slider drag has to coalesce instead of baking on every input tick. */
-let bakeTimer=null;
-function scheduleRebake(){
-  clearTimeout(bakeTimer);
-  bakeTimer=setTimeout(()=>{ bakeTimer=null; rebake(); },150);
-}
-
-function renderPlateList(){
-  const list=document.getElementById('plateList');
-  const set=INKS[state.ink];
-  list.innerHTML='';
-  plates.forEach((pl,i)=>{
-    const row=document.createElement('div');
-    row.className='plate-chip';
-    row.title='re-roll this plate';
-    row.innerHTML='<span class="swatch" style="background:'+set.inks[i%set.inks.length].hex+'"></span>'+
-                  '<span class="eng">'+ENGINE_LABEL[pl.engine]+'</span>'+
-                  '<span class="re">⟳</span>';
-    row.addEventListener('click',()=>{ rebake(i); pushHistory(); });
-    list.appendChild(row);
-  });
-}
-
-/* ═══════════════════ EXPORT ═══════════════════ */
-function exportPNG(){
-  const p=params();
-  const H=artHeight(p.format);
-  const off=document.createElement('canvas');
-  off.width=ART_W*2; off.height=H*2;
-  const octx=off.getContext('2d');
-  octx.setTransform(2,0,0,2,0,0);
-  press(octx,ART_W,H,p);
-  off.toBlob(blob=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='digidelic-overprint-'+state.seed.toString(16).padStart(8,'0')+'.png';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  },'image/png');
-}
-
-/* ═══════════════════ PERMALINK + UNDO/REDO ═══════════════════ */
-function serializeState(){
-  const vals={};
-  sliders.forEach(id=>{ vals[id]=document.getElementById(id).value; });
-  return {seed:state.seed,ink:state.ink,format:state.format,pool:state.pool,marks:state.marks,vals};
-}
-function applyState(s){
-  state.seed=s.seed; state.ink=s.ink; state.format=s.format; state.pool=s.pool; state.marks=!!s.marks;
-  sliders.forEach(id=>{
-    if(s.vals[id]===undefined) return;
-    const el=document.getElementById(id);
-    el.value=s.vals[id]; syncSlider(el);
-  });
-  document.querySelectorAll('#segInk button').forEach(b=>b.classList.toggle('is-active',b.dataset.ink===state.ink));
-  document.querySelectorAll('#segFormat button').forEach(b=>b.classList.toggle('is-active',b.dataset.fmt===state.format));
-  document.querySelectorAll('#segPool button').forEach(b=>b.classList.toggle('is-active',b.dataset.pool===state.pool));
-  document.querySelectorAll('#segMarks button').forEach(b=>b.classList.toggle('is-active',b.dataset.marks===(state.marks?'on':'off')));
-  rebake();
-}
-function encodeState(s){
-  const json=JSON.stringify(s||serializeState());
-  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-}
-function decodeState(str){
-  try{
-    const b64=str.replace(/-/g,'+').replace(/_/g,'/');
-    return JSON.parse(decodeURIComponent(escape(atob(b64))));
-  }catch{ return null; }
-}
-function flashStatus(msg){
-  const el=document.querySelector('footer .fill');
-  if(!el) return;
-  const prev=el.textContent;
-  el.textContent=msg;
-  clearTimeout(flashStatus._t);
-  flashStatus._t=setTimeout(()=>{ el.textContent=prev; },1600);
-}
-function copyPermalink(){
-  history.replaceState(null,'','#'+encodeState());
-  (navigator.clipboard?.writeText(location.href)||Promise.reject()).then(
-    ()=>flashStatus('link copied_'),
-    ()=>flashStatus('press ctrl+c to copy_')
-  );
-}
-let hist=[], histIdx=-1, histSuppress=false;
-function pushHistory(){
-  if(histSuppress) return;
-  const snap=encodeState();
-  if(hist[histIdx]===snap) return;
-  hist=hist.slice(0,histIdx+1);
-  hist.push(snap);
-  if(hist.length>50) hist.shift();
-  histIdx=hist.length-1;
-}
-function undo(){
-  if(histIdx<=0) return;
-  histIdx--; histSuppress=true;
-  applyState(decodeState(hist[histIdx]));
-  histSuppress=false;
-}
-function redo(){
-  if(histIdx>=hist.length-1) return;
-  histIdx++; histSuppress=true;
-  applyState(decodeState(hist[histIdx]));
-  histSuppress=false;
-}
-async function shareArt(){
-  const p=params();
-  const H=artHeight(p.format);
-  const off=document.createElement('canvas');
-  off.width=ART_W*2; off.height=H*2;
-  const octx=off.getContext('2d');
-  octx.setTransform(2,0,0,2,0,0);
-  press(octx,ART_W,H,p);
-  off.toBlob(async blob=>{
-    if(!blob) return;
-    const file=new File([blob],'digidelic-overprint-'+state.seed.toString(16).padStart(8,'0')+'.png',{type:'image/png'});
-    try{
-      if(navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file],title:'digidelic — overprint'});
-    }catch{ /* user cancelled or unsupported */ }
-  },'image/png');
-}
-
-/* ═══════════════════ WIRING ═══════════════════ */
-const STRUCTURAL=new Set(['plates','density','complexity','scale','growth']);
-function syncSlider(el){
-  const min=parseFloat(el.min), max=parseFloat(el.max), v=parseFloat(el.value);
-  el.style.setProperty('--p',((v-min)/(max-min)*100)+'%');
-  const out=document.querySelector('.val[data-val="'+el.id+'"]');
-  if(!out) return;
-  if(['density','complexity','scale','misreg','opacity','grain'].includes(el.id)) out.textContent=v+'%';
-  else if(el.id==='freq') out.textContent=v+'lpi';
-  else if(el.id==='margin') out.textContent=v+'px';
-  else if(el.id==='growth') out.textContent=v+' it';
-  else out.textContent=v;
-}
-sliders.forEach(id=>{
-  const el=document.getElementById(id);
-  el.addEventListener('input',()=>{
-    syncSlider(el);
-    if(STRUCTURAL.has(id)) scheduleRebake(); else requestDraw();
-  });
-  el.addEventListener('change',pushHistory);
-  syncSlider(el);
+const B = (kind, o) => newBlock(kind, o);
+const PRESETS = [
+  { name:'Gig poster', params:{ ink1:'Fluo pink', ink2:'Blue', ink3:'Yellow', paper:'cream', aspect:'a', screen:'dots', lpi:7, misreg:7 },
+    content:() => ({ blocks:[ B('ellipse', { x:520, y:560, w:720, h:720, plate:2 }), B('stripes', { x:500, y:1010, w:1000, h:330, plate:1, p1:9 }), B('text', { text:'NIGHT\nSIGNAL', font:'heavy', x:500, y:520, w:860, h:520, plate:0 }), B('text', { text:'DOORS 9PM · WAREHOUSE 4 · ALL AGES', font:'mono', x:500, y:1300, w:760, h:34, plate:1 }) ] }) },
+  { name:'Swiss grid', params:{ ink1:'Bright red', ink2:'Black', paper:'white', aspect:'a', screen:'solid', misreg:3, grain:.12 },
+    content:() => ({ blocks:[ B('rect', { x:330, y:420, w:500, h:660, plate:0 }), B('rect', { x:700, y:900, w:420, h:420, plate:1, tint:.85 }), B('ellipse', { x:330, y:420, w:360, h:360, plate:1 }), B('text', { text:'FORM\nFOLLOWS\nINK', font:'display', x:690, y:300, w:420, h:420, plate:1 }), B('text', { text:'VOL. 02 — LIMITED RUN OF 120', font:'mono', x:330, y:1320, w:500, h:28, plate:1 }) ] }) },
+  { name:'Bauhaus', params:{ ink1:'Yellow', ink2:'Blue', ink3:'Bright red', paper:'cream', aspect:'square', screen:'dots', lpi:6, misreg:8 },
+    content:() => ({ blocks:[ B('ellipse', { x:320, y:330, w:520, h:520, plate:1 }), B('tri', { x:650, y:600, w:600, h:560, plate:2 }), B('rect', { x:640, y:280, w:420, h:420, plate:0 }), B('half', { x:300, y:800, w:460, h:230, plate:0, rot:180 }), B('text', { text:'FORM', font:'heavy', x:500, y:930, w:700, h:90, plate:1 }) ] }) },
+  { name:'Halftone sun', params:{ ink1:'Orange', ink2:'Federal blue', ink3:'Sunflower', paper:'newsprint', aspect:'45', screen:'dots', lpi:11, misreg:5, grain:.3 },
+    content:() => ({ blocks:[ B('grad', { x:500, y:470, w:1000, h:940, plate:1, p1:90 }), B('ellipse', { x:540, y:600, w:560, h:560, plate:2, tint:.55 }), B('ellipse', { x:500, y:560, w:560, h:560, plate:0 }), B('stripes', { x:500, y:1050, w:1000, h:300, plate:1, p1:6 }), B('text', { text:'LOW TIDE', font:'serif', x:500, y:170, w:780, h:150, plate:0 }) ] }) },
+  { name:'Zine cover', params:{ ink1:'Green', ink2:'Fluo pink', ink3:'Black', paper:'white', aspect:'a', screen:'lines', lpi:5, misreg:10, grain:.35 },
+    content:() => ({ blocks:[ B('dots', { x:500, y:700, w:900, h:1200, plate:0, p1:10, tint:.8 }), B('text', { text:'ZINE', font:'heavy', x:470, y:600, w:900, h:560, plate:1, rot:-8 }), B('star', { x:760, y:1060, w:380, h:380, plate:2, p1:9 }), B('text', { text:'ISSUE 07', font:'mono', x:260, y:1240, w:360, h:60, plate:2 }) ] }) },
+  { name:'Stack', params:{ ink1:'Blue', ink2:'Fluo pink', ink3:'Yellow', paper:'grey', aspect:'a', screen:'grain', misreg:12, grain:.2 },
+    content:() => ({ blocks:[0, 1, 2, 3, 4, 5].map(k => B('text', { text:'OVERPRINT', font:'heavy', x:500 + (k % 2 ? 12 : -12), y:220 + k * 190, w:880, h:170, plate:k % 3 })) }) },
+  { name:'Moiré', params:{ ink1:'Purple', ink2:'Aqua', paper:'white', aspect:'square', screen:'solid', misreg:4 },
+    content:() => ({ blocks:[ B('ring', { x:440, y:500, w:760, h:760, plate:0, p1:.08 }), B('stripes', { x:500, y:500, w:900, h:900, plate:0, p1:18, rot:12 }), B('stripes', { x:520, y:520, w:900, h:900, plate:1, p1:18, rot:-6 }), B('text', { text:'MOIRÉ', font:'thin', x:500, y:920, w:500, h:90, plate:1 }) ] }) },
+];
+PRESETS.forEach(p => { p.note = p.name; });
+const studio = createStudio({
+  id: 'overprint', spec, state, presets: PRESETS.map(p => ({ name: p.name, params: p.params })), defaults: DEFAULTS, canvas: cv, status: shell.status, tween: false, thumbDelay: 700,
+  presetContent: p => { const def = PRESETS.find(x => x.name === p.name); if (def.params.aspect) { state.aspect = def.params.aspect; layout(); } return def.content(); },
+  groups: [['inks', 'Inks'], ['press', 'Press']], contentLabel: 'Layout',
+  content: { get: () => ({ blocks }), set: c => { blocks = JSON.parse(JSON.stringify(c.blocks || [])); uid = Math.max(uid, ...blocks.map(b => b.id + 1), 1); select(-1); }, mutate: mutateBlocks, breed: breedBlocks },
+  apply: () => { controls.refresh(); inkRows(); layout(); paintInspector(); schedule(); },
+  el: { presets: $('presets'), evolve: $('evolve'), trail: $('trail'), library: $('library') },
 });
 
-function wireSeg(segId,attr,onPick){
-  const seg=document.getElementById(segId);
-  seg.addEventListener('click',e=>{
-    const btn=e.target.closest('button'); if(!btn) return;
-    seg.querySelectorAll('button').forEach(b=>b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    onPick(btn.dataset[attr]);
-    pushHistory();
-  });
-}
-wireSeg('segPool','pool',v=>{ state.pool=v; rebake(); });
-wireSeg('segInk','ink',v=>{ state.ink=v; canvas.style.background=INKS[v].paper; renderPlateList(); requestDraw(); });
-wireSeg('segFormat','fmt',v=>{ state.format=v; rebake(); });
-wireSeg('segMarks','marks',v=>{ state.marks=v==='on'; requestDraw(); });
+$('code').addEventListener('focus', () => { $('code').value = studio.code(); });
+$('copy').onclick = async () => { $('code').value = studio.code(); try { await navigator.clipboard.writeText($('code').value); $('msg').textContent = 'copied_'; } catch { $('code').select(); $('msg').textContent = 'select and copy_'; } };
+$('apply').onclick = () => { if (studio.applyCode($('code').value)) $('msg').textContent = 'applied_'; };
 
-function updateSeedDisplay(){
-  const hex='0x'+state.seed.toString(16).padStart(8,'0').toUpperCase();
-  document.getElementById('seedHex').textContent=hex;
-  document.getElementById('cornerSeed').textContent='seed '+hex.toLowerCase();
-}
-function newSeed(){
-  state.seed=(Math.random()*0xffffffff)>>>0;
-  rebake();
-  updateSeedDisplay();
-  pushHistory();
-}
+function setView(v) { view = v; stage.querySelectorAll('.view-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v))); $('viewBtn').textContent = v === 'print' ? 'Proof' : 'Print'; schedule(); }
+stage.querySelectorAll('.view-seg button').forEach(b => b.onclick = () => setView(b.dataset.view));
+$('viewBtn').onclick = () => setView(view === 'print' ? 'proof' : 'print');
+function pull() { pullSeed++; schedule(); shell.status('pulled print #' + pullSeed + '_'); }
+$('pull').onclick = pull;
+$('full').onclick = () => shell.full();
 
-/* click the sheet to re-roll whichever plate is inked nearest the point */
-canvas.addEventListener('pointerdown',ev=>{
-  if(!plates.length) return;
-  const rect=canvas.getBoundingClientRect();
-  const H=artHeight(state.format);
-  const x=(ev.clientX-rect.left)/rect.width*ART_W;
-  const y=(ev.clientY-rect.top)/rect.height*H;
-  let best=0, bestA=-1;
-  plates.forEach((pl,i)=>{
-    const mx=((x/ART_W)*pl.w)|0, my=((y/H)*pl.h)|0;
-    if(mx<0||my<0||mx>=pl.w||my>=pl.h) return;
-    const a=pl.data[(my*pl.w+mx)*4+3];
-    if(a>bestA){ bestA=a; best=i; }
-  });
-  rebake(best);
-  pushHistory();
-  flashStatus('plate '+(best+1)+' re-rolled · '+ENGINE_LABEL[plates[best].engine]+'_');
-});
-
-document.getElementById('btnRandom').addEventListener('click',newSeed);
-document.getElementById('btnRegen').addEventListener('click',newSeed);
-
-const btnMis = document.getElementById('btnMisregPulse');
-if(btnMis){
-  btnMis.addEventListener('click', ()=>{
-    const inputMis = document.getElementById('misreg');
-    if(inputMis){
-      inputMis.value = Math.min(100, Math.floor(Math.random() * 80 + 20));
-      inputMis.dispatchEvent(new Event('input'));
-    }
-    requestDraw();
-    if(window.DigiSynth){
-      window.DigiSynth.glitch();
-      window.DigiSynth.click(320);
-    }
-    flashStatus('misregistration matrix re-aligned_');
-  });
-}
-
-document.getElementById('btnExport').addEventListener('click',exportPNG);
-document.getElementById('seedReadout').addEventListener('click',copyPermalink);
-if(navigator.share) document.getElementById('btnShare').hidden=false;
-document.getElementById('btnShare').addEventListener('click',shareArt);
-window.addEventListener('resize',requestDraw);
-window.addEventListener('keydown',e=>{
-  if(e.target.closest('input')) return;
-  if(e.key===' ' && !e.target.closest('button')){ e.preventDefault(); newSeed(); }
-  if(e.key==='e') exportPNG();
-  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='z'){ e.preventDefault(); e.shiftKey?redo():undo(); }
-  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='y'){ e.preventDefault(); redo(); }
-});
-
-/* boot */
-{
-  const fromLink=location.hash?decodeState(location.hash.slice(1)):null;
-  if(fromLink) applyState(fromLink);
-  else{
-    canvas.style.background=INKS[state.ink].paper;
-    rebake();
-  }
-  updateSeedDisplay();
-}
-pushHistory();
+new ResizeObserver(() => { layout(); schedule(); }).observe(stage);
+layout(); inkRows();
+if (!studio.loadLast()) studio.loadPreset(0);
+setView('print'); select(-1);
+document.fonts && document.fonts.ready.then(() => schedule());
+document.fonts && document.fonts.load("700 40px 'Space Grotesk'").then(() => schedule());
 </script>
-  <script src="/tools/shared/digi-shell.js"></script>
-  <script src="/nav-node.js" defer></script>
+<script src="/nav-node.js" defer></script>
 </body>
 </html>

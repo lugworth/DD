@@ -121,23 +121,23 @@ No icon library. Unicode geometry only: `▶ ◀ ■ □ ◈ ▣ × + ✕ ▓ �
 
 ## Tools
 
-Fourteen generative instruments under `tools/<slug>/`, indexed at [tools/index.html](tools/index.html) (the site root). Each is a single HTML file with a README, links `tokens.css`, shares the shell in `tools/shared/` (`digi-shell.css/js` — HUD, tool switcher, export, undo/redo, permalinks, focus ring; `rack.css` — the common rack layout every tool used to copy), and is baked into a self-contained file in `dist/` by `npm run build`. Tool chrome takes its accent from `--accent` (lime by default, cobalt on four tools); each tool's artwork keeps its own signature palette.
+Fourteen generative instruments under `tools/<slug>/`, indexed at [tools/index.html](tools/index.html) (the site root). Each is a single HTML file with a README, links `tokens.css`, shares the shell in `tools/shared/` (`digi-shell.css/js` — HUD, tool switcher, export, undo/redo, permalinks, focus ring; `rack.css` — the common rack layout every tool used to copy; `studio.css` + `studio.js` — the studio kit behind Overprint, Circuit Matrix, Signal Scope, Colony Display and Glyph Foundry: declarative controls, presets, mutate/breed/auto-evolve, variant trail, saved library, settings codes, crisp PNG/SVG/GIF/MP4 export), and is baked into a self-contained file in `dist/` by `npm run build`. Tool chrome takes its accent from `--accent` (lime by default, cobalt on four tools); each tool's artwork keeps its own signature palette.
 
 | Tool | What it does |
 | --- | --- |
 | Patchwork Generator | Recursive patch grid — stripes, checkers, arcs and dots, reshuffled from a seed |
 | Cosmogram Generator | Orbital diagram — bodies on rings, circuit combs and glyph borders |
-| Glyph Foundry | Specimen sheets of invented letterforms; exports TrueType |
+| Glyph Foundry | Skeleton type designer — draw glyph bones, dress them in nibs and effects, invent and evolve alphabets |
 | Diffusion Field (`reaction-field`) | Gray-Scott reaction–diffusion, CPU or WebGL2 |
-| Colony Display | Life colonies on a phosphor dot matrix |
-| Signal Scope | Dual-beam harmonograph — detuned Lissajous figures you can hear |
-| Circuit Matrix | Self-routing LED panel with keep-out zones and SVG export |
+| Colony Display | Slime-mould colonies — up to three species forage and fight across a field you paint |
+| Signal Scope | Draw-to-beam vector scope — your strokes spin, mirror and morph on a phosphor display |
+| Circuit Matrix | Paintable LED logic board — wire, electrons, diodes, gates and clocks (Wireworld) |
 | Pixel Echo | Chromatic echo compositor up a colour ramp |
 | Pixel Knit | Video binarised into a knit grid a texture shows through |
 | Surface Tension | Press and hold — a metaball pool pushes letters aside |
 | Culture | Differential growth — cells divide into foam and labyrinths |
 | Readout | Drop an image, get a numeric character mosaic back |
-| Overprint | Riso press — eight plate engines through misregistered halftones |
+| Overprint | Riso poster composer — type, shapes and photos on spot-ink plates, pulled as misregistered halftone prints |
 | Pixel Bloom | Living field of pixel glyphs — seeded noise, six colour modes, glitch, PNG export |
 
 `tools/diffusion-field/` is a redirect to `reaction-field`, kept for old links.
