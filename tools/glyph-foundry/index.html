@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Tools" name="Glyph Foundry" subtitle="Live generative glyph specimen sheets — asemic strokes, planetary stacks, Bauhaus primitives" viewport="1280x720" -->
+<!-- @dsCard group="Tools" name="Glyph Foundry" subtitle="Skeleton type designer — draw glyph skeletons, dress them in nibs and effects, invent alphabets and evolve them" viewport="1280x720" -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,905 +8,925 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/tools/shared/digi-shell.css">
 <link rel="stylesheet" href="/tools/shared/rack.css">
+<link rel="stylesheet" href="/tools/shared/studio.css">
 <style>
-
-/* rack UI accent for this tool (tokens.css + digi-shell.css supply the rest) */
-:root{ --accent:var(--cobalt); }
-header{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--border);background:var(--black);flex:none}
-.brand{display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid var(--border)}
-.brand .mark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
-.title-block h1{font-family:var(--font-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;line-height:1}
-.head-coords{margin-left:auto;display:flex;align-items:center;gap:20px;padding:0 20px;color:var(--white-dim);font-size:10px;letter-spacing:.18em}
-@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
-.stage{flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;padding:32px;background:var(--black-soft)}
-.frame::before,.frame::after{content:'';position:absolute;width:10px;height:10px;border:1px solid var(--accent);pointer-events:none}
-.frame::before{top:-6px;left:-6px;border-width:1px 0 0 1px}
-.frame::after{bottom:-6px;right:-6px;border-width:0 1px 1px 0}
-canvas#art{
-  display:block;background:#efe9dc;
-  transition:width 120ms var(--e-flow),height 120ms var(--e-flow),transform 120ms var(--e-flow),opacity 120ms var(--e-flow),filter 120ms var(--e-flow),background-color 160ms var(--e-flow);
-  will-change:transform;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-
-.rack{width:340px;flex:none;border-left:1px solid var(--border);background:var(--black);display:flex;flex-direction:column;min-height:0}
-.sect-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.sect-head h2{font-family:var(--font-display);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.2em}
-
-.seed-row{display:flex;gap:8px}
-.seed-read{
-  flex:1;display:flex;align-items:center;justify-content:space-between;
-  border:1px solid var(--border);padding:0 12px;height:36px;
-  font-size:12px;letter-spacing:.08em;color:var(--white-soft);background:var(--black-panel);
-}
-.seed-read .k{color:var(--white-dim);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-.seed-read .v{color:var(--cyan)}
-
-button{
-  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  background:transparent;color:var(--white);border:1px solid var(--border-hi);
-  height:36px;padding:0 14px;cursor:pointer;
-  transition:color var(--d-fast) var(--e-snap),background var(--d-fast) var(--e-snap),border-color var(--d-fast) var(--e-snap);
-}
-button:hover{background:var(--white);color:var(--black);border-color:var(--white)}
-button.primary{background:var(--accent);color:var(--black);border-color:var(--accent);font-weight:600}
-button.primary:hover{background:var(--white);border-color:var(--white)}
-.param .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.param .lab .val{font-size:11px;color:var(--accent);letter-spacing:.06em;min-width:44px;text-align:right;font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";transition:color var(--d-fast) var(--e-snap),opacity 80ms ease}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-5px;
-  background:var(--white);border:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform;
-}
-input[type=range]:hover::-webkit-slider-thumb,
-input[type=range]:active::-webkit-slider-thumb{background:var(--accent)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
-input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--white);border:0;border-radius:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform}
-input[type=range]:hover::-moz-range-thumb{background:var(--accent)}
-input[type=range]:active::-moz-range-thumb{transform:scale(1.18)}
-
-.seg{display:flex;border:1px solid var(--border-hi)}
-.seg button{flex:1;border:0;border-right:1px solid var(--border);height:32px;font-size:10px;letter-spacing:.16em}
-.seg button:last-child{border-right:0}
-.seg button.is-active{background:var(--accent);color:var(--black);font-weight:600}
-.seg button.is-active:hover{background:var(--accent);color:var(--black)}
-
-.actions{display:flex;gap:8px;padding:16px 18px;border-top:1px solid var(--border);background:var(--black)}
-.actions button{flex:1;height:42px}
-footer .cell b{color:var(--white-soft);font-weight:400}
-
-@media (max-width:860px){
-  body{overflow:auto}
-  .app{height:auto;min-height:100%}  /* page scrolls as one column; footer follows the rack */
-  main{flex-direction:column}
-  .rack{width:100%;border-left:0;border-top:1px solid var(--border)}
-  .stage{padding:20px;min-height:60vh}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+:root{ --accent:#39ff6a; --accent-text:#39ff6a; }
+.stage{background:#0a0a0c}
+.glyph-nav{display:grid;grid-template-columns:34px 1fr 34px;gap:6px;align-items:center;margin-bottom:10px}
+.glyph-nav button{height:34px;padding:0}
+.glyph-nav .cur{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border:1px solid var(--border);font-size:10px;letter-spacing:.14em;color:var(--white-dim)}
+.glyph-nav .cur b{font-size:16px;color:var(--white);letter-spacing:0}
+.invent-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.invent-row button{height:30px;padding:0;font-size:9px}
+.invent-row button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+#palette{grid-template-columns:repeat(5,minmax(0,1fr))}
 </style>
 </head>
 <body>
 <div class="app">
-
   <header>
     <div class="brand"><span class="mark">digi<em>delic</em></span></div>
     <div class="title-block">
       <h1>Glyph Foundry</h1>
-      <div class="sub">asemic specimen engine · live parameter rack</div>
+      <div class="sub">skeleton type designer · nibs · invented alphabets</div>
     </div>
-    <div class="head-coords">
-      <span>A1.2</span><span>X.06</span><span>0x4F3A</span><span class="live">live</span>
-    </div>
+    <div class="head-coords"><span>A1.2</span><span>X.03</span><span id="hdName">—</span><span class="live">live</span></div>
   </header>
 
   <main>
-    <section class="stage" aria-label="canvas preview">
-      <span class="corner tl">FRAME ▶ OUT</span>
-      <span class="corner tr">B6</span>
-      <span class="corner bl" id="cornerSeed">seed —</span>
-      <span class="corner br">4R // 273</span>
-      <div class="frame"><canvas id="art"></canvas></div>
-    </section>
+    <div class="stage" id="stage">
+      <canvas class="art" id="art" role="img" aria-label="Type specimen. Click a glyph to open it in the editor; in the editor, draw and drag the glyph's skeleton."></canvas>
+      <span class="corner tr" id="cornerGlyph">—</span>
+      <span class="corner bl" id="cornerFont">—</span>
+      <span class="corner br" id="cornerSize">—</span>
+      <div class="view-seg" role="group" aria-label="View">
+        <button type="button" data-view="specimen" title="specimen (1)">Specimen</button><button type="button" data-view="type" title="typeset your text (2)">Type</button><button type="button" data-view="edit" title="glyph editor (3)">Edit</button>
+      </div>
+      <span class="hint" hidden></span>
+      <button class="exit" type="button">× Exit full screen</button>
+    </div>
 
-    <aside class="rack" aria-label="parameter rack">
+    <aside class="rack" aria-label="Foundry rack">
       <div class="rack-scroll">
+        <div class="sect">
+          <div class="sect-head"><h2>Glyph</h2><span class="coord">S.00</span></div>
+          <div class="glyph-nav">
+            <button type="button" id="prevG" aria-label="Previous glyph" title="previous glyph (←)">‹</button>
+            <div class="cur">editing <b id="curG">A</b></div>
+            <button type="button" id="nextG" aria-label="Next glyph" title="next glyph (→)">›</button>
+          </div>
+          <div id="palette" aria-label="Skeleton tools"></div>
+          <div class="row-btns" style="margin:0 0 6px">
+            <button type="button" id="finish" title="finish the stroke you are drawing (Enter)">✓ Finish</button>
+            <button type="button" id="undo" title="undo (z)">↶ Undo</button>
+            <button type="button" id="clearG" title="clear this glyph (x)">⌫ Clear</button>
+          </div>
+          <div class="row-btns" style="margin:0 0 4px">
+            <button type="button" id="resetG" title="back to the built-in skeleton">↺ Reset</button>
+            <button type="button" id="inventG" title="invent a new skeleton for this glyph (i)">✣ Invent</button>
+            <button type="button" id="mirrorG" title="mirror this glyph left–right">⇋ Mirror</button>
+          </div>
+          <div class="sect-note">Click any glyph on the specimen to edit it. Line, Curve and Loop click out points on the half-grid (⇧ quarter-grid) — double-click, Enter or ✓ finishes · Move drags points or whole strokes · Erase clicks a stroke away · right-click deletes a point.</div>
+        </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Seed</h2><span class="coord">S.00</span></div>
-          <div class="seed-row">
-            <div class="seed-read"><span class="k">hex</span><span class="v" id="seedHex">—</span></div>
-            <button id="btnRandom" title="new random seed">⟳ Random</button>
+          <div class="sect-head"><h2>Text</h2><span class="coord">S.01</span></div>
+          <div class="field"><label for="text">Your text — the first line heads the specimen</label><textarea id="text" rows="3" style="min-height:70px" spellcheck="false"></textarea></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Alphabet</h2><span class="coord">S.02</span></div>
+          <span class="seg-label">Invent a whole script</span>
+          <div class="invent-row" id="inventStyles" role="group" aria-label="Invention style"></div>
+          <div class="row-btns" style="margin:0">
+            <button type="button" id="invent" title="invent a whole alphabet (n)">✣ Invent alphabet</button>
+            <button type="button" id="latin" title="back to the Latin skeletons">↺ Latin</button>
           </div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Glyph</h2><span class="coord">S.01</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="complexity-lab">Complexity</span><span class="val" data-val="complexity"></span></div>
-            <input aria-labelledby="complexity-lab" type="range" id="complexity" min="0" max="100" step="1" value="55">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="curvature-lab">Curvature</span><span class="val" data-val="curvature"></span></div>
-            <input aria-labelledby="curvature-lab" type="range" id="curvature" min="0" max="100" step="1" value="45">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="diacritics-lab">Diacritics</span><span class="val" data-val="diacritics"></span></div>
-            <input aria-labelledby="diacritics-lab" type="range" id="diacritics" min="0" max="100" step="1" value="50">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="shapes-lab">Solid shapes</span><span class="val" data-val="shapes"></span></div>
-            <input aria-labelledby="shapes-lab" type="range" id="shapes" min="0" max="100" step="1" value="35">
-          </div>
+          <div class="sect-head"><h2>Presets</h2><span class="coord">S.03</span></div>
+          <div id="presets"></div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Sheet</h2><span class="coord">S.02</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="cols-lab">Columns</span><span class="val" data-val="cols"></span></div>
-            <input aria-labelledby="cols-lab" type="range" id="cols" min="4" max="14" step="1" value="8">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="notes-lab">Annotations</span><span class="val" data-val="notes"></span></div>
-            <input aria-labelledby="notes-lab" type="range" id="notes" min="0" max="100" step="1" value="60">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="accents-lab">Accents</span><span class="val" data-val="accents"></span></div>
-            <input aria-labelledby="accents-lab" type="range" id="accents" min="0" max="100" step="1" value="40">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="jitter-lab">Jitter</span><span class="val" data-val="jitter"></span></div>
-            <input aria-labelledby="jitter-lab" type="range" id="jitter" min="0" max="100" step="1" value="25">
-          </div>
+          <div class="sect-head"><h2>Evolve</h2><span class="coord">S.04</span></div>
+          <div id="evolve"></div>
+          <span class="seg-label" style="margin-top:4px">Variant trail</span>
+          <div id="trail"></div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Asemic Cipher</h2><span class="coord">S.03</span></div>
-          <div class="param">
-            <div class="lab"><span class="name">Encode Phrase</span></div>
-            <input type="text" id="cipherText" placeholder="DIGIDELIC..." value="DIGIDELIC" style="width:100%;background:#0a0a0a;border:1px solid var(--border-hi);color:#fff;padding:6px 10px;font-family:var(--font-mono);font-size:11px;outline:none;text-transform:uppercase;">
-          </div>
-          <div class="param" style="margin-top:8px">
-            <div class="lab"><span class="name">Grammar Dialect</span></div>
-            <div class="seg" id="segDialect" role="group" aria-label="dialect" style="flex-wrap:wrap">
-              <button data-dialect="oracle" class="is-active" style="flex:1 1 45%">Oracle</button>
-              <button data-dialect="monad" style="flex:1 1 45%">Monad</button>
-              <button data-dialect="memphis" style="flex:1 1 45%">Memphis</button>
-              <button data-dialect="matrix" style="flex:1 1 45%">Matrix</button>
-            </div>
-          </div>
+          <div class="sect-head"><h2>Pen</h2><span class="coord">S.05</span></div>
+          <div id="g-pen"></div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Style & Palettes</h2><span class="coord">S.04</span></div>
-          <div class="param">
-            <div class="lab"><span class="name">Palette</span></div>
-            <div class="seg" id="segPalette" role="group" aria-label="palette" style="flex-wrap:wrap">
-              <button data-pal="digidelic" class="is-active" style="flex:1 1 30%">Digidelic</button>
-              <button data-pal="phosphor" style="flex:1 1 30%">Phosphor</button>
-              <button data-pal="thermal" style="flex:1 1 30%">Thermal</button>
-              <button data-pal="foundry" style="flex:1 1 30%">Foundry</button>
-              <button data-pal="mono" style="flex:1 1 30%">Mono</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Format</span></div>
-            <div class="seg" id="segFormat" role="group" aria-label="format">
-              <button data-fmt="square" class="is-active">1:1 Square</button>
-              <button data-fmt="portrait">4:5 Portrait</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="stroke-lab">Ink weight</span><span class="val" data-val="stroke"></span></div>
-            <input aria-labelledby="stroke-lab" type="range" id="stroke" min="0.5" max="3" step="0.1" value="1.6">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="margin-lab">Margin</span><span class="val" data-val="margin"></span></div>
-            <input aria-labelledby="margin-lab" type="range" id="margin" min="0" max="90" step="1" value="30">
-          </div>
+          <div class="sect-head"><h2>Skeleton</h2><span class="coord">S.06</span></div>
+          <div id="g-skel"></div>
         </div>
 
+        <div class="sect">
+          <div class="sect-head"><h2>Effects</h2><span class="coord">S.07</span></div>
+          <div id="g-fx"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Setting</h2><span class="coord">S.08</span></div>
+          <div id="g-set"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Library</h2><span class="coord">S.09</span></div>
+          <div id="library"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Export</h2><span class="coord">S.10</span></div>
+          <div id="exports"></div>
+          <label for="code" class="sect-note" style="display:block;margin:14px 0 8px">Settings code — every skeleton, your text and the pen in one string.</label>
+          <textarea id="code" spellcheck="false"></textarea>
+          <div class="row-btns"><button type="button" id="copy">Copy code</button><button type="button" id="apply">Apply code</button></div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="sect-note">keys · 1 2 3 views · ← → glyph · enter finish stroke · z undo · x clear glyph · i invent glyph · n invent alphabet · space play/pause · m mutate · ⇧m wild · b breed · v evolve · , . trail · e png · f full screen</div>
+        </div>
       </div>
 
       <div class="actions">
-        <button id="btnScanner" style="color:#00d9ff">⚡ Scan Beam</button>
-        <button id="btnRegen">⟳ Mutate</button>
-        <button id="btnExport" class="primary">▶ Export PNG</button>
+        <button class="primary" id="inventBtn" type="button" title="invent a whole alphabet (n)">✣ Invent</button>
+        <button id="playBtn" type="button" title="play / pause the animation (space)"></button>
+        <button id="full" type="button" title="full screen (f)">⛶ Full</button>
       </div>
     </aside>
   </main>
 
   <footer>
-    <div class="cell">sys <b>glyphgen v1.0</b></div>
-    <div class="cell">glyphs <b id="statCells">0</b></div>
-    <div class="cell">render <b id="statMs">0ms</b></div>
-    <div class="cell fill">session authenticated · awaiting input_</div>
+    <div class="cell">sys <b>glyphfoundry v2.0</b></div>
+    <div class="cell">glyphs <b id="statGlyphs">—</b></div>
+    <div class="cell">pen <b id="statPen">—</b></div>
+    <div class="cell">rate <b id="statFps">—</b></div>
+    <div class="cell fill" id="statLine" aria-live="polite">foundry open_</div>
   </footer>
 </div>
 
-<script>
-'use strict';
+<script src="/tools/shared/digi-shell.js"></script>
+<script type="module">
+import { $, clamp, lerp, mulberry32, createControls, createStudio, createShell, onCanvasPointer, createPalette, el } from '/tools/shared/studio.js';
 
-/* ═══════════════════ RNG ═══════════════════ */
-function mulberry32(a){
-  return function(){
-    a|=0; a=a+0x6D2B79F5|0;
-    let t=Math.imul(a^a>>>15,1|a);
-    t=t+Math.imul(t^t>>>7,61|t)^t;
-    return ((t^t>>>14)>>>0)/4294967296;
-  };
-}
-function weightedPick(rnd,items){
-  let total=0; for(const it of items) total+=it[1];
-  let r=rnd()*total;
-  for(const it of items){ r-=it[1]; if(r<=0) return it[0]; }
-  return items[items.length-1][0];
-}
-const TAU=Math.PI*2;
+const cv = $('art'), stage = $('stage');
+const ctx = cv.getContext('2d');
+const RAD = d => d * Math.PI / 180;
+const hsh = (a, b, c) => { let h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
-/* ═══════════════════ PALETTES ═══════════════════ */
-const PALETTES={
-  digidelic:{
-    bg:'#000000', ink:'#ffffff',
-    faint:'rgba(255,255,255,0.18)', label:'rgba(255,255,255,0.6)',
-    accents:['#2d6cff','#ff2d87','#00d9ff','#39ff6a','#eaff00'],
-  },
-  phosphor:{
-    bg:'#020d06', ink:'#39ff6a',
-    faint:'rgba(57,255,106,0.18)', label:'rgba(57,255,106,0.65)',
-    accents:['#eaff00','#00d9ff','#ffffff','#2d6cff'],
-  },
-  thermal:{
-    bg:'#080302', ink:'#ffc87a',
-    faint:'rgba(255,120,40,0.18)', label:'rgba(255,150,50,0.65)',
-    accents:['#ff5a00','#ff0066','#ffd028','#ffffff'],
-  },
-  foundry:{
-    bg:'#efe9dc', ink:'#1b1916',
-    faint:'rgba(27,25,22,0.16)', label:'rgba(27,25,22,0.5)',
-    accents:['#c8402f','#2f5e9e','#d99a2b'],
-  },
-  mono:{
-    bg:'#0a0a0a', ink:'#ffffff',
-    faint:'rgba(255,255,255,0.14)', label:'rgba(255,255,255,0.5)',
-    accents:['#ffffff','#888888'],
-  },
+/* ═════ the skeleton alphabet — units: cap height 6, baseline y=6, x from 0 ═════ */
+const arcP = (cx, cy, rx, ry, a0, a1, step = 30) => { const n = Math.max(1, Math.round(Math.abs(a1 - a0) / step)), out = []; for (let i = 0; i <= n; i++) { const a = RAD(a0 + (a1 - a0) * i / n); out.push([+(cx + Math.cos(a) * rx).toFixed(3), +(cy + Math.sin(a) * ry).toFixed(3)]); } return out; };
+const ellP = (cx, cy, rx, ry, n = 12) => Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + i / n * Math.PI * 2; return [+(cx + Math.cos(a) * rx).toFixed(3), +(cy + Math.sin(a) * ry).toFixed(3)]; });
+const pts = parts => parts.flatMap(q => typeof q[0] === 'number' ? [q] : q);
+const L = (...p) => ({ t: 'L', p: pts(p) }), C = (...p) => ({ t: 'C', p: pts(p) }), O = p => ({ t: 'O', p });
+const BASE = {
+  A: [L([0, 6], [2, 0], [4, 6]), L([.7, 4], [3.3, 4])],
+  B: [L([0, 6], [0, 0]), C([0, 0], arcP(2.2, 1.5, 1.4, 1.5, -90, 90, 45), [0, 3]), C([0, 3], arcP(2.4, 4.5, 1.6, 1.5, -90, 90, 45), [0, 6])],
+  C: [C(arcP(2.1, 3, 2.1, 3, -45, -315, 30))],
+  D: [L([0, 0], [0, 6]), C([0, 0], arcP(1.6, 3, 2.4, 3, -90, 90, 30), [0, 6])],
+  E: [L([3.6, 0], [0, 0], [0, 6], [3.6, 6]), L([0, 3], [3, 3])],
+  F: [L([3.6, 0], [0, 0], [0, 6]), L([0, 3], [3, 3])],
+  G: [C(arcP(2.1, 3, 2.1, 3, -45, -360, 30)), L([2.3, 3], [4.2, 3])],
+  H: [L([0, 0], [0, 6]), L([4, 0], [4, 6]), L([0, 3], [4, 3])],
+  I: [L([0, 0], [0, 6])],
+  J: [C([3, 0], [3, 2.5], arcP(1.5, 4.5, 1.5, 1.5, 0, 165, 30))],
+  K: [L([0, 0], [0, 6]), L([3.8, 0], [0, 3.9]), L([1.4, 2.6], [4, 6])],
+  L: [L([0, 0], [0, 6], [3.4, 6])],
+  M: [L([0, 6], [0, 0], [2.5, 4.2], [5, 0], [5, 6])],
+  N: [L([0, 6], [0, 0], [4, 6], [4, 0])],
+  O: [O(ellP(2.2, 3, 2.2, 3))],
+  P: [L([0, 6], [0, 0]), C([0, 0], arcP(2.3, 1.7, 1.7, 1.7, -90, 90, 45), [0, 3.4])],
+  Q: [O(ellP(2.2, 3, 2.2, 3)), L([2.6, 4.3], [4.4, 6.6])],
+  R: [L([0, 6], [0, 0]), C([0, 0], arcP(2.3, 1.7, 1.7, 1.7, -90, 90, 45), [0, 3.4]), L([2.1, 3.4], [4, 6])],
+  S: [C(arcP(2, 1.5, 1.7, 1.5, -25, -270, 35), arcP(2, 4.5, 1.85, 1.5, -90, 155, 35).slice(1))],
+  T: [L([0, 0], [4, 0]), L([2, 0], [2, 6])],
+  U: [C([0, 0], [0, 4], arcP(2, 4, 2, 2, 180, 0, 30).slice(1), [4, 0])],
+  V: [L([0, 0], [2, 6], [4, 0])],
+  W: [L([0, 0], [1.3, 6], [2.6, 1.6], [3.9, 6], [5.2, 0])],
+  X: [L([0, 0], [4, 6]), L([4, 0], [0, 6])],
+  Y: [L([0, 0], [2, 3.2], [4, 0]), L([2, 3.2], [2, 6])],
+  Z: [L([0, 0], [4, 0], [0, 6], [4, 6])],
+  0: [O(ellP(1.9, 3, 1.9, 3))],
+  1: [L([0, 1.4], [1.5, 0], [1.5, 6])],
+  2: [C(arcP(1.9, 1.9, 1.9, 1.9, -165, 25, 30)), L([3.62, 2.7], [0, 6], [3.9, 6])],
+  3: [C(arcP(1.9, 1.5, 1.7, 1.5, -150, 90, 40)), C(arcP(1.9, 4.5, 1.95, 1.5, -90, 150, 40))],
+  4: [L([3, 6], [3, 0], [0, 4.2], [4, 4.2])],
+  5: [L([3.7, 0], [.5, 0], [.26, 3]), C(arcP(1.9, 4.1, 2, 1.9, -145, 145, 30))],
+  6: [O(ellP(2, 4.25, 1.95, 1.75, 10)), C([3.4, .3], [2, 0], [.7, .9], [.1, 2.8], [.05, 4.25])],
+  7: [L([0, 0], [3.9, 0], [1.3, 6])],
+  8: [O(ellP(2, 1.45, 1.6, 1.45, 10)), O(ellP(2, 4.4, 1.9, 1.6, 10))],
+  9: [O(ellP(2, 1.75, 1.95, 1.75, 10)), C([3.95, 1.75], [3.9, 3.4], [3.3, 5.2], [2, 6], [.6, 5.6])],
+  '.': [L([0, 6])],
+  ',': [L([.5, 5.7], [0, 7.1])],
+  '!': [L([0, 0], [0, 4.2]), L([0, 6])],
+  '?': [C(arcP(1.8, 1.7, 1.8, 1.7, -165, 60, 30), [1.7, 4.3]), L([1.7, 6])],
+  '-': [L([0, 3.6], [2.4, 3.6])],
+  ':': [L([0, 2.4]), L([0, 6])],
+  "'": [L([0, 0], [0, 1.7])],
+  '/': [L([0, 6.6], [3, -.6])],
+  '&': [C([4, 6], [1.4, 2.7], [1.1, 1.1], [2, 0], [2.9, 1], [2.6, 2.2], [.3, 3.9], [.3, 5.4], [1.6, 6.1], [3, 5.6], [4, 4.2])],
+  '+': [L([0, 3.3], [3.2, 3.3]), L([1.6, 1.7], [1.6, 4.9])],
+  '(': [C([1.5, -.5], [.35, 1.4], [0, 3], [.35, 4.6], [1.5, 6.5])],
+  ')': [C([0, -.5], [1.15, 1.4], [1.5, 3], [1.15, 4.6], [0, 6.5])],
 };
+const CHARSET = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?-:\'/&+()'];
 
-/* ═══════════════════ STATE ═══════════════════ */
-const state={
-  seed:(Math.random()*0xffffffff)>>>0,
-  palette:'digidelic',
-  format:'square',
-  dialect:'oracle',
-  cipherPhrase:'DIGIDELIC',
-  scanning:false,
-  scanY:0,
+/* glyph strings: "L0,6 2,0 4,6|O…" */
+const f2 = v => String(+(+v).toFixed(2)).replace(/^0\./, '.').replace(/^-0\./, '-.');
+const ser = strokes => strokes.map(s => s.t + s.p.map(p => f2(p[0]) + ',' + f2(p[1])).join(' ')).join('|');
+const parseCache = new Map();
+function parseG(str) {
+  if (parseCache.has(str)) return parseCache.get(str);
+  const out = !str ? [] : str.split('|').filter(Boolean).map(s => ({ t: 'LCO'.includes(s[0]) ? s[0] : 'L', p: s.slice(1).trim().split(/\s+/).filter(Boolean).map(q => q.split(',').map(Number)).filter(p => p.length === 2 && p.every(Number.isFinite)) })).filter(s => s.p.length);
+  parseCache.set(str, out); return out;
+}
+const copyStrokes = s => s.map(k => ({ t: k.t, p: k.p.map(p => [p[0], p[1]]) }));
+
+/* ═════ params ═════ */
+const PALETTES = {
+  paper: ['Paper', '#f2efe6', '#141414', '#ff4fa3'], ink: ['Ink', '#efe6d2', '#1b2a6b', '#c4472d'], night: ['Night', '#0a0a0c', '#f4f1ea', '#3d5afe'],
+  terminal: ['Terminal', '#030a05', '#39ff6a', '#0f5a2a'], acid: ['Acid', '#0d0d0d', '#c6ff3d', '#ff2bd6'], riso: ['Riso', '#f3ecd9', '#ff48b0', '#0078bf'],
+  blueprint: ['Blueprint', '#173a8c', '#e8f0ff', '#0b2257'], ember: ['Ember', '#150805', '#ffb000', '#ff3b1f'], neon: ['Neon', '#08040d', '#ff5ad9', '#2de2ff'], cobalt: ['Cobalt', '#2d4bff', '#ffffff', '#0a1260'],
 };
-const sliders=['complexity','curvature','diacritics','shapes','cols','notes','accents','jitter','stroke','margin'];
-function params(){
-  const g=id=>parseFloat(document.getElementById(id).value);
-  return {
-    complexity:g('complexity')/100, curvature:g('curvature')/100,
-    diacritics:g('diacritics')/100, shapes:g('shapes')/100,
-    cols:g('cols'), notes:g('notes')/100, accents:g('accents')/100,
-    jitter:g('jitter')/100, stroke:g('stroke'), margin:g('margin'),
-    palette:state.palette, format:state.format,
-    dialect:state.dialect, cipherPhrase:state.cipherPhrase,
+const NIBS = { mono: 'Mono', broad: 'Broad nib', brush: 'Brush', pixel: 'Pixel', dots: 'Dots', lines: 'Prism', stencil: 'Stencil' };
+const spec = {
+  nib:      { type: 'choice', label: 'Nib', options: Object.entries(NIBS), group: 'pen' },
+  weight:   { type: 'range', label: 'Weight', min: .12, max: 1.4, step: .01, group: 'pen' },
+  angle:    { type: 'range', label: 'Nib angle', min: 0, max: 180, step: 1, group: 'pen', fmt: v => v + '°' },
+  contrast: { type: 'range', label: 'Contrast', min: 0, max: 1, step: .01, group: 'pen' },
+  terminal: { type: 'choice', label: 'Terminals', options: [['round', 'Round'], ['flat', 'Flat'], ['square', 'Square'], ['slab', 'Slab'], ['ball', 'Ball']], group: 'pen' },
+  lines:    { type: 'range', label: 'Prism lines', min: 2, max: 7, step: 1, group: 'pen' },
+  rhythm:   { type: 'range', label: 'Rhythm (dots · pixels · stencil)', min: .6, max: 3, step: .05, group: 'pen' },
+  width:    { type: 'range', label: 'Width', min: .55, max: 1.7, step: .01, group: 'skel' },
+  slant:    { type: 'range', label: 'Slant', min: -20, max: 30, step: 1, group: 'skel', fmt: v => v + '°' },
+  corner:   { type: 'range', label: 'Round corners', min: 0, max: 1, step: .01, group: 'skel' },
+  jitter:   { type: 'range', label: 'Hand jitter', min: 0, max: 1, step: .01, group: 'skel' },
+  fill:     { type: 'choice', label: 'Fill', options: [['solid', 'Solid'], ['outline', 'Outline'], ['inline', 'Inline']], group: 'fx' },
+  line:     { type: 'range', label: 'Outline / inline', min: .05, max: .45, step: .01, group: 'fx' },
+  shadow:   { type: 'choice', label: 'Shadow', options: [['none', 'None'], ['drop', 'Drop'], ['extrude', 'Extrude']], group: 'fx' },
+  depth:    { type: 'range', label: 'Shadow depth', min: 0, max: .5, step: .01, group: 'fx' },
+  shAngle:  { type: 'range', label: 'Shadow angle', min: 0, max: 360, step: 1, group: 'fx', fmt: v => v + '°' },
+  glow:     { type: 'range', label: 'Glow', min: 0, max: 1, step: .01, group: 'fx' },
+  palette:  { type: 'choice', label: 'Palette', options: Object.entries(PALETTES).map(([k, v]) => [k, v[0]]), group: 'set' },
+  size:     { type: 'range', label: 'Type size', min: .3, max: 1.6, step: .01, group: 'set' },
+  tracking: { type: 'range', label: 'Tracking', min: -.6, max: 2, step: .01, group: 'set' },
+  leading:  { type: 'range', label: 'Leading', min: .8, max: 2, step: .01, group: 'set' },
+  anim:     { type: 'choice', label: 'Motion', options: [['still', 'Still'], ['write', 'Write on'], ['boil', 'Boil'], ['breathe', 'Breathe']], evolve: false },
+  speed:    { type: 'range', label: 'Motion speed', min: .2, max: 3, step: .05, evolve: false },
+};
+const DEFAULTS = { nib: 'mono', weight: .55, angle: 30, contrast: .8, terminal: 'flat', lines: 3, rhythm: 1.2, width: 1, slant: 0, corner: 0, jitter: 0, fill: 'solid', line: .18, shadow: 'none', depth: .12, shAngle: 45, glow: 0, palette: 'paper', size: 1, tracking: 0, leading: 1.25, anim: 'still', speed: 1 };
+const state = { ...DEFAULTS };
+let over = {}, text = 'GLYPH FOUNDRY\nSKELETON TYPE, DRAWN BY HAND & EVOLVED.\n0123456789 (&) !?', alpha = 'latin';
+let view = 'specimen', cur = 'A', tool = 'line';
+
+/* ═════ glyph lookup & metrics ═════ */
+const glyphDef = ch => ch in over ? parseG(over[ch]) : (BASE[ch] || null);
+function lookup(ch) { let d = glyphDef(ch); if (d) return d; const u = ch.toUpperCase(); return u !== ch ? glyphDef(u) : null; }
+function xBounds(strokes) { let a = Infinity, b = -Infinity; for (const s of strokes) for (const p of s.p) { if (p[0] < a) a = p[0]; if (p[0] > b) b = p[0]; } return a === Infinity ? [0, 0] : [a, b]; }
+const side = () => .35 + state.weight * .75 + state.tracking;
+function adv(ch) { if (ch === ' ') return 2.3 * state.width + state.tracking; const d = lookup(ch); if (!d) return 1.9 * state.width; const [a, b] = xBounds(d); return (b - a) * state.width + side(); }
+const measure = (str, s) => [...str].reduce((t, ch) => t + adv(ch), 0) * s - side() * s;
+
+/* ═════ geometry: skeleton → sampled polylines (px) ═════ */
+function crOpen(P, n0) {
+  if (P.length === 1) return [P[0]];
+  if (P.length === 2) return P;
+  const ext = [[2 * P[0][0] - P[1][0], 2 * P[0][1] - P[1][1]], ...P, [2 * P.at(-1)[0] - P.at(-2)[0], 2 * P.at(-1)[1] - P.at(-2)[1]]];
+  const out = [];
+  for (let i = 1; i < ext.length - 2; i++) crSeg(ext[i - 1], ext[i], ext[i + 1], ext[i + 2], n0, out);
+  out.push(P.at(-1)); return out;
+}
+function crClosed(P, n0) { const n = P.length, out = []; if (n < 3) return P.concat([P[0]]); for (let i = 0; i < n; i++) crSeg(P[(i - 1 + n) % n], P[i], P[(i + 1) % n], P[(i + 2) % n], n0, out); out.push(out[0]); return out; }
+function crSeg(p0, p1, p2, p3, n0, out) {
+  const d = (a, b) => Math.max(1e-3, Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])));
+  const t0 = 0, t1 = t0 + d(p0, p1), t2 = t1 + d(p1, p2), t3 = t2 + d(p2, p3);
+  const n = Math.max(3, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / n0));
+  for (let i = 0; i < n; i++) {
+    const t = t1 + (t2 - t1) * i / n, mix = (a, b, ta, tb) => [(tb - t) / (tb - ta) * a[0] + (t - ta) / (tb - ta) * b[0], (tb - t) / (tb - ta) * a[1] + (t - ta) / (tb - ta) * b[1]];
+    const A1 = mix(p0, p1, t0, t1), A2 = mix(p1, p2, t1, t2), A3 = mix(p2, p3, t2, t3), B1 = mix(A1, A2, t0, t2), B2 = mix(A2, A3, t1, t3);
+    out.push(mix(B1, B2, t1, t2));
+  }
+}
+function fillet(P, r0) {
+  if (P.length < 3 || r0 <= 0) return P;
+  const out = [P[0]];
+  for (let i = 1; i < P.length - 1; i++) {
+    const a = P[i - 1], b = P[i], c = P[i + 1], la = Math.hypot(b[0] - a[0], b[1] - a[1]), lc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+    const r = r0 * Math.min(la, lc) * .5; if (r < .5) { out.push(b); continue; }
+    const p1 = [b[0] + (a[0] - b[0]) / la * r, b[1] + (a[1] - b[1]) / la * r], p2 = [b[0] + (c[0] - b[0]) / lc * r, b[1] + (c[1] - b[1]) / lc * r];
+    for (let k = 0; k <= 8; k++) { const t = k / 8, u = 1 - t; out.push([u * u * p1[0] + 2 * u * t * b[0] + t * t * p2[0], u * u * p1[1] + 2 * u * t * b[1] + t * t * p2[1]]); }
+  }
+  out.push(P.at(-1)); return out;
+}
+/* map: unit point → px; returns [{pts, closed, si}] */
+function samplePolys(strokes, map, px) {
+  const step = Math.max(1.2, px * .12), out = [];
+  strokes.forEach((s, si) => {
+    const P = s.p.map((p, pi) => map(p, si, pi));
+    if (P.length === 1) { out.push({ pts: P, closed: false, si }); return; }
+    if (s.t === 'O' && P.length >= 3) out.push({ pts: crClosed(P, step), closed: true, si });
+    else if (s.t === 'C') out.push({ pts: crOpen(P, step), closed: false, si });
+    else out.push({ pts: fillet(P, state.corner * 1), closed: s.t === 'O', si });
+  });
+  return out;
+}
+function polyLen(p) { let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return l; }
+function truncate(polys, frac) {
+  if (frac >= 1) return polys;
+  const lens = polys.map(p => Math.max(1, polyLen(p.pts))), total = lens.reduce((a, b) => a + b, 0);
+  let left = total * frac; const out = [];
+  for (let i = 0; i < polys.length && left > 0; i++) {
+    const p = polys[i];
+    if (left >= lens[i]) { out.push(p); left -= lens[i]; continue; }
+    const pts = [p.pts[0]]; let acc = 0;
+    for (let k = 1; k < p.pts.length; k++) {
+      const a = p.pts[k - 1], b = p.pts[k], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (acc + l >= left) { const t = (left - acc) / (l || 1); pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); break; }
+      pts.push(b); acc += l;
+    }
+    out.push({ pts, closed: false, si: p.si }); left = 0;
+  }
+  return out;
+}
+function dense(pts, step) {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)); for (let k = 1; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
+  return out;
+}
+
+/* ═════ pens — draw sampled polys with a nib into a 2D context (canvas or the SVG recorder) ═════ */
+function endDir(pts, atStart, back) {
+  const n = pts.length, p = atStart ? pts[0] : pts[n - 1]; let q = p;
+  for (let k = 1; k < n; k++) { q = atStart ? pts[k] : pts[n - 1 - k]; if (Math.hypot(q[0] - p[0], q[1] - p[1]) >= back) break; }
+  const dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l];
+}
+const circle = (g, x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, Math.PI * 2); };
+const quad = (g, a, b, c, d) => { g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); };
+function ink(g, polys, w, P) {
+  if (!polys.length || w <= 0) return;
+  const term = P.terminal, roundish = term === 'round' || term === 'ball';
+  const strokeAll = (lw, cap, join) => {
+    g.lineWidth = lw; g.lineCap = cap; g.lineJoin = join; g.miterLimit = 3; g.beginPath();
+    for (const p of polys) { if (p.pts.length < 2) continue; g.moveTo(p.pts[0][0], p.pts[0][1]); for (let i = 1; i < p.pts.length; i++) g.lineTo(p.pts[i][0], p.pts[i][1]); if (p.closed) g.closePath(); }
+    g.stroke();
   };
-}
-
-/* ═══════════════════ GENERATOR ═══════════════════
-   Glyph grammars synthesised from web research:
-   · asemic  — 2–5 strokes walked over a node lattice, strokes share
-               nodes but avoid re-used edges; dot diacritics land near
-               free nodes (rules after inconvergent.net asemic studies)
-   · stack   — vertical combinations of circle / crescent / cross /
-               triangle, the constructive grammar of planetary and
-               alchemical symbols
-   · bauhaus — solid geometric primitives (quarter wedge, semicircle,
-               disc, star, petal ring) in the qqquad / Memphis
-               shape-sheet tradition
-   ══════════════════════════════════════════════════ */
-const ART_W=1080;
-let glyphCount=0;
-function artHeight(fmt){ return fmt==='portrait' ? 1350 : 1080; }
-
-/* ── asemic walk glyph ── */
-function drawAsemic(ctx,rnd,p,ink,x,y,s){
-  /* 3×4 node lattice inside the glyph box */
-  const NX=3,NY=4;
-  const nx=i=>x+s*(0.5+ (i-1)*0.42 );
-  const ny=j=>y+s*(0.14+j*0.24);
-  const jit=p.jitter*s*0.07;
-  const nodes=[];
-  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)
-    nodes.push([nx(i)+(rnd()-0.5)*jit*2, ny(j)+(rnd()-0.5)*jit*2, i,j]);
-  const idx=(i,j)=>j*NX+i;
-
-  const kStrokes=2+Math.round(p.complexity*5+rnd()*1.5);
-  const usedEdges=new Set();
-  const touched=new Set();
-  const ends=[];                                 // stroke endpoints for terminals
-  const W=ctx.lineWidth;
-
-  let ci=Math.floor(rnd()*NX), cj=Math.floor(rnd()*NY);
-  let steps=0, guard=0;
-  ctx.strokeStyle=ink; ctx.lineCap='round'; ctx.lineJoin='round';
-  while(steps<kStrokes&&guard++<80){
-    const di=Math.floor(rnd()*3)-1, dj=Math.floor(rnd()*3)-1;
-    if(di===0&&dj===0) continue;
-    const ti=ci+di, tj=cj+dj;
-    if(ti<0||ti>=NX||tj<0||tj>=NY) continue;
-    const a=idx(ci,cj), b=idx(ti,tj);
-    const key=Math.min(a,b)+'-'+Math.max(a,b);
-    if(usedEdges.has(key)) continue;
-    usedEdges.add(key); touched.add(a); touched.add(b);
-    const [x1,y1]=nodes[a], [x2,y2]=nodes[b];
-    /* calligraphic contrast: some strokes drop to hairline weight */
-    ctx.lineWidth=rnd()<0.3 ? W*0.45 : W;
-    ctx.beginPath(); ctx.moveTo(x1,y1);
-    if(rnd()<p.curvature){
-      const mx=(x1+x2)/2, my=(y1+y2)/2;
-      const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
-      const off=len*(0.22+rnd()*0.3)*(rnd()<0.5?1:-1);
-      ctx.quadraticCurveTo(mx-dy/len*off,my+dx/len*off,x2,y2);
-    }else{
-      ctx.lineTo(x2,y2);
+  const dots = r => { g.beginPath(); for (const p of polys) if (p.pts.length === 1) { const [x, y] = p.pts[0]; if (term === 'square' || term === 'flat' || term === 'slab') quad(g, [x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]); else circle(g, x, y, r); } g.fill(); };
+  switch (P.nib) {
+    case 'mono': case 'stencil': {
+      if (P.nib === 'stencil') g.setLineDash([w * 2.4 * P.rhythm, w * .36]);
+      strokeAll(w, P.nib === 'stencil' ? 'butt' : roundish ? 'round' : term === 'square' ? 'square' : 'butt', roundish ? 'round' : 'miter');
+      g.setLineDash([]); dots(w / 2);
+      if (term === 'slab' || term === 'ball') {
+        g.beginPath();
+        for (const p of polys) {
+          if (p.closed || p.pts.length < 2) continue;
+          for (const st of [true, false]) {
+            const e = st ? p.pts[0] : p.pts.at(-1), [dx, dy] = endDir(p.pts, st, w);
+            if (term === 'ball') circle(g, e[0], e[1], w * .82);
+            else { const hw = w * 1.3, t = w * .5, nx = -dy * hw, ny = dx * hw; quad(g, [e[0] + nx, e[1] + ny], [e[0] - nx, e[1] - ny], [e[0] - nx - dx * t, e[1] - ny - dy * t], [e[0] + nx - dx * t, e[1] + ny - dy * t]); }
+          }
+        }
+        g.fill();
+      }
+      break;
     }
-    ctx.stroke();
-    ends.push([x2,y2,x2-x1,y2-y1]);
-    // occasionally hop to a fresh start node (second component)
-    if(rnd()<0.25){ ci=Math.floor(rnd()*NX); cj=Math.floor(rnd()*NY); }
-    else { ci=ti; cj=tj; }
-    steps++;
-  }
-  ctx.lineWidth=W;
-
-  /* end terminals — dot caps or perpendicular finishing ticks */
-  ctx.fillStyle=ink;
-  for(const [ex,ey,dx,dy] of ends){
-    if(rnd()>p.diacritics*0.4) continue;
-    if(rnd()<0.6){
-      ctx.beginPath(); ctx.arc(ex,ey,W*1.3,0,TAU); ctx.fill();
-    }else{
-      const len=Math.hypot(dx,dy)||1, t=s*0.055;
-      ctx.lineWidth=W*0.7;
-      ctx.beginPath();
-      ctx.moveTo(ex-dy/len*t,ey+dx/len*t);
-      ctx.lineTo(ex+dy/len*t,ey-dx/len*t);
-      ctx.stroke();
-      ctx.lineWidth=W;
+    case 'broad': {
+      const nx = Math.cos(RAD(P.angle)) * w / 2, ny = Math.sin(RAD(P.angle)) * w / 2;
+      g.beginPath();
+      for (const p of polys) {
+        const q = p.pts;
+        if (q.length === 1) { const [x, y] = q[0], tx = -ny * .35, ty = nx * .35; quad(g, [x + nx + tx, y + ny + ty], [x - nx + tx, y - ny + ty], [x - nx - tx, y - ny - ty], [x + nx - tx, y + ny - ty]); continue; }
+        for (let i = 1; i < q.length; i++) {
+          const a = q[i - 1], b = q[i], s = (b[0] - a[0]) * ny - (b[1] - a[1]) * nx;
+          if (Math.abs(s) < 1e-6) continue;
+          if (s > 0) quad(g, [a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]);
+          else quad(g, [a[0] - nx, a[1] - ny], [b[0] - nx, b[1] - ny], [b[0] + nx, b[1] + ny], [a[0] + nx, a[1] + ny]);
+        }
+      }
+      g.fill();
+      const hair = w * Math.max(.04, 1 - P.contrast); strokeAll(hair, 'round', 'round');
+      break;
     }
-  }
-
-  /* small closed loop at a touched node — counters, like an eye in a letter */
-  if(rnd()<p.complexity*0.4&&touched.size){
-    const arr=[...touched];
-    const [lx,ly]=nodes[arr[Math.floor(rnd()*arr.length)]];
-    ctx.beginPath(); ctx.arc(lx,ly,s*0.07,0,TAU);
-    if(rnd()<0.4){ ctx.fillStyle=ink; ctx.fill(); } else ctx.stroke();
-  }
-
-  /* baseline bar anchoring the glyph, sometimes */
-  if(rnd()<0.22){
-    ctx.lineWidth=W*0.6;
-    const by=y+s*0.92;
-    ctx.beginPath(); ctx.moveTo(x+s*0.2,by); ctx.lineTo(x+s*0.8,by); ctx.stroke();
-    ctx.lineWidth=W;
-  }
-
-  /* diacritics near unused nodes */
-  ctx.fillStyle=ink;
-  let marks=0;
-  for(let n=0;n<nodes.length&&marks<2;n++){
-    if(touched.has(n)) continue;
-    if(rnd()>p.diacritics*0.55) continue;
-    const [px,py]=nodes[n];
-    const roll=rnd();
-    if(roll<0.55){
-      ctx.beginPath(); ctx.arc(px,py,W*1.1,0,TAU); ctx.fill();
-    }else if(roll<0.8){
-      ctx.beginPath(); ctx.moveTo(px-s*0.05,py); ctx.lineTo(px+s*0.05,py); ctx.stroke();
-    }else{
-      ctx.beginPath(); ctx.arc(px,py,W*1.6,0,TAU); ctx.stroke();
+    case 'brush': {
+      const bins = new Map(), th = RAD(P.angle), BIN = 14;
+      for (const p of polys) {
+        if (p.pts.length === 1) continue;
+        const q = dense(p.pts, Math.max(1.5, w * .2)), total = polyLen(q) || 1; let acc = 0;
+        for (let i = 1; i < q.length; i++) {
+          const a = q[i - 1], b = q[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); acc += l;
+          const t = (acc - l / 2) / total, taper = p.closed ? 1 : .22 + .78 * Math.pow(Math.sin(Math.PI * clamp(t, 0, 1)), .5);
+          const dirF = 1 - P.contrast * .85 * Math.abs(Math.cos(Math.atan2(b[1] - a[1], b[0] - a[0]) - th));
+          const k = Math.round(clamp(taper * dirF, .05, 1) * BIN);
+          if (!bins.has(k)) bins.set(k, []); bins.get(k).push(a, b);
+        }
+      }
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      for (const [k, segs] of bins) { g.lineWidth = w * k / BIN; g.beginPath(); for (let i = 0; i < segs.length; i += 2) { g.moveTo(segs[i][0], segs[i][1]); g.lineTo(segs[i + 1][0], segs[i + 1][1]); } g.stroke(); }
+      dots(w * .45);
+      break;
     }
-    marks++;
+    case 'pixel': {
+      const c = Math.max(1.5, w * .5 * P.rhythm), r = w / 2, cells = new Set();
+      for (const p of polys) for (const [x, y] of dense(p.pts, c * .35)) {
+        for (let i = Math.floor((x - r) / c); i <= Math.floor((x + r) / c); i++) for (let j = Math.floor((y - r) / c); j <= Math.floor((y + r) / c); j++) if (Math.hypot((i + .5) * c - x, (j + .5) * c - y) <= r + c * .15) cells.add(i + ',' + j);
+      }
+      const gap = c * .08; g.beginPath();
+      for (const k of cells) { const [i, j] = k.split(',').map(Number), x = i * c + gap, y = j * c + gap, s = c - gap * 2; quad(g, [x, y], [x + s, y], [x + s, y + s], [x, y + s]); }
+      g.fill();
+      break;
+    }
+    case 'dots': {
+      const step = Math.max(2, w * P.rhythm), r = w / 2; g.beginPath();
+      for (const p of polys) {
+        if (p.pts.length === 1) { circle(g, p.pts[0][0], p.pts[0][1], r); continue; }
+        const total = polyLen(p.pts), n = Math.max(1, Math.round(total / step)), st = total / n; let next = 0, acc = 0;
+        for (let i = 1; i < p.pts.length; i++) {
+          const a = p.pts[i - 1], b = p.pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          while (next <= acc + l + 1e-6) { const t = (next - acc) / (l || 1); circle(g, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, r); next += st; }
+          acc += l;
+        }
+        if (!p.closed && next - st < total - st * .5) circle(g, p.pts.at(-1)[0], p.pts.at(-1)[1], r);
+      }
+      g.fill();
+      break;
+    }
+    case 'lines': {
+      const N = Math.round(P.lines), lw = w / (N * 2 - 1);
+      g.lineWidth = lw; g.lineCap = roundish ? 'round' : 'butt'; g.lineJoin = 'round'; g.beginPath();
+      for (const p of polys) {
+        const q = p.pts; if (q.length < 2) continue;
+        const nrm = q.map((_, i) => {
+          const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)];
+          let dx = b[0] - a[0], dy = b[1] - a[1]; if (p.closed && (i === 0 || i === q.length - 1)) { const a2 = q.at(-2), b2 = q[1]; dx = b2[0] - a2[0]; dy = b2[1] - a2[1]; }
+          const l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l];
+        });
+        for (let k = 0; k < N; k++) { const o = -w / 2 + lw / 2 + k * 2 * lw; q.forEach((pt, i) => (i ? g.lineTo : g.moveTo).call(g, pt[0] + nrm[i][0] * o, pt[1] + nrm[i][1] * o)); }
+      }
+      g.stroke(); dots(w / 2);
+      break;
+    }
   }
 }
 
-/* ── planetary stack glyph: circle + crescent + cross grammar ── */
-function drawStack(ctx,rnd,p,ink,x,y,s){
-  const n=2+Math.floor(rnd()*2)+(rnd()<p.complexity*0.6?1:0);   // 2–4 elements
-  const cx=x+s/2;
-  const eh=s*0.86/n, r=Math.min(eh*0.42,s*0.2);
-  ctx.strokeStyle=ink; ctx.fillStyle=ink; ctx.lineCap='round';
-  for(let i=0;i<n;i++){
-    const cy=y+s*0.07+eh*(i+0.5);
-    const el=weightedPick(rnd,[
-      ['circle',2.4],['cross',2.2],['crescent',2.2],['tri',1.2],
-      ['dot',0.8],['bar',0.8],['horns',0.9],['rays',0.7],
-    ]);
-    ctx.beginPath();
-    if(el==='circle'){
-      ctx.arc(cx,cy,r,0,TAU);
-      if(rnd()<0.22){ ctx.fill(); } else ctx.stroke();
-      if(rnd()<p.complexity*0.4){                     // inner counter-dot
-        ctx.beginPath(); ctx.arc(cx,cy,ctx.lineWidth,0,TAU); ctx.fill();
-      }
-    }else if(el==='cross'){
-      ctx.moveTo(cx-r,cy); ctx.lineTo(cx+r,cy);
-      ctx.moveTo(cx,cy-r); ctx.lineTo(cx,cy+r);
-      ctx.stroke();
-    }else if(el==='crescent'){
-      const up=rnd()<0.5;
-      ctx.arc(cx,cy+(up?r*0.5:-r*0.5),r,up?Math.PI:0,up?TAU:Math.PI);
-      ctx.stroke();
-    }else if(el==='tri'){
-      ctx.moveTo(cx,cy-r); ctx.lineTo(cx+r,cy+r*0.8); ctx.lineTo(cx-r,cy+r*0.8);
-      ctx.closePath();
-      if(rnd()<0.3) ctx.fill(); else ctx.stroke();
-    }else if(el==='dot'){
-      ctx.arc(cx,cy,ctx.lineWidth*1.2,0,TAU); ctx.fill();
-    }else if(el==='horns'){                           // paired outward arcs
-      ctx.arc(cx-r*0.55,cy,r*0.55,Math.PI*0.15,Math.PI*1.1);
-      ctx.moveTo(cx+r*1.1,cy);
-      ctx.arc(cx+r*0.55,cy,r*0.55,Math.PI*1.9,Math.PI*0.85);
-      ctx.stroke();
-    }else if(el==='rays'){                            // small circle, radiating ticks
-      ctx.arc(cx,cy,r*0.5,0,TAU); ctx.stroke();
-      const k=4+Math.floor(rnd()*3);
-      for(let j2=0;j2<k;j2++){
-        const a=-Math.PI/2+j2/k*TAU;
-        ctx.beginPath();
-        ctx.moveTo(cx+Math.cos(a)*r*0.65,cy+Math.sin(a)*r*0.65);
-        ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
-        ctx.stroke();
-      }
-    }else{
-      ctx.moveTo(cx-r,cy); ctx.lineTo(cx+r,cy); ctx.stroke();
-    }
-    /* flanking side dots, sparingly */
-    if(rnd()<p.diacritics*0.16){
-      ctx.beginPath(); ctx.arc(cx-r*1.5,cy,ctx.lineWidth,0,TAU); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx+r*1.5,cy,ctx.lineWidth,0,TAU); ctx.fill();
-    }
-  }
-  /* connecting spine, sometimes */
-  if(rnd()<0.35){
-    ctx.beginPath(); ctx.moveTo(cx,y+s*0.1); ctx.lineTo(cx,y+s*0.9);
-    ctx.globalAlpha=0.55; ctx.stroke(); ctx.globalAlpha=1;
-  }
+/* SVG recorder: the same pen code writes paths */
+class SvgPen {
+  constructor() { this.out = []; this.d = ''; this.lineWidth = 1; this.lineCap = 'butt'; this.lineJoin = 'miter'; this.miterLimit = 3; this.dash = []; }
+  beginPath() { this.d = ''; } closePath() { this.d += 'Z'; }
+  moveTo(x, y) { this.d += 'M' + f2(x) + ' ' + f2(y); } lineTo(x, y) { this.d += 'L' + f2(x) + ' ' + f2(y); }
+  arc(x, y, r) { this.d += `M${f2(x - r)} ${f2(y)}a${f2(r)} ${f2(r)} 0 1 0 ${f2(2 * r)} 0a${f2(r)} ${f2(r)} 0 1 0 ${f2(-2 * r)} 0`; }
+  setLineDash(a) { this.dash = a; }
+  fill() { if (this.d) this.out.push(`<path d="${this.d}"/>`); }
+  stroke() { if (this.d) this.out.push(`<path d="${this.d}" fill="none" stroke="currentColor" stroke-width="${f2(this.lineWidth)}" stroke-linecap="${this.lineCap}" stroke-linejoin="${this.lineJoin}" stroke-miterlimit="${this.miterLimit}"${this.dash.length ? ` stroke-dasharray="${this.dash.map(f2).join(' ')}"` : ''}/>`); }
 }
 
-/* ── bauhaus solid primitive ── */
-function drawBauhaus(ctx,rnd,p,ink,x,y,s){
-  const cx=x+s/2, cy=y+s/2, r=s*0.34;
-  const baseW=ctx.lineWidth;
-  const kind=weightedPick(rnd,[
-    ['disc',2],['ring',1.6],['semi',2.2],['wedge',2.2],['square',1.4],
-    ['diamond',1.2],['star',1.6],['petals',1.6],
-  ]);
-  ctx.strokeStyle=ink; ctx.fillStyle=ink;
-  if(kind==='disc'){
-    ctx.beginPath(); ctx.arc(cx,cy,r,0,TAU); ctx.fill();
-  }else if(kind==='ring'){
-    ctx.lineWidth=ctx.lineWidth*2.2;
-    ctx.beginPath(); ctx.arc(cx,cy,r*0.85,0,TAU); ctx.stroke();
-  }else if(kind==='semi'){
-    const a0=Math.floor(rnd()*4)*Math.PI/2;
-    ctx.beginPath(); ctx.arc(cx,cy,r,a0,a0+Math.PI); ctx.closePath(); ctx.fill();
-  }else if(kind==='wedge'){
-    const q=Math.floor(rnd()*4)*Math.PI/2;
-    ctx.beginPath(); ctx.moveTo(cx,cy);
-    ctx.arc(cx,cy,r*1.15,q,q+Math.PI/2); ctx.closePath(); ctx.fill();
-  }else if(kind==='square'){
-    if(rnd()<0.6) ctx.fillRect(cx-r*0.8,cy-r*0.8,r*1.6,r*1.6);
-    else ctx.strokeRect(cx-r*0.8,cy-r*0.8,r*1.6,r*1.6);
-  }else if(kind==='diamond'){
-    ctx.beginPath();
-    ctx.moveTo(cx,cy-r); ctx.lineTo(cx+r,cy); ctx.lineTo(cx,cy+r); ctx.lineTo(cx-r,cy);
-    ctx.closePath();
-    if(rnd()<0.6) ctx.fill(); else ctx.stroke();
-  }else if(kind==='star'){
-    const pts=4+Math.floor(rnd()*4), inner=r*0.42;
-    ctx.beginPath();
-    for(let i=0;i<pts*2;i++){
-      const a=-Math.PI/2+i/(pts*2)*TAU, rr=i%2?inner:r;
-      const px=cx+Math.cos(a)*rr, py=cy+Math.sin(a)*rr;
-      i?ctx.lineTo(px,py):ctx.moveTo(px,py);
-    }
-    ctx.closePath(); ctx.fill();
-  }else{ // petal ring — flower-of-life style circle ring
-    const k=5+Math.floor(rnd()*2);
-    for(let i=0;i<k;i++){
-      const a=i/k*TAU;
-      ctx.beginPath();
-      ctx.arc(cx+Math.cos(a)*r*0.5,cy+Math.sin(a)*r*0.5,r*0.5,0,TAU);
-      ctx.stroke();
-    }
-    ctx.beginPath(); ctx.arc(cx,cy,ctx.lineWidth,0,TAU); ctx.fill();
-  }
-  ctx.lineWidth=baseW;
+/* ═════ scene layout ═════ */
+let animT = 0, playing = true, boilFrame = 0;
+const pen = () => ({ nib: state.nib, angle: state.angle, contrast: state.contrast, terminal: state.terminal, lines: state.lines, rhythm: state.rhythm });
+function effWeight() { return state.anim === 'breathe' ? state.weight * (1 + .38 * Math.sin(animT * state.speed * Math.PI)) : state.weight; }
+function effSlant() { return state.anim === 'breathe' ? state.slant + 7 * Math.sin(animT * state.speed * Math.PI * .5) : state.slant; }
 
-  /* compound overlay — a second, quieter voice on top of the solid */
-  if(rnd()<p.complexity*0.55){
-    ctx.lineWidth=baseW*0.6;
-    const o=weightedPick(rnd,[['orbit',2],['crossbar',1.6],['satellite',1.6],['chord',1.2]]);
-    if(o==='orbit'){                     // offset outline circle
-      ctx.beginPath();
-      ctx.arc(cx+r*(rnd()-0.5)*0.8,cy+r*(rnd()-0.5)*0.8,r*(0.85+rnd()*0.45),0,TAU);
-      ctx.stroke();
-    }else if(o==='crossbar'){            // thin rule through the form
-      const a=Math.floor(rnd()*4)*Math.PI/4;
-      ctx.beginPath();
-      ctx.moveTo(cx-Math.cos(a)*r*1.35,cy-Math.sin(a)*r*1.35);
-      ctx.lineTo(cx+Math.cos(a)*r*1.35,cy+Math.sin(a)*r*1.35);
-      ctx.stroke();
-    }else if(o==='satellite'){           // small dot orbiting the corner
-      const a=rnd()*TAU;
-      ctx.beginPath();
-      ctx.arc(cx+Math.cos(a)*r*1.25,cy+Math.sin(a)*r*1.25,baseW*1.2,0,TAU);
-      ctx.fill();
-    }else{                               // straight chord across
-      const a1=rnd()*TAU, a2=a1+Math.PI*(0.5+rnd()*0.6);
-      ctx.beginPath();
-      ctx.moveTo(cx+Math.cos(a1)*r,cy+Math.sin(a1)*r);
-      ctx.lineTo(cx+Math.cos(a2)*r,cy+Math.sin(a2)*r);
-      ctx.stroke();
+/* a block = glyphs set at one size; items = {ch, x, y(cap top), raw?} */
+function setLine(items, str, x, y, s, idx) {
+  for (const ch of str) { items.push({ ch, x, y, idx: idx.n++ }); x += adv(ch) * s; }
+}
+function wrap(str, s, maxW) {
+  const lines = [];
+  for (const para of str.split('\n')) {
+    let line = '';
+    for (const word of para.split(' ')) {
+      const t = line ? line + ' ' + word : word;
+      if (line && measure(t, s) > maxW) { lines.push(line); line = word; } else line = t;
     }
-    ctx.lineWidth=baseW;
+    lines.push(line);
   }
+  return lines;
+}
+function layout(W, H) {
+  const u = Math.min(W, H) / 100, m = Math.max(4 * u, Math.min(W, H) * .06), blocks = [], caps = [], idx = { n: 0 };
+  const top = Math.max(m, 50 * W / Math.max(1, cv.getBoundingClientRect().width)); // clear of the view switch
+  const firstLine = (text.split('\n')[0] || 'GLYPH').trim() || 'GLYPH';
+  if (view === 'specimen') {
+    caps.push({ t: fontName().toUpperCase(), x: m, y: top, size: 2.2 * u, a: .9 }, { t: 'DIGIDELIC TYPE FOUNDRY · SKELETON SERIES', x: W - m, y: top + .4 * u, size: 1.6 * u, a: .5, align: 'right' });
+    const y0 = top + 5 * u, inner = W - 2 * m;
+    const sh = Math.min(inner / Math.max(1, measure(firstLine, 1)), H * .28 / 7.6);
+    const hb = { s: sh, items: [] }; setLine(hb.items, firstLine, m, y0, sh, idx); blocks.push(hb);
+    caps.push({ t: `${NIBS[state.nib].toUpperCase()} · WEIGHT ${weightNum()} · SLANT ${state.slant}° · ${Object.keys(over).length ? Object.keys(over).length + ' GLYPHS REDRAWN' : 'LATIN SKELETONS'}`, x: m, y: y0 + 7.2 * sh + 1.4 * u, size: 1.5 * u, a: .55 });
+    const gy = y0 + 7.2 * sh + 5 * u, availH = H - gy - m - 10 * u;
+    const total = CHARSET.reduce((t, ch) => t + adv(ch) + 1.2, 0);
+    let sc = clamp(Math.sqrt(Math.max(1, availH) * inner / (total * 7.5 * 1.45)), 2, sh * .6);
+    const rowsAt = s => { let x = 0, rows = 1; for (const ch of CHARSET) { const a = (adv(ch) + 1.2) * s; if (x && x + a - 1.2 * s > inner) { x = 0; rows++; } x += a; } return rows; };
+    for (let k = 0; k < 12; k++) { const h = rowsAt(sc) * 7.5 * sc * 1.45; if (h <= availH || sc <= 2) break; sc = Math.max(2, sc * Math.min(.97, Math.sqrt(availH / h))); }
+    const cb = { s: sc, items: [] }; let x = m, y = gy;
+    for (const ch of CHARSET) { const a = (adv(ch) + 1.2) * sc; if (x + a - 1.2 * sc > W - m) { x = m; y += 7.5 * sc * 1.45; } cb.items.push({ ch, x, y, idx: idx.n++ }); x += a; }
+    blocks.push(cb);
+    const sb = Math.max(1.5, Math.min(sc * .42, H * .028)), body = 'THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG - SPHINX OF BLACK QUARTZ, JUDGE MY VOW!';
+    const bb = { s: sb, items: [] }; const lines = wrap(body, sb, inner).slice(0, 2);
+    lines.forEach((ln, k) => setLine(bb.items, ln, m, H - m - (lines.length - k) * 7.5 * sb * 1.5 + 1.2 * sb, sb, idx)); blocks.push(bb);
+  } else if (view === 'type') {
+    const inner = W - 2 * m, innerH = H - top - m;
+    let s = state.size * Math.min(W, H) * .016;
+    const longest = Math.max(...text.split(/[\s\n]+/).map(w => measure(w, 1)), 1); s = Math.min(s, inner / longest);
+    let lines;
+    for (let k = 0; k < 8; k++) { lines = wrap(text, s, inner); const h = lines.length * 7.5 * s * state.leading; if (h <= innerH) break; s *= Math.sqrt(innerH / h) * .98; }
+    const lh = 7.5 * s * state.leading, y0 = top + (innerH - lines.length * lh) / 2 + (lh - 7.5 * s) / 2;
+    const b = { s, items: [] };
+    lines.forEach((ln, k) => setLine(b.items, ln, m + (inner - measure(ln, s)) / 2, y0 + k * lh, s, idx));
+    blocks.push(b);
+  } else {
+    const land = W >= H * 1.15;
+    const eb = land ? { x: m, y: top, w: W * .5 - m * 1.5, h: H - top - m } : { x: m, y: top, w: W - 2 * m, h: H * .56 - top };
+    const se = Math.min(eb.w / 7.2, eb.h / 9.8), ox = eb.x + (eb.w - 7.2 * se) / 2 + 1.1 * se, oy = eb.y + (eb.h - 9.8 * se) / 2 + 1.4 * se;
+    blocks.push({ s: se, items: [{ ch: cur, x: ox, y: oy, raw: true, idx: 0 }], editor: true });
+    const rp = land ? { x: W * .5 + m * .5, y: top, w: W * .5 - m * 1.5, h: H - top - m } : { x: m, y: H * .56 + m * .5, w: W - 2 * m, h: H * .44 - m * 1.5 };
+    const proof = `HH${cur}HH OO${cur}OO`;
+    const sp = Math.min(rp.w / Math.max(1, measure(proof, 1)), rp.h * .16 / 7.5);
+    const pb = { s: sp, items: [] }; setLine(pb.items, proof, rp.x, rp.y + 2.5 * u, sp, idx); blocks.push(pb);
+    caps.push({ t: 'PROOF', x: rp.x, y: rp.y, size: 1.4 * u, a: .5 });
+    const gy = rp.y + 7.5 * sp + 7 * u, gh = rp.y + rp.h - gy;
+    let best = { cs: 0 };
+    for (let cols = 6; cols <= 20; cols++) { const rows = Math.ceil(CHARSET.length / cols), cs = Math.min(rp.w / cols, gh / rows); if (cs > best.cs) best = { cs, cols }; }
+    const cs = best.cs, sg = cs / 10.5, gb = { s: sg, items: [], cells: [] };
+    caps.push({ t: 'CHARACTER SET — CLICK TO EDIT', x: rp.x, y: gy - 3 * u, size: 1.4 * u, a: .5 });
+    CHARSET.forEach((ch, i) => {
+      const cx = rp.x + (i % best.cols) * cs, cy = gy + Math.floor(i / best.cols) * cs, d = lookup(ch);
+      const [a, b] = d ? xBounds(d) : [0, 0], w = (b - a) * state.width * sg;
+      gb.items.push({ ch, x: cx + (cs - w) / 2, y: cy + (cs - 6 * sg) / 2, idx: idx.n++ }); gb.cells.push({ ch, x: cx, y: cy, w: cs, h: cs });
+    });
+    blocks.push(gb);
+    return { blocks, caps, edit: { ox, oy, se, eb }, cells: gb.cells, n: idx.n };
+  }
+  return { blocks, caps, n: idx.n };
 }
 
-function render(ctx,W,H,p,seed){
-  const rnd=mulberry32(seed);
-  const pal=PALETTES[p.palette];
-  glyphCount=0;
+/* draw a block's glyphs with the pen; returns hit boxes */
+function inkBlock(g, block, total, frac = null) {
+  const s = block.s, w = effWeight() * s, P = pen(), boxes = [], tanS = Math.tan(RAD(effSlant()));
+  const progress = state.anim === 'write' ? animT * state.speed / 2.6 % 1.25 : 1;
+  for (const it of block.items) {
+    const d = lookup(it.ch);
+    const a0 = d ? xBounds(d)[0] : 0;
+    boxes.push({ ch: it.ch.toUpperCase(), x: it.x - s * .4, y: it.y - s, w: adv(it.ch) * s, h: 8 * s });
+    if (!d || !d.length) continue;
+    const jit = (state.anim === 'boil' ? Math.max(state.jitter, .22) : state.jitter) * .45, seed = it.ch.charCodeAt(0) * 31 + (state.anim === 'boil' ? boilFrame * 977 : 0) + it.idx * 7;
+    const map = it.raw
+      ? p => [it.x + p[0] * s, it.y + p[1] * s]
+      : (p, si, pi) => {
+        const jx = jit ? (hsh(seed, si * 17 + pi, 1) - .5) * 2 * jit : 0, jy = jit ? (hsh(seed, si * 17 + pi, 2) - .5) * 2 * jit : 0;
+        const x = (p[0] - a0) * state.width + jx, y = p[1] + jy;
+        return [it.x + (x + (6 - y) * tanS) * s, it.y + y * s];
+      };
+    let polys = samplePolys(d, map, s);
+    let lp = frac ?? (total > 1 ? clamp((progress - it.idx / total * .6) / .4, 0, 1) : clamp(progress / .8, 0, 1));
+    if (state.anim === 'write' && !it.raw) polys = truncate(polys, lp);
+    ink(g, polys, w, P);
+  }
+  return boxes;
+}
 
-  ctx.save();
-  ctx.setLineDash([]);
-  ctx.fillStyle=pal.bg; ctx.fillRect(0,0,W,H);
-
-  const m=p.margin+30;                       // room for margin labels
-  const fx=m, fy=m, fw=W-2*m, fh=H-2*m;
-
-  /* sheet grid */
-  const cols=Math.round(p.cols);
-  const cs=fw/cols;
-  const rows=Math.max(1,Math.floor(fh/cs));
-  const gy=fy+(fh-rows*cs)/2;                 // centre the block vertically
-  glyphCount=cols*rows;
-
-  /* ── annotation furniture ── */
-  if(p.notes>0.05){
-    ctx.strokeStyle=pal.faint; ctx.lineWidth=Math.max(0.6,p.stroke*0.4);
-    if(p.notes<0.3){
-      /* quiet mode: crop-mark ticks at cell intersections only */
-      const t=Math.min(6,cs*0.08);
-      for(let c=0;c<=cols;c++)for(let r=0;r<=rows;r++){
-        const ix=fx+c*cs, iy=gy+r*cs;
-        ctx.beginPath();
-        ctx.moveTo(ix-t,iy); ctx.lineTo(ix+t,iy);
-        ctx.moveTo(ix,iy-t); ctx.lineTo(ix,iy+t);
-        ctx.stroke();
-      }
-    }else{
-      /* hairline cell grid */
-      for(let c=0;c<=cols;c++){
-        ctx.beginPath(); ctx.moveTo(fx+c*cs,gy); ctx.lineTo(fx+c*cs,gy+rows*cs); ctx.stroke();
-      }
-      for(let r=0;r<=rows;r++){
-        ctx.beginPath(); ctx.moveTo(fx,gy+r*cs); ctx.lineTo(fx+fw,gy+r*cs); ctx.stroke();
+/* ═════ compositing: layers per block for outline / inline / shadow / glow ═════ */
+const layers = [0, 1, 2, 3].map(() => document.createElement('canvas'));
+const lctx = layers.map(c => c.getContext('2d'));
+function sizeLayers(W, H) { for (const c of layers) if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } }
+function erodeInto(dst, src, r) {
+  const g = dst.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, dst.width, dst.height); g.drawImage(src, 0, 0);
+  g.globalCompositeOperation = 'destination-in'; const n = r > 5 ? 16 : 8;
+  for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; g.drawImage(src, Math.cos(a) * r, Math.sin(a) * r); }
+  g.globalCompositeOperation = 'source-over';
+}
+const pal = () => PALETTES[state.palette] || PALETTES.paper;
+function renderScene(g, W, H, { overlay = true } = {}) {
+  const [, bg, inkCol, shCol] = pal();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.shadowBlur = 0;
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const sc = layout(W, H); sizeLayers(W, H);
+  const [A, B, Cc, D] = layers, [ga, , gc, gd] = lctx; let boxes = [];
+  for (const block of sc.blocks) {
+    ga.setTransform(1, 0, 0, 1, 0, 0); ga.clearRect(0, 0, W, H);
+    ga.fillStyle = ga.strokeStyle = inkCol;
+    boxes = boxes.concat(inkBlock(ga, block, sc.n, block.editor ? 1 : null));
+    const w = effWeight() * block.s;
+    // shadow from the solid shape
+    if (state.shadow !== 'none' && state.depth > 0) {
+      gd.globalCompositeOperation = 'source-over'; gd.clearRect(0, 0, W, H); gd.drawImage(A, 0, 0); gd.globalCompositeOperation = 'source-in'; gd.fillStyle = shCol; gd.fillRect(0, 0, W, H); gd.globalCompositeOperation = 'source-over';
+      const dpx = state.depth * 6 * block.s, ax = Math.cos(RAD(state.shAngle)), ay = Math.sin(RAD(state.shAngle));
+      if (state.shadow === 'drop') g.drawImage(D, ax * dpx, ay * dpx);
+      else { const n = Math.min(48, Math.max(1, Math.ceil(dpx))); for (let i = n; i >= 1; i--) g.drawImage(D, ax * dpx * i / n, ay * dpx * i / n); }
+    }
+    let src = A;
+    if (state.fill !== 'solid') {
+      const r = Math.max(1, state.line * w);
+      erodeInto(B, A, r);
+      if (state.fill === 'outline') { gc.globalCompositeOperation = 'source-over'; gc.clearRect(0, 0, W, H); gc.drawImage(A, 0, 0); gc.globalCompositeOperation = 'destination-out'; gc.drawImage(B, 0, 0); gc.globalCompositeOperation = 'source-over'; src = Cc; }
+      else {
+        erodeInto(Cc, A, r + Math.max(1, r * .7));
+        const gb = B.getContext('2d'); gb.globalCompositeOperation = 'destination-out'; gb.drawImage(Cc, 0, 0); gb.globalCompositeOperation = 'source-over';
+        ga.globalCompositeOperation = 'destination-out'; ga.drawImage(B, 0, 0); ga.globalCompositeOperation = 'source-over'; src = A;
       }
     }
-    /* margin index labels */
-    if(p.notes>0.3){
-      ctx.fillStyle=pal.label;
-      ctx.font='500 11px "Geist Mono","Red Hat Mono",monospace';
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      for(let c=0;c<cols;c++)
-        ctx.fillText(String.fromCharCode(65+(c%26)),fx+c*cs+cs/2,gy-14);
-      ctx.textAlign='right';
-      for(let r=0;r<rows;r++)
-        ctx.fillText(String(r+1).padStart(2,'0'),fx-10,gy+r*cs+cs/2);
-    }
-    /* header rule + registration ticks */
-    if(p.notes>0.55){
-      ctx.strokeStyle=pal.label; ctx.lineWidth=p.stroke*0.5;
-      ctx.beginPath(); ctx.moveTo(fx,gy-26); ctx.lineTo(fx+fw,gy-26); ctx.stroke();
-      for(const tx of [fx,fx+fw*0.25,fx+fw*0.5,fx+fw*0.75,fx+fw]){
-        ctx.beginPath(); ctx.moveTo(tx,gy-26); ctx.lineTo(tx,gy-31); ctx.stroke();
-      }
-      ctx.beginPath(); ctx.moveTo(fx,gy+rows*cs+22); ctx.lineTo(fx+fw*0.3,gy+rows*cs+22); ctx.stroke();
-    }
+    if (state.glow > 0) { g.save(); g.shadowColor = inkCol; g.shadowBlur = state.glow * Math.max(6, w * 2.2); g.drawImage(src, 0, 0); g.shadowBlur = state.glow * Math.max(12, w * 5); g.globalAlpha = .7; g.drawImage(src, 0, 0); g.restore(); }
+    g.drawImage(src, 0, 0);
   }
+  for (const c of sc.caps) { g.fillStyle = inkCol; g.globalAlpha = c.a; g.font = `500 ${c.size}px 'Geist Mono', monospace`; g.textAlign = c.align || 'left'; g.textBaseline = 'top'; g.fillText(c.t, c.x, c.y); }
+  g.globalAlpha = 1; g.textAlign = 'left';
+  if (overlay && sc.edit) drawEditor(g, sc, inkCol, shCol);
+  return { sc, boxes };
+}
 
-  /* ── 2×2 display feature cells — editorial focal points ── */
-  const occupied=new Set();
-  const features=[];
-  if(cols>=6&&rows>=4){
-    const fRnd=mulberry32(seed^0xFEA7);
-    const nFeat=1+(fRnd()<0.45?1:0);
-    let attempts=0;
-    while(features.length<nFeat&&attempts++<20){
-      const fc=1+Math.floor(fRnd()*(cols-3));
-      const fr2=1+Math.floor(fRnd()*(rows-3));
-      let clear=true;
-      for(let dr=0;dr<2;dr++)for(let dc=0;dc<2;dc++)
-        if(occupied.has((fr2+dr)*cols+(fc+dc))) clear=false;
-      if(!clear) continue;
-      for(let dr=0;dr<2;dr++)for(let dc=0;dc<2;dc++)
-        occupied.add((fr2+dr)*cols+(fc+dc));
-      features.push([fc,fr2]);
-      glyphCount-=4;                      // the +1 for the display glyph lands later
-    }
+/* ═════ editor overlay ═════ */
+let draft = null, hoverPt = null, dragInfo = null, lastScene = null, lastBoxes = [];
+function drawEditor(g, sc, inkCol, accent) {
+  const { ox, oy, se } = sc.edit, u = Math.min(cv.width, cv.height) / 100;
+  g.save(); g.strokeStyle = inkCol; g.fillStyle = inkCol; g.lineWidth = 1;
+  for (let x = -1; x <= 6; x += .5) { g.globalAlpha = x % 1 ? .05 : .13; g.beginPath(); g.moveTo(ox + x * se, oy - 1 * se); g.lineTo(ox + x * se, oy + 8.4 * se); g.stroke(); }
+  for (let y = -1; y <= 8.4; y += .5) { g.globalAlpha = y % 1 ? .05 : .13; g.beginPath(); g.moveTo(ox - 1 * se, oy + y * se); g.lineTo(ox + 6 * se, oy + y * se); g.stroke(); }
+  g.globalAlpha = .45; g.font = `500 ${1.3 * u}px 'Geist Mono', monospace`; g.textBaseline = 'bottom';
+  for (const [y, lab] of [[0, 'cap'], [3, 'mid'], [6, 'base'], [7.5, 'desc']]) { g.setLineDash([4, 4]); g.beginPath(); g.moveTo(ox - se, oy + y * se); g.lineTo(ox + 6 * se, oy + y * se); g.stroke(); g.setLineDash([]); g.fillText(lab, ox - se + 3, oy + y * se - 2); }
+  // skeleton
+  const d = glyphDef(cur) || [], polys = samplePolys(d, p => [ox + p[0] * se, oy + p[1] * se], se);
+  g.globalAlpha = 1; g.strokeStyle = accent; g.lineWidth = Math.max(1.5, u * .22);
+  for (const p of polys) { g.beginPath(); p.pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); if (p.closed) g.closePath(); g.stroke(); }
+  const hs = Math.max(3.5, u * .55);
+  d.forEach((s, si) => s.p.forEach((p, pi) => {
+    const x = ox + p[0] * se, y = oy + p[1] * se, act = dragInfo && dragInfo.si === si && (dragInfo.pi === pi || dragInfo.pi == null);
+    g.fillStyle = act ? accent : '#ffffff'; g.strokeStyle = accent; g.lineWidth = 1.5;
+    if (pi === 0) { g.beginPath(); g.arc(x, y, hs * 1.15, 0, Math.PI * 2); g.fill(); g.stroke(); } else { g.fillRect(x - hs, y - hs, hs * 2, hs * 2); g.strokeRect(x - hs, y - hs, hs * 2, hs * 2); }
+  }));
+  if (draft) {
+    g.strokeStyle = accent; g.setLineDash([6, 5]); g.lineWidth = 2; g.beginPath();
+    draft.p.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, ox + p[0] * se, oy + p[1] * se));
+    if (hoverPt && !dragInfo) g.lineTo(ox + hoverPt[0] * se, oy + hoverPt[1] * se);
+    g.stroke(); g.setLineDash([]);
+    for (const p of draft.p) { g.fillStyle = accent; g.fillRect(ox + p[0] * se - hs, oy + p[1] * se - hs, hs * 2, hs * 2); }
   }
+  if (hoverPt && tool !== 'move' && tool !== 'erase') { g.strokeStyle = accent; g.globalAlpha = .9; g.beginPath(); g.arc(ox + hoverPt[0] * se, oy + hoverPt[1] * se, hs * 1.6, 0, Math.PI * 2); g.stroke(); }
+  // selected cell in the charset
+  const cell = (sc.cells || []).find(c => c.ch === cur);
+  if (cell) { g.globalAlpha = 1; g.strokeStyle = accent; g.lineWidth = 2; g.strokeRect(cell.x + 2, cell.y + 2, cell.w - 4, cell.h - 4); }
+  g.restore();
+}
 
-  /* ── glyph cells ── */
-  for(let r=0;r<rows;r++){
-    for(let c=0;c<cols;c++){
-      if(occupied.has(r*cols+c)) continue;
-      const cellSeed=(seed^((r*131+c)*2654435761))>>>0;
-      const grnd=mulberry32(cellSeed);
-      const gx=fx+c*cs, gyy=gy+r*cs;
-      const inset=cs*0.2;
-      const bx=gx+inset, by=gyy+inset, bs=cs-inset*2;
+/* ═════ render loop ═════ */
+let dirty = true, lastT = performance.now();
+const schedule = () => { dirty = true; };
+function frame(now) {
+  const dt = clamp((now - lastT) / 1000, 0, .1); lastT = now;
+  const animated = state.anim !== 'still' && playing;
+  if (animated) { animT += dt; if (state.anim === 'boil') { const f = Math.floor(animT * 8 * state.speed); if (f !== boilFrame) { boilFrame = f; dirty = true; } } else dirty = true; }
+  if (dirty) { const r = renderScene(ctx, cv.width, cv.height); lastScene = r.sc; lastBoxes = r.boxes; dirty = false; if (animated) shell.tick(); }
+  if (!animated && $('statFps').textContent !== 'still') $('statFps').textContent = 'still';
+  requestAnimationFrame(frame);
+}
+function resize() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), r = stage.getBoundingClientRect();
+  cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr));
+  $('cornerSize').textContent = `${cv.width}×${cv.height}`; schedule();
+}
 
-      /* accent treatment — restrained: colored ink, corner chip, or rare inverted cell */
-      let ink=pal.ink;
-      const aRoll=grnd();
-      let inverted=false;
-      if(aRoll<p.accents*0.035){
-        inverted=true;
-        const chip=pal.accents[Math.floor(grnd()*pal.accents.length)];
-        ctx.fillStyle=chip;
-        ctx.fillRect(gx+3,gyy+3,cs-6,cs-6);
-        ink=pal.bg;
-      }else if(aRoll<p.accents*0.22){
-        ink=pal.accents[Math.floor(grnd()*pal.accents.length)];
-      }else if(aRoll<p.accents*0.34){
-        /* quiet spot: small accent square tucked in the cell corner */
-        ctx.fillStyle=pal.accents[Math.floor(grnd()*pal.accents.length)];
-        const sq=Math.max(4,cs*0.055);
-        ctx.fillRect(gx+cs-sq-6,gyy+6,sq,sq);
-      }
-
-      ctx.lineWidth=p.stroke*(inverted?1.15:1);
-      const grammar=weightedPick(grnd,[
-        ['asemic',3.2],
-        ['stack',1.1+p.shapes*0.4],
-        ['bauhaus',0.25+p.shapes*2.6],
-      ]);
-      if(grammar==='asemic') drawAsemic(ctx,grnd,p,ink,bx,by,bs);
-      else if(grammar==='stack') drawStack(ctx,grnd,p,ink,bx,by,bs);
-      else drawBauhaus(ctx,grnd,p,ink,bx,by,bs);
-
-      /* specimen baseline under the glyph */
-      if(p.notes>0.45&&!inverted){
-        ctx.strokeStyle=pal.faint; ctx.lineWidth=Math.max(0.5,p.stroke*0.3);
-        ctx.beginPath();
-        ctx.moveTo(gx+cs*0.28,gyy+cs*0.87); ctx.lineTo(gx+cs*0.72,gyy+cs*0.87);
-        ctx.stroke();
-      }
-
-      /* per-cell hex code, dense-annotation mode */
-      if(p.notes>0.75&&cs>70){
-        ctx.fillStyle=pal.label;
-        ctx.font='500 8px "Geist Mono","Red Hat Mono",monospace';
-        ctx.textAlign='right'; ctx.textBaseline='alphabetic';
-        ctx.fillText((cellSeed%4096).toString(16).padStart(3,'0'),gx+cs-5,gyy+cs-5);
-      }
+/* ═════ editing ═════ */
+const undoStack = [];
+const pushUndo = () => { undoStack.push(JSON.stringify({ over, alpha })); if (undoStack.length > 80) undoStack.shift(); };
+function setGlyph(ch, strokes) { over = { ...over, [ch]: ser(strokes) }; afterEdit(); }
+let saveT = 0;
+function afterEdit() { schedule(); paintInfo(); clearTimeout(saveT); saveT = setTimeout(() => studio.save(), 300); }
+function toUnits(p, e) { const { ox, oy, se } = lastScene.edit, k = e && e.shiftKey ? 4 : 2; return [Math.round((p.x - ox) / se * k) / k, Math.round((p.y - oy) / se * k) / k]; }
+function finishDraft() {
+  if (!draft) return;
+  const pts = draft.p.filter((p, i, a) => !i || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1]);
+  const t = draft.t; draft = null;
+  if (pts.length >= 2 || (pts.length === 1 && t === 'L')) { pushUndo(); setGlyph(cur, [...copyStrokes(glyphDef(cur) || []), { t: t === 'O' && pts.length < 3 ? 'C' : t, p: pts }]); shell.status('stroke added to ' + cur + '_'); }
+  schedule();
+}
+function nearestPoint(p, maxD) {
+  const { ox, oy, se } = lastScene.edit, d = glyphDef(cur) || []; let best = null;
+  d.forEach((s, si) => s.p.forEach((q, pi) => { const dd = Math.hypot(ox + q[0] * se - p.x, oy + q[1] * se - p.y); if (dd < maxD && (!best || dd < best.d)) best = { si, pi, d: dd }; }));
+  return best;
+}
+function nearestStroke(p, maxD) {
+  const { ox, oy, se } = lastScene.edit, polys = samplePolys(glyphDef(cur) || [], q => [ox + q[0] * se, oy + q[1] * se], se); let best = null;
+  for (const poly of polys) {
+    const q = poly.pts;
+    for (let i = 0; i < q.length; i++) {
+      let dd;
+      if (i === 0) dd = Math.hypot(q[0][0] - p.x, q[0][1] - p.y);
+      else { const a = q[i - 1], b = q[i], vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy || 1, t = clamp(((p.x - a[0]) * vx + (p.y - a[1]) * vy) / l2, 0, 1); dd = Math.hypot(a[0] + vx * t - p.x, a[1] + vy * t - p.y); }
+      if (dd < maxD && (!best || dd < best.d)) best = { si: poly.si, d: dd };
     }
   }
-
-  /* ── draw the feature glyphs: enlarged, ringed, labelled ── */
-  for(const [fc,fr2] of features){
-    const cellSeed=(seed^((fr2*131+fc)*2654435761)^0x51F7)>>>0;
-    const grnd=mulberry32(cellSeed);
-    const gx=fx+fc*cs, gyy=gy+fr2*cs, span=cs*2;
-    /* clear ground + fine double frame */
-    ctx.fillStyle=pal.bg;
-    ctx.fillRect(gx+1,gyy+1,span-2,span-2);
-    ctx.strokeStyle=pal.faint; ctx.lineWidth=Math.max(0.6,p.stroke*0.4);
-    ctx.strokeRect(gx+4,gyy+4,span-8,span-8);
-    /* dashed orbit ring behind the glyph */
-    ctx.setLineDash([3,5]);
-    ctx.beginPath(); ctx.arc(gx+span/2,gyy+span/2,span*0.36,0,TAU); ctx.stroke();
-    ctx.setLineDash([]);
-    /* the display glyph, at double scale */
-    let ink=pal.ink;
-    if(grnd()<p.accents*0.5) ink=pal.accents[Math.floor(grnd()*pal.accents.length)];
-    ctx.lineWidth=p.stroke*1.6;
-    const inset=span*0.24;
-    if(grnd()<0.72) drawAsemic(ctx,grnd,p,ink,gx+inset,gyy+inset,span-inset*2);
-    else drawStack(ctx,grnd,p,ink,gx+inset,gyy+inset,span-inset*2);
-    /* specimen label */
-    if(p.notes>0.3){
-      ctx.fillStyle=pal.label;
-      ctx.font='500 9px "Geist Mono","Red Hat Mono",monospace';
-      ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-      ctx.fillText('SPEC '+(cellSeed%4096).toString(16).padStart(3,'0').toUpperCase(),gx+10,gyy+span-10);
+  return best;
+}
+const inEditor = p => { if (!lastScene || !lastScene.edit) return false; const { eb } = lastScene.edit; return p.x >= eb.x && p.x <= eb.x + eb.w && p.y >= eb.y && p.y <= eb.y + eb.h; };
+const dprNow = () => cv.width / Math.max(1, cv.getBoundingClientRect().width);
+onCanvasPointer(cv, {
+  down(p) {
+    const hitR = 16 * dprNow();
+    if (view !== 'edit') {
+      const b = lastBoxes.find(b => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h && glyphDef(b.ch) !== null && b.ch !== ' ');
+      if (b) { cur = b.ch; setView('edit'); shell.status('editing ' + cur + '_'); }
+      return;
     }
-    glyphCount++;
-  }
-
-  /* outer frame */
-  ctx.strokeStyle=pal.ink; ctx.lineWidth=p.stroke*0.8;
-  ctx.strokeRect(fx-8,gy-8,fw+16,rows*cs+16);
-
-  ctx.restore();
-}
-
-/* ═══════════════════ DRAW / RESIZE ═══════════════════ */
-const canvas=document.getElementById('art');
-const ctx=canvas.getContext('2d');
-let rafPending=false;
-
-function fitCanvas(){
-  const H=artHeight(state.format);
-  const stage=document.querySelector('.stage');
-  const availW=stage.clientWidth-80, availH=stage.clientHeight-80;
-  const scale=Math.min(availW/ART_W,availH/H,1);
-  canvas.style.width=(ART_W*scale)+'px';
-  canvas.style.height=(H*scale)+'px';
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  canvas.width=Math.round(ART_W*scale*dpr);
-  canvas.height=Math.round(H*scale*dpr);
-}
-
-function draw(){
-  rafPending=false;
-  const p=params();
-  const H=artHeight(p.format);
-  fitCanvas();
-  const t0=performance.now();
-  ctx.setTransform(canvas.width/ART_W,0,0,canvas.height/H,0,0);
-  render(ctx,ART_W,H,p,state.seed);
-
-  if(state.scanning){
-    ctx.save();
-    ctx.strokeStyle='rgba(0,217,255,0.9)';
-    ctx.lineWidth=2;
-    ctx.shadowColor='#00d9ff';
-    ctx.shadowBlur=8;
-    ctx.beginPath();
-    ctx.moveTo(0, state.scanY);
-    ctx.lineTo(ART_W, state.scanY);
-    ctx.stroke();
-    ctx.fillStyle='rgba(0,217,255,0.06)';
-    ctx.fillRect(0, Math.max(0, state.scanY-24), ART_W, 24);
-    ctx.restore();
-    state.scanY = (state.scanY + 7) % H;
-    requestAnimationFrame(draw);
-  }
-
-  const ms=performance.now()-t0;
-  document.getElementById('statCells').textContent=glyphCount;
-  document.getElementById('statMs').textContent=ms.toFixed(1)+'ms';
-  const hex='0x'+state.seed.toString(16).padStart(8,'0').toUpperCase();
-  document.getElementById('seedHex').textContent=hex;
-  document.getElementById('cornerSeed').textContent='seed '+hex.toLowerCase();
-  canvas.style.background=PALETTES[p.palette].bg;
-}
-function requestDraw(){
-  if(!rafPending && !state.scanning){ rafPending=true; requestAnimationFrame(draw); }
-}
-
-/* ═══════════════════ EXPORT ═══════════════════ */
-function exportPNG(){
-  const p=params();
-  const H=artHeight(p.format);
-  const scale=2;                       // 2160px wide
-  const off=document.createElement('canvas');
-  off.width=ART_W*scale; off.height=H*scale;
-  const octx=off.getContext('2d');
-  octx.setTransform(scale,0,0,scale,0,0);
-  render(octx,ART_W,H,p,state.seed);
-  off.toBlob(blob=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='digidelic-glyphs-'+state.seed.toString(16).padStart(8,'0')+'.png';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  },'image/png');
-}
-
-/* ═══════════════════ WIRING ═══════════════════ */
-function syncSlider(el){
-  const min=parseFloat(el.min), max=parseFloat(el.max), v=parseFloat(el.value);
-  el.style.setProperty('--p',((v-min)/(max-min)*100)+'%');
-  const out=document.querySelector('.val[data-val="'+el.id+'"]');
-  if(out){
-    if(['complexity','curvature','diacritics','shapes','notes','accents','jitter'].includes(el.id))
-      out.textContent=v+'%';
-    else if(el.id==='stroke') out.textContent=v.toFixed(1)+'px';
-    else if(el.id==='margin') out.textContent=v+'px';
-    else out.textContent=v;
-  }
-}
-sliders.forEach(id=>{
-  const el=document.getElementById(id);
-  if(el){
-    el.addEventListener('input',()=>{ syncSlider(el); requestDraw(); });
-    syncSlider(el);
-  }
+    const cell = (lastScene.cells || []).find(c => p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h);
+    if (cell) { selectGlyph(cell.ch); return; }
+    if (!inEditor(p)) return;
+    if (p.e.button === 2) { const hit = nearestPoint(p, hitR); if (hit) { pushUndo(); const d = copyStrokes(glyphDef(cur)); d[hit.si].p.splice(hit.pi, 1); if (!d[hit.si].p.length) d.splice(hit.si, 1); setGlyph(cur, d); } return; }
+    if (tool === 'move') {
+      const hp = nearestPoint(p, hitR);
+      if (hp) { pushUndo(); dragInfo = { si: hp.si, pi: hp.pi }; return; }
+      const hs = nearestStroke(p, hitR * .8);
+      if (hs) { pushUndo(); dragInfo = { si: hs.si, pi: null, start: toUnits(p, { shiftKey: true }), orig: copyStrokes(glyphDef(cur))[hs.si] }; }
+      schedule(); return;
+    }
+    if (tool === 'erase') { const hs = nearestStroke(p, hitR); if (hs) { pushUndo(); const d = copyStrokes(glyphDef(cur)); d.splice(hs.si, 1); setGlyph(cur, d); shell.status('stroke erased_'); } return; }
+    const u = toUnits(p, p.e), t = { line: 'L', curve: 'C', loop: 'O' }[tool];
+    if (draft && draft.p.length) {
+      const last = draft.p.at(-1), first = draft.p[0];
+      if (draft.p.length > 1 && last[0] === u[0] && last[1] === u[1]) { finishDraft(); return; }
+      if (draft.p.length > 2 && first[0] === u[0] && first[1] === u[1]) { if (draft.t !== 'L') draft.t = 'O'; else draft.p.push(u); finishDraft(); return; }
+    }
+    if (!draft) draft = { t, p: [] };
+    draft.p.push(u); dragInfo = { draft: true }; schedule();
+  },
+  move(p) {
+    if (view !== 'edit' || !dragInfo) return;
+    if (dragInfo.draft) { draft.p[draft.p.length - 1] = toUnits(p, p.e); schedule(); return; }
+    const d = copyStrokes(glyphDef(cur)), u = toUnits(p, p.e);
+    if (dragInfo.pi != null) d[dragInfo.si].p[dragInfo.pi] = u;
+    else { const s0 = dragInfo.start, k = toUnits(p, { shiftKey: true }), dx = Math.round((k[0] - s0[0]) * 2) / 2, dy = Math.round((k[1] - s0[1]) * 2) / 2; d[dragInfo.si] = { t: dragInfo.orig.t, p: dragInfo.orig.p.map(q => [q[0] + dx, q[1] + dy]) }; }
+    over = { ...over, [cur]: ser(d) }; schedule();
+  },
+  up() { if (dragInfo && !dragInfo.draft) { dragInfo = null; afterEdit(); } else dragInfo = null; },
+  hover(p) {
+    if (view === 'edit' && inEditor(p) && tool !== 'move' && tool !== 'erase') { hoverPt = toUnits(p, p.e); schedule(); }
+    else if (hoverPt) { hoverPt = null; schedule(); }
+    cv.style.cursor = view !== 'edit' ? (lastBoxes.some(b => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h && b.ch !== ' ') ? 'pointer' : 'default') : inEditor(p) ? (tool === 'move' ? 'move' : 'crosshair') : 'pointer';
+  },
 });
+cv.addEventListener('dblclick', () => { if (view === 'edit' && draft) finishDraft(); });
+cv.addEventListener('pointerleave', () => { if (hoverPt) { hoverPt = null; schedule(); } });
 
-function wireSeg(segId,attr,onPick){
-  const seg=document.getElementById(segId);
-  if(!seg) return;
-  seg.addEventListener('click',e=>{
-    const btn=e.target.closest('button'); if(!btn) return;
-    seg.querySelectorAll('button').forEach(b=>b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    onPick(btn.dataset[attr]);
-    requestDraw();
+const palette = createPalette($('palette'), [
+  ['line', '╱', 'Line', 'straight strokes — click points (1 point = a dot)'], ['curve', '∿', 'Curve', 'smooth strokes through the points'],
+  ['loop', '◯', 'Loop', 'closed smooth loops'], ['move', '✥', 'Move', 'drag points, or drag a stroke to move it'], ['erase', '⌫', 'Erase', 'click a stroke to remove it'],
+], k => { finishDraft(); tool = k; schedule(); });
+function selectGlyph(ch) { finishDraft(); cur = ch; paintInfo(); schedule(); }
+const stepGlyph = d => { const i = CHARSET.indexOf(cur); selectGlyph(CHARSET[(i + d + CHARSET.length) % CHARSET.length]); };
+$('prevG').onclick = () => stepGlyph(-1); $('nextG').onclick = () => stepGlyph(1);
+$('finish').onclick = () => finishDraft();
+$('undo').onclick = () => { if (draft) { draft.p.pop(); if (!draft.p.length) draft = null; schedule(); return; } const s = undoStack.pop(); if (!s) { shell.status('nothing to undo_'); return; } const o = JSON.parse(s); over = o.over; alpha = o.alpha; afterEdit(); };
+$('clearG').onclick = () => { draft = null; pushUndo(); setGlyph(cur, []); shell.status(cur + ' cleared — draw a new skeleton_'); if (view !== 'edit') setView('edit'); };
+$('resetG').onclick = () => { draft = null; pushUndo(); const o = { ...over }; delete o[cur]; over = o; afterEdit(); shell.status(cur + ' reset_'); };
+$('mirrorG').onclick = () => { const d = glyphDef(cur); if (!d) return; pushUndo(); const [a, b] = xBounds(d); setGlyph(cur, d.map(s => ({ t: s.t, p: s.p.map(p => [+(a + b - p[0]).toFixed(2), p[1]]) }))); };
+$('inventG').onclick = () => { pushUndo(); const r = mulberry32((Date.now() ^ (Math.random() * 1e9)) >>> 0); setGlyph(cur, inventGlyph(r, inventStyle)); shell.status('new ' + cur + '_'); };
+
+/* ═════ invention: whole scripts ═════ */
+const STYLES = { asemic: 'Asemic', runic: 'Runic', circuit: 'Circuit', loops: 'Loops' };
+let inventStyle = 'asemic';
+const snap = v => Math.round(v * 2) / 2;
+function inventGlyph(r, style) {
+  const pick = a => a[Math.floor(r() * a.length)], gx = () => snap(r() * 4), gy = () => snap(r() * 6);
+  const out = [];
+  if (style === 'runic') {
+    const stem = pick([0, 2, 4]); if (r() < .85) out.push({ t: 'L', p: [[stem, 0], [stem, 6]] });
+    const n = 1 + Math.floor(r() * 2.4);
+    for (let k = 0; k < n; k++) { const y = pick([0, 1, 2, 3, 4, 6]), tx = pick([0, 2, 4].filter(x => x !== stem)) ?? 4, ty = clamp(y + pick([-3, -2, 2, 3]), 0, 6); out.push({ t: 'L', p: r() < .5 ? [[stem, y], [tx, ty]] : [[stem, y], [tx, ty], [stem, clamp(ty + (ty - y), 0, 6)]] }); }
+  } else if (style === 'circuit') {
+    let x = pick([0, 1, 2, 3, 4]), y = pick([0, 6]); const p = [[x, y]], n = 3 + Math.floor(r() * 3);
+    for (let k = 0; k < n; k++) { if (k % 2) x = pick([0, 1, 2, 3, 4].filter(v => v !== x)); else y = pick([0, 1.5, 3, 4.5, 6].filter(v => v !== y)); p.push([x, y]); }
+    out.push({ t: 'L', p }); out.push({ t: 'L', p: [p[0]] }); out.push({ t: 'L', p: [p.at(-1)] });
+    if (r() < .4) { const a = [pick([0, 4]), pick([1.5, 3, 4.5])]; out.push({ t: 'L', p: [a, [2, a[1]]] }, { t: 'L', p: [a] }); }
+  } else if (style === 'loops') {
+    const n = 1 + Math.floor(r() * 2);
+    for (let k = 0; k < n; k++) { const cx = 1 + snap(r() * 2), cy = 1.5 + snap(r() * 3), rx = .8 + r() * 1.2, ry = .8 + r() * 1.6; if (r() < .5) out.push(O(ellP(cx, cy, rx, ry, 10))); else { const a0 = Math.floor(r() * 8) * 45; out.push(C(arcP(cx, cy, rx, ry, a0, a0 + 180 + Math.floor(r() * 4) * 45, 30))); } }
+    if (r() < .6) out.push({ t: 'L', p: [[gx(), 0], [gx(), 6]] });
+  } else {
+    const n = 1 + Math.floor(r() * 2.6);
+    for (let k = 0; k < n; k++) {
+      const t = r() < .62 ? 'C' : r() < .8 ? 'L' : 'O', m = t === 'O' ? 4 : 2 + Math.floor(r() * 3), p = [];
+      for (let i = 0; i < m; i++) p.push([gx(), i === m - 1 && r() < .15 ? 7 : gy()]);
+      out.push({ t, p });
+    }
+    if (r() < .25) out.push({ t: 'L', p: [[gx(), gy()]] });
+  }
+  return out;
+}
+function inventAlphabet(seed, style) { const r = mulberry32(seed), g = {}; for (const ch of CHARSET) if (!'.,:\'-'.includes(ch)) g[ch] = ser(inventGlyph(r, style)); return g; }
+Object.entries(STYLES).forEach(([k, lab]) => $('inventStyles').append(el('button', { type: 'button', text: lab, 'data-k': k, onclick: () => { inventStyle = k; paintInvent(); } })));
+const paintInvent = () => $('inventStyles').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === inventStyle)));
+function invent() { pushUndo(); over = inventAlphabet((Date.now() ^ (Math.random() * 1e9)) >>> 0, inventStyle); alpha = inventStyle; afterEdit(); studio.push(); shell.status(STYLES[inventStyle].toLowerCase() + ' script invented_'); }
+$('invent').onclick = invent; $('inventBtn').onclick = invent;
+$('latin').onclick = () => { pushUndo(); over = {}; alpha = 'latin'; afterEdit(); studio.push(); shell.status('latin skeletons restored_'); };
+
+/* ═════ content mutation / breeding ═════ */
+function mutateContent(c, amount, rnd) {
+  const g = { ...(c.g || {}) };
+  for (const ch of CHARSET) {
+    if (rnd() > amount * .55) continue;
+    const d = copyStrokes(ch in g ? parseG(g[ch]) : (BASE[ch] || []));
+    if (!d.length) continue;
+    for (const s of d) {
+      for (const p of s.p) if (rnd() < .35 + amount * .3) { p[0] = +(p[0] + (rnd() - .5) * 1.6 * amount).toFixed(2); p[1] = +(p[1] + (rnd() - .5) * 1.6 * amount).toFixed(2); }
+      if (s.p.length > 1 && rnd() < amount * .18) s.t = s.t === 'L' ? 'C' : s.t === 'C' ? 'L' : s.t;
+    }
+    if (rnd() < amount * .12 && d.length > 1) d.splice(Math.floor(rnd() * d.length), 1);
+    g[ch] = ser(d);
+  }
+  return { ...c, g };
+}
+function breedContent(a, b, rnd) { const g = {}; for (const ch of CHARSET) { const src = rnd() < .5 ? a.g || {} : b.g || {}; if (ch in src) g[ch] = src[ch]; } return { g, text: a.text, alpha: a.alpha === b.alpha ? a.alpha : 'hybrid' }; }
+
+/* ═════ shell, controls, studio ═════ */
+function fontName() { const a = alpha === 'latin' ? (Object.keys(over).length ? 'Custom' : 'Skeleton') : alpha === 'hybrid' ? 'Hybrid' : STYLES[alpha] || 'Invented'; return `${a} ${NIBS[state.nib]} ${weightNum()}${state.slant > 5 ? ' Oblique' : state.slant < -5 ? ' Backslant' : ''}`; }
+const weightNum = () => Math.round((100 + (state.weight - .12) / 1.28 * 800) / 10) * 10;
+function paintInfo() {
+  $('curG').textContent = cur; $('cornerGlyph').textContent = view === 'edit' ? 'editing ' + cur + ' · ' + tool : (Object.keys(over).length + ' redrawn');
+  $('cornerFont').textContent = fontName(); $('hdName').textContent = NIBS[state.nib].toLowerCase();
+  $('statGlyphs').textContent = CHARSET.length + (Object.keys(over).length ? ' · ' + Object.keys(over).length + ' custom' : '');
+  $('statPen').textContent = NIBS[state.nib].toLowerCase() + ' ' + weightNum();
+  $('playBtn').textContent = state.anim === 'still' ? '▶ Animate' : playing ? '❚❚ Pause' : '▶ Play';
+}
+function svgExport() {
+  const W = cv.width, H = cv.height, [, bg, inkCol, shCol] = pal(), sc = layout(W, H), parts = [];
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="100%" height="100%" fill="${bg}"/>`);
+  const defs = [], body = [];
+  sc.blocks.forEach((block, bi) => {
+    const pn = new SvgPen(); inkBlock(pn, block, sc.n, 1);
+    defs.push(`<g id="b${bi}" fill="currentColor">${pn.out.join('')}</g>`);
+    const w = effWeight() * block.s, r = Math.max(1, state.line * w);
+    let filter = '';
+    if (state.fill !== 'solid' || state.glow > 0) {
+      let f = `<filter id="fx${bi}" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">`, last = 'SourceGraphic';
+      if (state.fill === 'outline') { f += `<feMorphology in="SourceGraphic" operator="erode" radius="${f2(r)}" result="e"/><feComposite in="SourceGraphic" in2="e" operator="out" result="core"/>`; last = 'core'; }
+      if (state.fill === 'inline') { f += `<feMorphology in="SourceGraphic" operator="erode" radius="${f2(r)}" result="e1"/><feMorphology in="SourceGraphic" operator="erode" radius="${f2(r + Math.max(1, r * .7))}" result="e2"/><feComposite in="e1" in2="e2" operator="out" result="ring"/><feComposite in="SourceGraphic" in2="ring" operator="out" result="core"/>`; last = 'core'; }
+      if (state.glow > 0) f += `<feGaussianBlur in="${last}" stdDeviation="${f2(state.glow * Math.max(6, w * 2.2) / 2)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="${last}"/></feMerge>`;
+      defs.push(f + '</filter>'); filter = ` filter="url(#fx${bi})"`;
+    }
+    if (state.shadow !== 'none' && state.depth > 0) {
+      const dpx = state.depth * 6 * block.s, ax = Math.cos(RAD(state.shAngle)), ay = Math.sin(RAD(state.shAngle)), n = state.shadow === 'drop' ? 1 : Math.min(24, Math.max(1, Math.ceil(dpx / 2)));
+      for (let i = n; i >= 1; i--) body.push(`<use href="#b${bi}" color="${shCol}" transform="translate(${f2(ax * dpx * i / n)} ${f2(ay * dpx * i / n)})"/>`);
+    }
+    body.push(`<use href="#b${bi}" color="${inkCol}"${filter}/>`);
   });
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  for (const c of sc.caps) body.push(`<text x="${f2(c.x)}" y="${f2(c.y + c.size * .8)}" font-family="Geist Mono, monospace" font-size="${f2(c.size)}" fill="${inkCol}" opacity="${c.a}"${c.align === 'right' ? ' text-anchor="end"' : ''}>${esc(c.t)}</text>`);
+  return parts.join('') + `<defs>${defs.join('')}</defs>` + body.join('') + '</svg>';
 }
-wireSeg('segPalette','pal',v=>{ state.palette=v; });
-wireSeg('segFormat','fmt',v=>{ state.format=v; });
-wireSeg('segDialect','dialect',v=>{
-  state.dialect=v;
-  if(v==='oracle'){ document.getElementById('curvature').value=75; document.getElementById('complexity').value=65; }
-  else if(v==='matrix'){ document.getElementById('curvature').value=0; document.getElementById('complexity').value=85; }
-  else if(v==='monad'){ document.getElementById('shapes').value=80; document.getElementById('diacritics').value=70; }
-  else if(v==='memphis'){ document.getElementById('shapes').value=95; document.getElementById('curvature').value=40; }
-  ['curvature','complexity','shapes','diacritics'].forEach(k=>syncSlider(document.getElementById(k)));
-  if(window.DigiSynth) window.DigiSynth.chord(480, [1, 1.33, 1.6]);
-  requestDraw();
+const shell = createShell({
+  id: 'glyph-foundry', stage, canvas: cv, statusEl: $('statLine'), fpsEl: $('statFps'), exportsEl: $('exports'),
+  exports: ['png2', 'png4', 'svg', 'gif', 'mp4'], idle: 'foundry open_', onResize: resize,
+  png: s => { const c = document.createElement('canvas'); c.width = cv.width * s; c.height = cv.height * s; renderScene(c.getContext('2d'), c.width, c.height, { overlay: false }); sizeLayers(cv.width, cv.height); schedule(); return c; },
+  svg: svgExport,
+  keys: {
+    1: () => setView('specimen'), 2: () => setView('type'), 3: () => setView('edit'),
+    ArrowLeft: () => stepGlyph(-1), ArrowRight: () => stepGlyph(1), Enter: () => finishDraft(),
+    z: () => $('undo').click(), x: () => $('clearG').click(), i: () => $('inventG').click(), n: () => invent(),
+    Delete: () => { if (view === 'edit') { const d = copyStrokes(glyphDef(cur) || []); if (d.length) { pushUndo(); d.pop(); setGlyph(cur, d); } } },
+    Backspace: () => { if (view === 'edit') { const d = copyStrokes(glyphDef(cur) || []); if (d.length) { pushUndo(); d.pop(); setGlyph(cur, d); } } },
+    ' ': () => togglePlay(),
+    m: e => studio.mutate(e.shiftKey ? .85 : .3), M: () => studio.mutate(.85), b: () => studio.breed(), v: () => studio.toggleEvolve(),
+    ',': () => studio.back(), '.': () => studio.forward(), e: () => shell.actions.png2(),
+  },
+});
+function togglePlay() { if (state.anim === 'still') { state.anim = 'write'; animT = 0; controls.refresh(); studio.save(); } else playing = !playing; paintInfo(); schedule(); }
+$('playBtn').onclick = togglePlay;
+const controls = createControls(state, spec, (k, phase) => { if (k === 'anim') { animT = 0; playing = true; } schedule(); paintInfo(); if (phase === 'commit') studio.save(); });
+controls.mount($('g-pen'), ['nib', 'weight', 'angle', 'contrast', 'terminal', 'lines', 'rhythm']);
+controls.mount($('g-skel'), ['width', 'slant', 'corner', 'jitter']);
+controls.mount($('g-fx'), ['fill', 'line', 'shadow', 'depth', 'shAngle', 'glow']);
+controls.mount($('g-set'), ['palette', 'size', 'tracking', 'leading', 'anim', 'speed']);
+
+const PRESETS = [
+  { name: 'Grotesk', note: 'monoline, flat cut', params: { nib: 'mono', weight: .62, terminal: 'flat', palette: 'paper' } },
+  { name: 'Chancery', note: 'broad nib at 35°, italic', params: { nib: 'broad', weight: 1.05, angle: 35, contrast: .9, slant: 12, width: .86, corner: .5, palette: 'ink' } },
+  { name: 'Didone', note: 'horizontal nib — vertical stress', params: { nib: 'broad', weight: 1.15, angle: 0, contrast: .86, width: 1.08, palette: 'paper', tracking: .2 } },
+  { name: 'Pixel 8', note: 'bitmap cells', params: { nib: 'pixel', weight: .75, rhythm: 1, palette: 'terminal', shadow: 'drop', depth: .06, shAngle: 45 } },
+  { name: 'Neon tube', note: 'outlined monoline with glow', params: { nib: 'mono', weight: .7, terminal: 'round', fill: 'outline', line: .22, glow: .75, corner: .7, palette: 'neon' } },
+  { name: 'Prism 70s', note: 'parallel lines, rounded, extruded', params: { nib: 'lines', lines: 4, weight: 1.15, terminal: 'round', corner: .9, shadow: 'extrude', depth: .14, shAngle: 40, palette: 'ember', width: 1.12 } },
+  { name: 'Stencil', note: 'bridged slabs', params: { nib: 'stencil', weight: .95, rhythm: 1.1, terminal: 'flat', palette: 'blueprint' } },
+  { name: 'Dot matrix', note: 'beads on the skeleton', params: { nib: 'dots', weight: .5, rhythm: 1.5, palette: 'acid', glow: .25 } },
+  { name: 'Brush', note: 'tapered, hand-shaky', params: { nib: 'brush', weight: .95, angle: 20, contrast: .55, slant: 14, jitter: .3, corner: .6, palette: 'riso' } },
+  { name: 'Slab inline', note: 'slab serifs with an inline cut', params: { nib: 'mono', weight: .9, terminal: 'slab', fill: 'inline', line: .16, width: 1.15, palette: 'cobalt', shadow: 'extrude', depth: .08, shAngle: 135 } },
+  { name: 'Asemic', note: 'an invented script', invent: ['asemic', 811], params: { nib: 'broad', weight: .85, angle: 40, contrast: .85, slant: 8, corner: .3, palette: 'ink' } },
+  { name: 'Runes', note: 'angular invented script', invent: ['runic', 4242], params: { nib: 'mono', weight: .6, terminal: 'slab', palette: 'ember' } },
+  { name: 'Circuit', note: 'traces and pads', invent: ['circuit', 77], params: { nib: 'mono', weight: .42, terminal: 'round', palette: 'terminal', glow: .35 } },
+  { name: 'Loops', note: 'looped invented script', invent: ['loops', 3], params: { nib: 'brush', weight: .7, contrast: .6, angle: 30, palette: 'night' } },
+];
+const studio = createStudio({
+  id: 'glyph-foundry', spec, state, presets: PRESETS.map(p => ({ name: p.name, note: p.note, params: p.params })), defaults: DEFAULTS, canvas: cv, status: shell.status, thumbDelay: 400,
+  presetContent: p => {
+    const def = PRESETS.find(x => x.name === p.name);
+    if (def.invent) return { g: inventAlphabet(def.invent[1], def.invent[0]), text, alpha: def.invent[0] };
+    return alpha === 'latin' ? { g: over, text, alpha } : { g: {}, text, alpha: 'latin' };
+  },
+  groups: [['pen', 'Pen'], ['skel', 'Skeleton'], ['fx', 'Effects'], ['set', 'Setting']], contentLabel: 'Glyphs',
+  content: { get: () => ({ g: over, text, alpha }), set: c => { over = { ...(c.g || {}) }; if (typeof c.text === 'string') text = c.text; alpha = c.alpha || 'latin'; if (document.activeElement !== $('text')) $('text').value = text; }, mutate: mutateContent, breed: breedContent },
+  apply: () => { controls.refresh(); paintInfo(); schedule(); },
+  el: { presets: $('presets'), evolve: $('evolve'), trail: $('trail'), library: $('library') },
 });
 
-const cipherInput = document.getElementById('cipherText');
-if(cipherInput){
-  cipherInput.addEventListener('input', e=>{
-    state.cipherPhrase = e.target.value.toUpperCase();
-    if(window.DigiSynth) window.DigiSynth.click(900 + (e.target.value.length*40));
-    requestDraw();
-  });
+$('text').addEventListener('input', () => { text = $('text').value; schedule(); clearTimeout(saveT); saveT = setTimeout(() => studio.save(), 400); });
+$('code').addEventListener('focus', () => { $('code').value = studio.code(); });
+$('copy').onclick = async () => { $('code').value = studio.code(); try { await navigator.clipboard.writeText($('code').value); $('msg').textContent = 'copied_'; } catch { $('code').select(); $('msg').textContent = 'select and copy_'; } };
+$('apply').onclick = () => { if (studio.applyCode($('code').value)) $('msg').textContent = 'applied_'; };
+function setView(v) {
+  finishDraft(); view = v; hoverPt = null;
+  stage.querySelectorAll('.view-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  if (v === 'edit') shell.showHint('editing ' + cur + ' — click points on the grid; ← → change glyph');
+  paintInfo(); schedule();
 }
+stage.querySelectorAll('.view-seg button').forEach(b => b.onclick = () => setView(b.dataset.view));
+$('full').onclick = () => shell.full();
 
-const btnScan = document.getElementById('btnScanner');
-if(btnScan){
-  btnScan.addEventListener('click', ()=>{
-    state.scanning = !state.scanning;
-    btnScan.classList.toggle('primary', state.scanning);
-    btnScan.textContent = state.scanning ? '❚❚ Stop Beam' : '⚡ Scan Beam';
-    if(window.DigiSynth) window.DigiSynth.blip(state.scanning ? 1100 : 550);
-    if(state.scanning) requestAnimationFrame(draw);
-  });
-}
-
-/* Interactive Canvas Click */
-canvas.addEventListener('pointerdown', e=>{
-  const r = canvas.getBoundingClientRect();
-  const u = (e.clientX - r.left) / r.width;
-  const v = (e.clientY - r.top) / r.height;
-  state.seed = ((state.seed ^ ((u * 0x1ffff) | 0)) + ((v * 0x7ffff) | 0)) >>> 0;
-  if(window.DigiSynth) window.DigiSynth.chord(550, [1, 1.25, 1.5, 2]);
-  requestDraw();
-});
-
-document.getElementById('btnRandom').addEventListener('click',()=>{
-  state.seed=(Math.random()*0xffffffff)>>>0; requestDraw();
-});
-document.getElementById('btnRegen').addEventListener('click',()=>{
-  state.seed=(Math.random()*0xffffffff)>>>0;
-  if(window.DigiSynth) window.DigiSynth.glitch();
-  requestDraw();
-});
-document.getElementById('btnExport').addEventListener('click',exportPNG);
-window.addEventListener('resize',requestDraw);
-window.addEventListener('keydown',e=>{
-  if(e.key===' ' && !e.target.closest('input,button')){ e.preventDefault(); state.seed=(Math.random()*0xffffffff)>>>0; requestDraw(); }
-  if(e.key==='e' && !e.target.closest('input')) exportPNG();
-});
-
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(requestDraw);
-draw();
+new ResizeObserver(resize).observe(stage);
+paintInvent();
+if (!studio.loadLast()) studio.loadPreset(0);
+$('text').value = text;
+setView('specimen'); resize();
+document.fonts && document.fonts.ready.then(schedule);
+requestAnimationFrame(frame);
 </script>
-  <script src="/tools/shared/digi-shell.js"></script>
-  <script src="/nav-node.js" defer></script>
+<script src="/nav-node.js" defer></script>
 </body>
 </html>

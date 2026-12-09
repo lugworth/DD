@@ -1,57 +1,64 @@
 # Colony Display
 
-Live **animated + interactive** generative tool — an emulation of a handheld
-A/V device screen: a phosphor dot-matrix running Game-of-Life colonies that
-flicker, grow, and dissolve on dark teal glass, with CRT-style bloom.
-**Touch/click the screen** to splash a new colony into the simulation — the
-splash flashes cobalt and radiates ripple rings, just like poking the real
-device (ref: kindofdevice_ A/V app reel).
+**Slime-mould colonies** on a living display. Tens of thousands of agents —
+up to three species — sense, steer and lay trail, and between them they grow the
+vein networks *Physarum polycephalum* is famous for. Paint food to pull them,
+poison to push them, walls to route them, or stir them with your finger.
 
-Fifth sibling in the tools family — same shell, same rack UX. Open
-`index.html` in a browser. No build step, no dependencies — single
-self-contained file styled with the digidelic design system.
+Rebuilt in v2.0 on the shared studio kit (`tools/shared/studio.css` +
+`studio.js`). Open `index.html` in a browser — no build step, no dependencies.
 
 ## How it works
 
-Classic Conway Life (B3/S23, toroidal) drives the colonies at a slider-set
-tempo. Each cell carries a **phosphor energy** value — lit cells snap to
-full brightness, dead cells decay along a trail, which is what gives the
-display its glowing-ember flicker. A **vitality** term sparks small random
-colonies so the screen never goes dark. Rendering is two-pass: a crisp dot
-layer plus an additive blurred layer for bloom; the **diffusion** slider
-crossfades toward the fully blurred pass for the soft metaball-glow mode
-seen in the reference. Touched cells carry a heat value that tints them
-toward the splash color while it fades.
+The agent model after Jeff Jones (2010): each agent reads the trail field at
+three sensors ahead of it (left, centre, right — **sensor angle** apart and
+**sensor reach** away), turns toward the strongest reading by **turn**, steps
+forward at **speed**, and drops **deposit** into its species' trail map. Each
+step the maps **diffuse** (a 3×3 blur, mixed in) and **decay**.
 
-Beneath the dots runs a **pond wave field** (height/velocity ripple
-simulation with reflecting edges). Every touch plunges a gaussian into it:
-big round wavefronts expand across the screen, bounce off the walls, lift
-the brightness and swell the size of the dots they roll through, and stir
-the colony — cells on a passing crest sputter to life. Dragging pulls a
-wake. The wave field steps every frame regardless of the life tempo, so
-the surface always answers immediately, even paused.
+Species read their own trail as attraction and the others' through **rivalry**:
+positive avoids, negative merges, zero ignores. **Food** adds to every sensor
+reading (**food pull**), **repel** subtracts, **walls** stop agents and wipe
+trail. **Spin** adds a constant turn that curls the veins.
 
-## Parameter rack
+The display maps each species' trail through an exposure normalised by
+`deposit / (1 − decay)`, so changing deposit or decay doesn't blow out the
+picture, then adds glow and a screen — smooth, pixel, dot matrix or scanlines.
 
-| Section | Control | Effect |
-|---|---|---|
-| Seed | Hex readout + `⟳ Reseed` | Deterministic starting colonies |
-| Colony | Soup density | Fill rate of the seeded colony blobs |
-| | Vitality | Rate of spontaneous colony sparks |
-| | Phosphor decay | Trail length of dying cells |
-| | Tempo | Simulation steps per second |
-| Screen | Grid | Dot-matrix resolution (48²–160²) |
-| | Diffusion | Crisp dots ↔ soft blurred glow |
-| | Glow | Bloom intensity |
-| | Dot size | Dot diameter within its cell |
-| | Ripple power | Plunge depth, wave brightness gain, and colony stirring of the pond field |
-| Style | Palette | `Phosphor` (green on teal glass) · `Amber` · `Digidelic` (electric cobalt on void) |
-| | Sound | Tiny colony synth — births trigger pentatonic blips, density drives the filter |
+## Direct interaction
 
-`space` = reseed, `p` = play/pause, `e` = export PNG. Pointer down/drag on
-the canvas stamps colonies with ripples.
+| Tool | Does |
+|---|---|
+| Seed | drop a colony of the chosen species |
+| Food | paint attractor |
+| Repel | paint poison |
+| Wall | paint obstacles |
+| Stir | drag agents along with the pointer |
+| Erase | clear food and walls — right-click erases with any tool |
 
-## Export
+## Rack
 
-- `▶ Export PNG` — current frame at 2160×2160
-- `⏺ Rec 6s` — 6-second WebM clip of the live animation via `MediaRecorder`
+| Section | Controls |
+|---|---|
+| Paint | tools, seed species, brush, respawn, clear field |
+| Presets | Network, Foragers, Rivals, Tri-war, Cobweb, Cells, Vortex, Lace, Maze run, Ink veins, Riso merge, Poison |
+| Evolve | mutate, wild, breed, auto-evolve; mutation may change behaviour, colony, display and the painted field |
+| Behaviour | sensor angle, sensor reach, turn, speed, spin, deposit, decay, diffuse |
+| Colony | species, rivalry, food pull, agents, spawn pattern, field resolution |
+| Display | palette (bio, glass, ember, ice, neon, paper, ink), exposure, glow, screen |
+| Library / Export | saved looks; PNG ×2 / ×4 (crisp re-render), GIF, MP4, settings code (the painted field is run-length encoded inside it) |
+
+## Keys
+
+| Key | Action |
+|---|---|
+| Space | play / pause |
+| 1–6 | tools |
+| N | respawn the colonies |
+| X | clear the field |
+| M / ⇧M | mutate / wild mutation |
+| B | breed |
+| V | auto-evolve |
+| , / . | variant trail |
+| E | export PNG |
+| F | full screen |

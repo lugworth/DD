@@ -417,27 +417,27 @@ const TOOLS=[
     },
   },
   {
-    slug:'glyph-foundry', name:'Glyph Foundry', bg:'#0a0a0a',
-    blurb:'Specimen sheets of invented letterforms — asemic strokes, planetary stacks, Bauhaus primitives.',
-    tags:['animated','type'],
+    slug:'glyph-foundry', name:'Glyph Foundry', bg:'#0a0a0c',
+    blurb:'Skeleton type designer — draw a glyph\'s bones on a grid, dress them in broad nibs, pixels, prisms or stencils, then invent and evolve whole alphabets.',
+    tags:['interactive','type','animated'],
     draw(g,w,h,t){
-      const cols=6, rows=3, cw=w/cols, ch=h/rows;
-      const gen=((t/2600)|0);
-      const r=rng(gen*97+11);
-      g.strokeStyle='#eaff00'; g.lineWidth=1.6; g.lineCap='round';
-      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-        const px=x*cw+cw*0.5, py=y*ch+ch*0.5;
-        const s=Math.min(cw,ch)*0.3;
-        g.beginPath();
-        const n=2+((r()*3)|0);
-        for(let i=0;i<n;i++){
-          const a=r()*TAU, b=r()*TAU;
-          g.moveTo(px+Math.cos(a)*s,py+Math.sin(a)*s);
-          if(r()<0.5) g.lineTo(px+Math.cos(b)*s,py+Math.sin(b)*s);
-          else g.arc(px,py,s*(0.4+r()*0.6),a,b);
-        }
-        g.stroke();
-      }
+      const O=[]; for(let i=0;i<=28;i++){ const a=i/28*TAU; O.push([2.1+Math.cos(a)*2.1,3+Math.sin(a)*3]); }
+      const G=[[[[3.6,0],[0,0],[0,6]],[[0,3],[3,3]]],[O],[[[0,6],[0,0],[4,6],[4,0]]],[[[0,0],[4.2,0]],[[2.1,0],[2.1,6]]]];
+      const s=Math.min(w/24,h/9.5), x0=(w-20.7*s)/2, y0=(h-6*s)/2;
+      g.fillStyle='rgba(57,255,106,.14)';
+      for(let x=x0%(s/2);x<w;x+=s/2)for(let y=y0%(s/2);y<h;y+=s/2) g.fillRect(x,y,1,1);
+      const th=(30+45*Math.sin(t*0.0007))*Math.PI/180, nx=Math.cos(th)*s*0.55, ny=Math.sin(th)*s*0.55;
+      g.fillStyle='#f4f1ea'; g.beginPath();
+      G.forEach((gl,i)=>{ const ox=x0+i*5.5*s; for(const p of gl) for(let k=1;k<p.length;k++){
+        const a=[ox+p[k-1][0]*s,y0+p[k-1][1]*s], b=[ox+p[k][0]*s,y0+p[k][1]*s], sg=(b[0]-a[0])*ny-(b[1]-a[1])*nx>0?1:-1;
+        g.moveTo(a[0]+nx*sg,a[1]+ny*sg); g.lineTo(b[0]+nx*sg,b[1]+ny*sg); g.lineTo(b[0]-nx*sg,b[1]-ny*sg); g.lineTo(a[0]-nx*sg,a[1]-ny*sg); g.closePath();
+      } });
+      g.fill();
+      g.strokeStyle='#39ff6a'; g.fillStyle='#39ff6a'; g.lineWidth=1;
+      G.forEach((gl,i)=>{ const ox=x0+i*5.5*s; for(const p of gl){
+        g.beginPath(); p.forEach((q,k)=>k?g.lineTo(ox+q[0]*s,y0+q[1]*s):g.moveTo(ox+q[0]*s,y0+q[1]*s)); g.stroke();
+        if(p!==O) for(const q of p) g.fillRect(ox+q[0]*s-2,y0+q[1]*s-2,4,4);
+      } });
     },
   },
   {
@@ -456,73 +456,65 @@ const TOOLS=[
     },
   },
   {
-    slug:'colony-display', name:'Colony Display', bg:'#04100e',
-    blurb:'Life colonies on a phosphor dot matrix — liquid undulation, spectral refraction, touch splash.',
-    tags:['animated','interactive','sound'],
+    slug:'colony-display', name:'Colony Display', bg:'#020807',
+    blurb:'Slime-mould colonies — up to three Physarum species forage, fight and vein the screen; paint food, walls and poison to steer them.',
+    tags:['animated','interactive'],
     draw(g,w,h,t){
-      const N=22, cs=Math.min(w,h)/N*1.1;
-      const cols=Math.ceil(w/cs), rows=Math.ceil(h/cs);
-      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-        const v=Math.sin(x*0.7+t*0.0012)+Math.sin(y*0.9-t*0.0009)+Math.sin((x+y)*0.4+t*0.0006);
-        const e=(v+3)/6;
-        if(e<0.42) continue;
-        const und=0.6+0.4*Math.sin(t*0.0016+x*0.4+y*0.3);
-        g.fillStyle=e>0.86?`rgba(184,255,224,${und})`:`rgba(52,242,161,${(e*und).toFixed(2)})`;
-        g.beginPath(); g.arc((x+0.5)*cs,(y+0.5)*cs,cs*0.34*und,0,TAU); g.fill();
+      const r=rng(9), N=30, P=[];
+      for(let i=0;i<N;i++) P.push([r()*w,r()*h,r()*TAU]);
+      const E=[];
+      P.forEach((a,i)=>{ const d=P.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1]),j]).sort((x,y)=>x[0]-y[0]); for(const [,j] of d.slice(1,3)) if(i<j) E.push([i,j]); else if(!E.some(e=>e[0]===j&&e[1]===i)) E.push([j,i]); });
+      g.lineCap='round'; g.globalCompositeOperation='lighter';
+      for(const [i,j] of E){
+        const a=P[i], b=P[j], mx=(a[0]+b[0])/2+Math.sin(t*0.0005+a[2])*12, my=(a[1]+b[1])/2+Math.cos(t*0.0004+b[2])*12;
+        const pulse=0.55+0.45*Math.sin(t*0.002+a[2]*3);
+        for(const [lw,al] of [[6,.08],[2.2,.35*pulse],[.9,.9]]){ g.strokeStyle=`rgba(57,255,106,${al})`; g.lineWidth=lw; g.beginPath(); g.moveTo(a[0],a[1]); g.quadraticCurveTo(mx,my,b[0],b[1]); g.stroke(); }
+        const f=(t*0.00025+a[2])%1, u=1-f, x=u*u*a[0]+2*u*f*mx+f*f*b[0], y=u*u*a[1]+2*u*f*my+f*f*b[1];
+        g.fillStyle='rgba(198,255,58,.9)'; g.fillRect(x-1,y-1,2,2);
       }
+      g.globalCompositeOperation='source-over';
+      g.fillStyle='#ffd028'; for(const a of P.slice(0,3)){ g.beginPath(); g.arc(a[0],a[1],3.2,0,TAU); g.fill(); }
     },
   },
   {
-    slug:'signal-scope', name:'Signal Scope', bg:'#051208',
-    blurb:'Dual-beam phosphor harmonograph — detuned Lissajous figures that precess, and can be heard.',
-    tags:['animated','sound'],
+    slug:'signal-scope', name:'Signal Scope', bg:'#020604',
+    blurb:'Draw-to-beam vector scope — sketch a shape and the phosphor beam traces it, spins it in 3-D, mirrors it and morphs through a tape of shapes.',
+    tags:['animated','interactive'],
     draw(g,w,h,t){
-      const cx=w/2, cy=h/2, R=Math.min(w,h)*0.4;
-      g.strokeStyle='rgba(80,200,140,0.12)'; g.lineWidth=1;
-      for(let i=1;i<4;i++){ g.beginPath(); g.moveTo(0,h*i/4); g.lineTo(w,h*i/4); g.stroke(); }
-      for(const [col,ph] of [['#34f2a1',0],['#beff78',Math.PI/2]]){
-        g.strokeStyle=col; g.lineWidth=1.2; g.beginPath();
-        for(let i=0;i<=260;i++){
-          const th=i*0.05+t*0.0004;
-          const x=cx+Math.sin(3*th+ph)*R, y=cy+Math.sin(4*th+t*0.00022)*R*0.9;
-          i?g.lineTo(x,y):g.moveTo(x,y);
-        }
+      const cx=w/2, cy=h/2, R=Math.min(w,h)*0.38;
+      g.strokeStyle='rgba(15,58,28,.9)'; g.lineWidth=1;
+      for(let i=1;i<8;i++){ g.beginPath(); g.moveTo(w*i/8,0); g.lineTo(w*i/8,h); g.stroke(); }
+      for(let i=1;i<6;i++){ g.beginPath(); g.moveTo(0,h*i/6); g.lineTo(w,h*i/6); g.stroke(); }
+      const m=(Math.sin(t*0.0006)+1)/2, ry=t*0.0009, n=5;
+      const pt=k=>{ const a=k/400*TAU, sr=0.45+0.55*Math.abs(Math.cos(n*a/2)), rr=sr*(1-m)+m*(0.8+0.2*Math.sin(3*a)), x=Math.cos(a)*rr, y=Math.sin(a)*rr, z=Math.sin(a*2)*.3; return [cx+(x*Math.cos(ry)+z*Math.sin(ry))*R, cy+y*R]; };
+      g.globalCompositeOperation='lighter'; g.lineCap='round';
+      for(const [lw,col] of [[7,'rgba(57,255,106,.07)'],[2.2,'rgba(57,255,106,.55)'],[1,'rgba(220,255,230,.75)']]){
+        g.strokeStyle=col; g.lineWidth=lw; g.beginPath();
+        for(let k=0;k<=400;k++){ const [x,y]=pt(k); k?g.lineTo(x,y):g.moveTo(x,y); }
         g.stroke();
       }
+      const [hx,hy]=pt(Math.floor((t*0.12)%400)); const gr=g.createRadialGradient(hx,hy,0,hx,hy,10);
+      gr.addColorStop(0,'rgba(255,255,255,.95)'); gr.addColorStop(1,'rgba(57,255,106,0)'); g.fillStyle=gr; g.fillRect(hx-10,hy-10,20,20);
+      g.globalCompositeOperation='source-over';
     },
   },
   {
     slug:'circuit-matrix', name:'Circuit Matrix', bg:'#050505',
-    blurb:'Self-routing LED panel — traces corner at right angles, cap in solder pads, and re-route forever.',
+    blurb:'A paintable LED logic board — lay wire, drop electrons, stamp diodes, gates and clocks, and watch Wireworld signals race.',
     tags:['animated','interactive'],
     draw(g,w,h,t){
-      const cs=Math.max(7,Math.min(w,h)/15);
-      const cols=Math.ceil(w/cs), rows=Math.ceil(h/cs);
-      g.fillStyle='rgba(255,255,255,0.05)';
-      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){ g.beginPath(); g.arc((x+0.5)*cs,(y+0.5)*cs,cs*0.1,0,TAU); g.fill(); }
-      const pal=['#ffd028','#ff4b3a','#57d9a3','#7b5bff','#2d6eff'];
-      const r=rng(31);
-      g.lineCap='square'; g.lineJoin='miter';
-      for(let k=0;k<9;k++){
-        const col=pal[k%pal.length];
-        let x=1+((r()*(cols-2))|0), y=1+((r()*(rows-2))|0);
-        let dir=(r()*4)|0;
-        const len=5+((r()*8)|0);
-        const grow=Math.max(2,Math.min(len,2+((t*0.005+k*4)%(len+9))));
-        g.strokeStyle=col; g.lineWidth=cs*0.34;
-        g.beginPath(); g.moveTo((x+0.5)*cs,(y+0.5)*cs);
-        let ex=x, ey=y;
-        for(let i=0;i<grow;i++){
-          if(r()<0.32) dir=(dir+(r()<0.5?1:3))%4;
-          const nx=ex+[1,-1,0,0][dir], ny=ey+[0,0,1,-1][dir];
-          if(nx<0||ny<0||nx>=cols||ny>=rows) break;
-          ex=nx; ey=ny;
-          g.lineTo((ex+0.5)*cs,(ey+0.5)*cs);
-        }
-        g.stroke();
-        g.fillStyle=col;                       // solder pad at the end of the run
-        g.fillRect((ex+0.5)*cs-cs*0.5,(ey+0.5)*cs-cs*0.5,cs,cs);
-      }
+      const cs=Math.max(6,Math.min(w,h)/18), cols=Math.floor(w/cs), rows=Math.floor(h/cs), ox=(w-cols*cs)/2, oy=(h-rows*cs)/2;
+      const dot=(x,y,c,r=.36)=>{ g.fillStyle=c; g.beginPath(); g.arc(ox+(x+.5)*cs,oy+(y+.5)*cs,cs*r,0,TAU); g.fill(); };
+      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++) dot(x,y,'#161616',.3);
+      const loop=[], x0=2, y0=2, x1=cols-3, y1=rows-3;
+      for(let x=x0;x<x1;x++) loop.push([x,y0]); for(let y=y0;y<y1;y++) loop.push([x1,y]);
+      for(let x=x1;x>x0;x--) loop.push([x,y1]); for(let y=y1;y>y0;y--) loop.push([x0,y]);
+      const tap=[]; const my=Math.floor((y0+y1)/2); for(let x=x0+1;x<x1;x++) tap.push([x,my]);
+      const L=loop.length, step=Math.floor(t/120);
+      loop.forEach(p=>dot(p[0],p[1],'#4a3a08'));
+      tap.forEach(p=>dot(p[0],p[1],'#4a3a08'));
+      for(let e=0;e<4;e++){ const k=(step+e*Math.floor(L/4))%L; dot(...loop[k],'#ffffff',.42); dot(...loop[(k-1+L)%L],'#ffd028',.4); dot(...loop[(k-2+L)%L],'#ff6050',.34); }
+      const tk=step%(tap.length+6); if(tk<tap.length){ dot(...tap[tk],'#ffffff',.42); if(tk>0) dot(...tap[tk-1],'#34f2a1',.38); }
     },
   },
   {
@@ -672,38 +664,35 @@ const TOOLS=[
     },
   },
   {
-    slug:'overprint', name:'Overprint', bg:'#f3eee1',
-    blurb:'A riso press. Eight exotic plate engines — slime mould, quasicrystal, aggregation, tile collapse — overprinted through misregistered halftone screens.',
-    tags:['generative','print','plates'],
+    slug:'overprint', name:'Overprint', bg:'#f1ead8',
+    blurb:'Riso poster composer — drag type, shapes and photos onto spot-ink plates, then pull misregistered halftone prints and separations.',
+    tags:['interactive','upload'],
     draw(g,w,h,t){
-      g.fillStyle='#f3eee1'; g.fillRect(0,0,w,h);
-      const inks=[['#ff48b0',15,-1,1],['#0069b4',75,1.4,-0.6],['#ffd400',0,-0.5,-1.4]];
-      const cell=Math.max(4,w/26);
-      g.globalCompositeOperation='multiply';
-      for(const [hex,deg,ox,oy] of inks){
-        const a=deg*Math.PI/180, ca=Math.cos(a), sa=Math.sin(a);
-        const dx=ox*cell*0.5, dy=oy*cell*0.5;
-        g.fillStyle=hex; g.globalAlpha=0.85; g.beginPath();
-        const N=Math.ceil(Math.sqrt(w*w+h*h)/cell/2)+2;
+      g.fillStyle='#f1ead8'; g.fillRect(0,0,w,h);
+      const pw=Math.min(w*0.46,h*0.86/1.414), ph=pw*1.414, px=(w-pw)/2, py=(h-ph)/2;
+      g.fillStyle='rgba(0,0,0,.08)'; g.fillRect(px+4,py+5,pw,ph);
+      g.fillStyle='#f7f3e8'; g.fillRect(px,py,pw,ph);
+      const wob=Math.sin(t*0.0011)*2.2, cell=Math.max(3.2,pw/22);
+      const plates=[
+        ['#ffe800',0,  (x,y)=>Math.hypot(x-.52,y-.38)<.3?1:0, [-wob,.6]],
+        ['#ff48b0',15, (x,y)=>(x>.12&&x<.88&&((y>.26&&y<.34)||(y>.4&&y<.48)))?1:0, [wob,-.8]],
+        ['#0078bf',75, (x,y)=>y>.62&&y<.92?(Math.floor((y-.62)/.05)%2?0:1):(y<.6?Math.max(0,(.55-y)*.9):0), [.4,wob]],
+      ];
+      g.save(); g.beginPath(); g.rect(px,py,pw,ph); g.clip(); g.globalCompositeOperation='multiply';
+      for(const [hex,deg,cov,[dx,dy]] of plates){
+        const a=deg*Math.PI/180, ca=Math.cos(a), sa=Math.sin(a), N=Math.ceil((pw+ph)/cell)+2;
+        g.fillStyle=hex; g.beginPath();
         for(let v=-N;v<=N;v++)for(let u=-N;u<=N;u++){
-          const x=w/2+(u*cell)*ca-(v*cell)*sa+dx;
-          const y=h/2+(u*cell)*sa+(v*cell)*ca+dy;
-          if(x<-cell||y<-cell||x>w+cell||y>h+cell) continue;
-          const nx=(x/w-0.5)*6, ny=(y/h-0.5)*6;
-          const f=Math.cos(nx*1.7+t*0.0007)+Math.cos(ny*1.3-t*0.0005)+Math.cos((nx+ny)*1.1+deg);
-          const cov=Math.max(0,f/3*0.5+0.5-0.18);
-          const r=cell*0.6*Math.sqrt(cov);
-          if(r<0.4) continue;
-          g.moveTo(x+r,y); g.arc(x,y,r,0,Math.PI*2);
+          const x=px+pw/2+u*cell*ca-v*cell*sa+dx, y=py+ph/2+u*cell*sa+v*cell*ca+dy;
+          if(x<px-cell||y<py-cell||x>px+pw+cell||y>py+ph+cell) continue;
+          const c=cov((x-px)/pw,(y-py)/ph); if(c<=0) continue;
+          const r=cell*0.62*Math.sqrt(c); g.moveTo(x+r,y); g.arc(x,y,r,0,TAU);
         }
         g.fill();
       }
-      g.globalCompositeOperation='source-over'; g.globalAlpha=1;
-      g.strokeStyle='rgba(0,0,0,.55)'; g.lineWidth=1;
-      const m=Math.min(w,h)*0.07;
-      for(const [cx,cy] of [[m,m],[w-m,m],[m,h-m],[w-m,h-m]]){
-        g.beginPath(); g.moveTo(cx-5,cy); g.lineTo(cx+5,cy); g.moveTo(cx,cy-5); g.lineTo(cx,cy+5); g.stroke();
-      }
+      g.restore();
+      g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=1;
+      for(const [cx,cy] of [[px-6,py-6],[px+pw+6,py-6],[px-6,py+ph+6],[px+pw+6,py+ph+6]]){ g.beginPath(); g.moveTo(cx-4,cy); g.lineTo(cx+4,cy); g.moveTo(cx,cy-4); g.lineTo(cx,cy+4); g.stroke(); }
     },
   },
   {
