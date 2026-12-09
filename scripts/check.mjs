@@ -14,6 +14,7 @@
  *   · components/core.js ramps or tailwind.config.js colours that disagree with tokens.css
  *   · _ds_bundle.js out of date: a component export missing, or a source hash that no longer matches
  *   · system/index.html card list or _ds_manifest.json out of date (their generators' --check)
+ *   · an asset path that breaks at a page's live URL (Vercel cleanUrls drops the trailing slash)
  *   · a page without <html lang> or <title>
  * Warnings (reported, never fail):
  *   · a stylesheet or page with an infinite animation and no prefers-reduced-motion guard
@@ -209,6 +210,27 @@ function closeTo(hex, L, C, H) {
     if (!existsSync(join(ROOT, src))) { err('_ds_bundle.js', `source ${src} is gone`); continue; }
     const now = createHash('sha256').update(readFileSync(join(ROOT, src))).digest('hex').slice(0, 12);
     if (now !== hash) err('_ds_bundle.js', `${src} changed since it was bundled (${hash} → ${now})`);
+  }
+}
+
+/* ── 4e · clean URLs ───────────────────────────────────────────────── */
+/* vercel.json has cleanUrls: /tools/x/index.html is served at /tools/x — no
+   trailing slash — so a relative asset path loses a directory there. Assets
+   referenced from a page must still resolve at that URL. */
+if (JSON.parse(read('vercel.json')).cleanUrls) {
+  for (const f of htmlFiles) {
+    if (!f.includes('/')) continue;
+    const clean = '/' + f.replace(/\/index\.html$/, '').replace(/\.html$/, '');
+    const html = read(f);
+    const refs = [...html.matchAll(/<(?:link|script|img|iframe|source)\b[^>]*?\b(?:href|src)="([^"#?]+)/g),
+                  ...html.matchAll(/^\s*import\s[^'"]*?from\s+['"](\.{1,2}\/[^'"]+)['"]/gm)];
+    for (const m of refs) {
+      const ref = m[1];
+      if (/^(?:[a-z]+:|\/|\$\{)/i.test(ref)) continue;
+      const atClean = new URL(ref, 'https://x' + clean).pathname.slice(1);
+      if (!existsSync(join(ROOT, decodeURIComponent(atClean))))
+        err(f, `"${ref}" breaks at the live URL ${clean} (cleanUrls drops the trailing slash) — use /${new URL(ref, 'https://x/' + f).pathname.slice(1)}`);
+    }
   }
 }
 

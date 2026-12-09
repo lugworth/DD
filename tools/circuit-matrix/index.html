@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>digidelic — circuit matrix</title>
-<link rel="stylesheet" href="../../tokens.css">
-<link rel="stylesheet" href="../shared/digi-shell.css">
-<link rel="stylesheet" href="../shared/rack.css">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/tools/shared/digi-shell.css">
+<link rel="stylesheet" href="/tools/shared/rack.css">
 <style>
 header{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--border);background:var(--black);flex:none}
 .brand{display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid var(--border)}
@@ -241,11 +241,11 @@ footer .cell b{color:var(--white-soft);font-weight:400}
 <script type="module">
 'use strict';
 
-import { createParameterRack } from '../shared/parameter-rack.js';
-import { createHistoryManager } from '../shared/history-manager.js';
-import { ExportManager } from '../shared/export-manager.js';
-import { initAccessibility } from '../shared/accessibility.js';
-import { saveProject, loadProject } from '../shared/project-store.js';
+import { createParameterRack } from '/tools/shared/parameter-rack.js';
+import { createHistoryManager } from '/tools/shared/history-manager.js';
+import { ExportManager } from '/tools/shared/export-manager.js';
+import { initAccessibility } from '/tools/shared/accessibility.js';
+import { saveProject, loadProject } from '/tools/shared/project-store.js';
 
 /* ═══════════════════ RNG ═══════════════════ */
 function mulberry32(a){
@@ -1021,7 +1021,7 @@ initAccessibility();
 
 requestAnimationFrame(frame);
 </script>
-  <script src="../shared/digi-shell.js"></script>
+  <script src="/tools/shared/digi-shell.js"></script>
   <script src="/nav-node.js" defer></script>
 </body>
 </html>
