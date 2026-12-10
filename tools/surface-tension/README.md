@@ -1,98 +1,39 @@
 # Surface Tension
 
-Live **interactive** type tool — set a line of copy, then **press and hold**
-the canvas. Water pools under your finger as a metaball mass, and every
-character it touches gives way and sinks beneath it. Let go and the copy
-springs back.
+A **ripple tank**. Tap the water to make waves, draw walls, slits and shallow
+lenses, place wave sources — and watch the words on the pool floor bend through
+the moving surface, with caustics and highlights.
 
-Eleventh sibling in the tools family — same shell, same rack UX. Open
-`index.html` in a browser. No build step, no dependencies — single
-self-contained file styled with the digidelic design system.
+Rebuilt in v2.0 on the shared studio kit (`tools/shared/studio.css` + `studio.js`).
+Open `index.html` in a browser — no build step, no dependencies.
 
 ## How it works
 
-Holding spawns droplets at the pointer. They fall under gravity, damp with
-viscosity, and push each other apart so a held pour spreads into a mass
-rather than stacking into a thread. Each frame their **scalar field** is
-summed onto a 4px grid (classic metaball falloff); a threshold — the
-**surface tension** slider — turns that field into the water body.
+The surface is a height field updated with the 2-D wave equation (leapfrog on two
+buffers): `next = (2·h − prev + c²·speed²·∇²h) · damping`. Walls pin the height to
+zero, so waves reflect; lenses lower the local wave speed, so waves slow and bend;
+**Open sea** edges absorb in a sponge layer, **Tank walls** reflect. Point sources
+drive a cell with a sine; line sources drive a whole segment, making plane waves —
+enough for double-slit interference and focusing lenses.
 
-The body is consumed two ways: as an alpha mask upscaled for the filled
-styles, and through **marching squares** for the isoline styles, which trace
-the real boundary at several levels the way the reference does.
+Rendering samples the floor (pattern + your words) at an offset set by the
+surface slope (refraction), brightens it where the surface curvature focuses
+light (caustics), adds a highlight from a moving light, and tints it with water.
 
-The copy is laid out as **individual characters**, each its own body. A
-character whose centre reads above threshold accelerates downward; once the
-water lets go it springs home with damping. Sag depth and spring rate are
-both on sliders, and ghosts mark where each sunk letter started.
+## Tools
 
-## Parameter rack
+Drop (tap: drop · drag: wake) · Source (tap: point · drag: line) · Wall · Lens ·
+Erase (also right-click). Undo, Calm and Clear in the rack.
 
-| Section | Control | Effect |
-|---|---|---|
-| Copy | Text area | The headline; wraps into centred lines |
-| | Type size · Tracking · Column | Scale, letter spacing, measure width |
-| | Uppercase · Ghost origins | Case fold · faint marks at the original positions |
-| Water style | `Flood` | Solid mass, letters inside knocked out in the accent |
-| | `Contour` | Computed isolines only |
-| | `X-ray` | Isolines plus letters tinted inside the body |
-| | `Bleed` | Soft translucent wash |
-| | `Sink` | No water drawn at all — the copy just gives way |
-| Physics | Flow · Droplet · Gravity | Pour rate, droplet scale, fall speed |
-| | Viscosity · Surface tension · Dwell | Damping, how tightly the mass holds together, how long water lingers |
-| Give way | Sag · Recovery | How far letters sink · how fast they spring back |
-| | Isolines | Number of contour levels |
-| Style | Palette | `Crimson` · `Cobalt` · `Digidelic` · `Noir` |
-| | Format | 4:5 · 1:1 · 9:16 |
-| | Auto hold · Cursor ring | Idle demo pour · pointer readout |
+## Rack
 
-`e` = export PNG, `r` = reset.
+Floor text · Presets (Pool, Double slit, Lens, Rain, Harbour, Interference, Still
+water, Lava lamp) · Evolve (water, light, floor, walls & sources) · Water (speed,
+calm, rain, drops, source rate and strength, edges) · Light (refraction, caustics,
+highlights, light angle, tint) · Floor (seven palettes, six patterns, text size,
+tank resolution) · Library · Export (PNG ×2 / ×4, GIF, MP4, settings code).
 
-## Export
+## Keys
 
-- `▶ Export PNG` — the poster at its full format size
-- `⏺ Rec 6s` — 6-second WebM of a live pour via `MediaRecorder`
-
-## Sharing & history
-
-**⧉ Copy Link** copies a permalink encoding every rack setting, so a
-look can be shared as a URL. Note that this tool's canvas depends on
-input the URL can't carry — a dropped image, or a sheet you painted by
-hand — so a link restores the *settings*, not that content.
-`Ctrl+Z` / `Ctrl+Shift+Z` step through parameter **undo/redo**, and a
-**Share** button appears on devices with the Web Share API.
-
-## GIF capture
-
-**◉ GIF 3s** grabs 36 frames off the live canvas at 12.5fps and packs a
-looping GIF89a — useful where a WebM won't play inline (chat, forums,
-older clients). The encoder is written into the file rather than pulled
-from a CDN, so the tool stays dependency-free: colour is quantised to a
-6·6·6 cube plus a 40-step grey ramp with an ordered dither, then LZW
-packed. Capture is downscaled to 480px on the long edge; the pack step
-takes a second or two at the end.
-
-## Multi-touch pooling
-
-Every held finger is its own pour point, and the flow rate is shared
-between them rather than multiplied — so pooling in two places costs the
-same water as pooling in one, and the metaball field merges the pools
-where they meet.
-
-## Tilt
-
-On a handset, **Tilt** leans the gravity vector with the device, so a
-pool actually runs downhill as you turn the phone. It is opt-in because
-iOS requires an explicit permission gesture, and a refusal simply leaves
-gravity wherever the slider put it.
-
-## MP4 capture
-
-**▣ MP4 6s** encodes six seconds of H.264 with WebCodecs and muxes it
-here in-file — no library, keeping the tool dependency-free. MP4 plays
-inline in the places WebM does not: iOS, Twitter, Discord.
-
-The muxer writes a non-fragmented `ftyp`/`mdat`/`moov` with every sample
-in a single chunk, which keeps `stsc` and `stco` trivial and is
-perfectly legal. It needs a browser with `VideoEncoder`; without one the
-button says so and nothing else changes.
+Space play/pause · 1–5 tools · K calm · Z undo · X clear walls and sources · R rain on/off ·
+M / ⇧M mutate / wild · B breed · V evolve · , . trail · E PNG · F full screen.
