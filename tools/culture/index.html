@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Tools" name="Culture" subtitle="Paint living cells and filaments — they grow, divide, and pack into foam and labyrinths" viewport="1280x720" -->
+<!-- @dsCard group="Tools" name="Culture" subtitle="Cellular-automaton petri dish — Life-like, Generations, cyclic and larger-than-life rules; paint, stamp patterns, edit and evolve the rule" viewport="1280x720" -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,1166 +8,574 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/tools/shared/digi-shell.css">
 <link rel="stylesheet" href="/tools/shared/rack.css">
+<link rel="stylesheet" href="/tools/shared/studio.css">
 <style>
-header{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--border);background:var(--black);flex:none}
-.brand{display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid var(--border)}
-.brand .mark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
-.title-block h1{font-family:var(--font-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;line-height:1}
-.head-coords{margin-left:auto;display:flex;align-items:center;gap:20px;padding:0 20px;color:var(--white-dim);font-size:10px;letter-spacing:.18em}
-@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
-
-/* ── tool rail ── */
-.rail{
-  width:62px;flex:none;border-right:1px solid var(--border);background:var(--black);
-  display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;overflow-y:auto;
-}
-.rail button{
-  width:42px;height:42px;padding:0;font-size:17px;line-height:1;letter-spacing:0;
-  display:flex;align-items:center;justify-content:center;position:relative;
-}
-.rail .divider{width:30px;height:1px;background:var(--border);margin:4px 0;flex:none}
-.rail button.is-active{background:var(--accent);color:var(--black);border-color:var(--accent)}
-.rail button.is-active:hover{background:var(--accent);color:var(--black)}
-.rail .tag{
-  position:absolute;top:-3px;right:-3px;background:var(--green);color:var(--black);
-  font-size:7px;letter-spacing:0;padding:1px 3px;font-weight:700;
-}
-
-.stage{flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;padding:28px 28px 46px;background:var(--black-soft)}
-.frame::before,.frame::after{content:'';position:absolute;width:10px;height:10px;border:1px solid var(--accent);pointer-events:none}
-.frame::before{top:-6px;left:-6px;border-width:1px 0 0 1px}
-.frame::after{bottom:-6px;right:-6px;border-width:0 1px 1px 0}
-canvas#art{
-  display:block;background:#04060d;touch-action:none;cursor:crosshair;
-  transition:width 120ms var(--e-flow),height 120ms var(--e-flow),transform 120ms var(--e-flow),opacity 120ms var(--e-flow),filter 120ms var(--e-flow),background-color 160ms var(--e-flow);
-  will-change:transform;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-.stage .hint{
-  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
-  color:var(--white-dim);font-size:10px;letter-spacing:.18em;text-transform:uppercase;pointer-events:none;text-align:center;
-}
-
-.rack{width:340px;flex:none;border-left:1px solid var(--border);background:var(--black);display:flex;flex-direction:column;min-height:0}
-.sect-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.sect-head h2{font-family:var(--font-display);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.2em}
-.sect-note{color:var(--white-dim);font-size:9px;letter-spacing:.1em;margin-top:8px;line-height:1.7}
-.sect-note b{color:var(--white-soft);font-weight:400}
-
-button{
-  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  background:transparent;color:var(--white);border:1px solid var(--border-hi);
-  height:36px;padding:0 14px;cursor:pointer;
-  transition:color var(--d-fast) var(--e-snap),background var(--d-fast) var(--e-snap),border-color var(--d-fast) var(--e-snap);
-}
-button:hover{background:var(--white);color:var(--black);border-color:var(--white)}
-button.primary{background:var(--accent);color:var(--black);border-color:var(--accent);font-weight:600}
-button.primary:hover{background:var(--white);border-color:var(--white)}
-button.is-rec{background:var(--pink);border-color:var(--pink);color:var(--black)}
-button:disabled{opacity:.5;cursor:default}
-.param .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.param .lab .val{font-size:11px;color:var(--accent);letter-spacing:.06em;min-width:52px;text-align:right;font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";transition:color var(--d-fast) var(--e-snap),opacity 80ms ease}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-5px;
-  background:var(--white);border:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform;
-}
-input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{background:var(--accent)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
-input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--white);border:0;border-radius:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform}
-input[type=range]:hover::-moz-range-thumb{background:var(--accent)}
-input[type=range]:active::-moz-range-thumb{transform:scale(1.18)}
-
-.checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
-.chk{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--white-soft)}
-.chk input{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:1px solid var(--border-hi);background:var(--black-panel);cursor:pointer;flex:none}
-.chk input:checked{background:var(--accent);border-color:var(--accent)}
-
-.seg{display:flex;border:1px solid var(--border-hi);flex-wrap:wrap}
-.seg button{flex:1 1 40%;border:0;border-right:1px solid var(--border);border-bottom:1px solid var(--border);height:32px;font-size:10px;letter-spacing:.1em}
-.seg button:last-child{border-right:0}
-.seg button.wide{flex:1 1 100%;border-right:0}
-.seg button.is-active{background:var(--accent);color:var(--black);font-weight:600}
-.seg button.is-active:hover{background:var(--accent);color:var(--black)}
-
-.actions{display:flex;gap:8px;padding:16px 18px;border-top:1px solid var(--border);background:var(--black);flex-wrap:wrap}
-.actions button{flex:1;height:42px;min-width:78px}
-footer .cell b{color:var(--white-soft);font-weight:400}
-
-@media (max-width:980px){
-  body{overflow:auto}
-  .app{height:auto;min-height:100%}  /* page scrolls as one column; footer follows the rack */
-  main{flex-direction:column}
-  .rail{width:100%;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--border)}
-  .rail .divider{width:1px;height:30px;margin:0 4px}
-  .rack{width:100%;border-left:0;border-top:1px solid var(--border)}
-  .stage{padding:18px;min-height:56vh}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+:root{ --accent:#1b57ff; --accent-text:#6f9bff; }
+.stage{background:#05070d}
+.bits{display:grid;grid-template-columns:44px repeat(9,minmax(0,1fr));gap:4px;align-items:center;margin-bottom:6px}
+.bits span{font-size:9px;letter-spacing:.16em;color:var(--white-dim)}
+.bits button{height:28px;padding:0;font-size:10px;letter-spacing:0}
+.bits button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--black)}
+.fam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.fam button{height:30px;padding:0 2px;font-size:9px;letter-spacing:.08em}
+.fam button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.rule-line{display:grid;grid-template-columns:1fr auto;gap:6px;margin:4px 0 10px}
+.rule-line input{height:34px;background:var(--black-panel);border:1px solid var(--border);color:var(--white);font:12px var(--font-mono);padding:0 10px;letter-spacing:.06em;min-width:0}
+.rule-line button{height:34px}
+.stamp-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.stamp-row button{height:30px;padding:0 2px;font-size:9px;letter-spacing:.06em}
+.stamp-row button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.ruleparams[hidden]{display:none}
 </style>
 </head>
 <body>
 <div class="app">
-
   <header>
     <div class="brand"><span class="mark">digi<em>delic</em></span></div>
     <div class="title-block">
       <h1>Culture</h1>
-      <div class="sub">differential growth studio · paint it alive</div>
+      <div class="sub">cellular-automaton petri dish · rule lab</div>
     </div>
-    <div class="head-coords">
-      <span>A1.2</span><span>X.06</span><span id="headSize">1080 × 1080 px</span><span class="live">live</span>
-    </div>
+    <div class="head-coords"><span>A1.2</span><span>X.0B</span><span id="hdRule">—</span><span class="live">live</span></div>
   </header>
 
   <main>
-    <nav class="rail" aria-label="tools">
-      <button id="tCells" data-tool="cells" class="is-active" title="Cell brush — seeds that divide and pack">✺</button>
-      <button id="tFilament" data-tool="filament" title="Filament brush — a line that grows and folds">〰</button>
-      <button id="tRing" data-tool="ring" title="Ring — a closed loop that buckles into a labyrinth">◯</button>
-      <button id="tSpray" data-tool="spray" title="Spray — scattered seeds">⁙</button>
-      <button id="tErase" data-tool="erase" title="Erase">⌫</button>
-      <span class="divider"></span>
-      <button id="btnFreeze" title="Freeze growth">❄<span class="tag" id="freezeTag" hidden>OFF</span></button>
-      <button id="btnSeed" title="Drop a seed colony in the middle">◉</button>
-      <button id="btnClear" title="Clear the dish">🗑</button>
-    </nav>
+    <div class="stage" id="stage" data-tool="draw">
+      <canvas class="art" id="art" role="img" aria-label="Cellular automaton dish. Paint cells, stamp patterns and watch the rule grow them."></canvas>
+      <span class="corner tl">DISH ▶ <span id="cornerRule">—</span></span>
+      <span class="corner tr" id="cornerTool">DRAW</span>
+      <span class="corner bl" id="cornerGen">gen 0</span>
+      <span class="corner br" id="cornerGrid">—</span>
+      <span class="hint" hidden></span>
+      <button class="exit" type="button">× Exit full screen</button>
+    </div>
 
-    <section class="stage" aria-label="canvas">
-      <span class="corner tl">DISH ▶ OUT</span>
-      <span class="corner tr">B6</span>
-      <span class="corner bl" id="cornerTool">brush · cells</span>
-      <span class="corner br" id="cornerFmt">1:1</span>
-      <div class="frame"><canvas id="art"></canvas></div>
-      <span class="hint">drag to paint · everything you plant keeps growing</span>
-    </section>
-
-    <aside class="rack" aria-label="parameter rack">
+    <aside class="rack" aria-label="Culture rack">
       <div class="rack-scroll">
-
         <div class="sect">
-          <div class="sect-head"><h2>Growth</h2><span class="coord">S.00</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="blob-lab">Blob size</span><span class="val" data-val="blob"></span></div>
-            <input aria-labelledby="blob-lab" type="range" id="blob" min="4" max="100" step="1" value="27">
+          <div class="sect-head"><h2>Inoculate</h2><span class="coord">S.00</span></div>
+          <div id="palette" aria-label="Tools"></div>
+          <div id="stampBox" hidden>
+            <span class="seg-label">Pattern · r rotates</span>
+            <div class="stamp-row" id="stamps" role="group" aria-label="Patterns"></div>
           </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="excite-lab">Excitability</span><span class="val" data-val="excite"></span></div>
-            <input aria-labelledby="excite-lab" type="range" id="excite" min="0" max="100" step="1" value="95">
+          <div id="g-brush"></div>
+          <div class="row-btns">
+            <button type="button" id="reseed" title="clear and seed again (n)">✣ Reseed</button>
+            <button type="button" id="clear" title="empty the dish (x)">⌫ Clear</button>
+            <button type="button" id="stepBtn2" title="one generation (s)">⇥ Step</button>
           </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="inflate-lab">Inflation</span><span class="val" data-val="inflate"></span></div>
-            <input aria-labelledby="inflate-lab" type="range" id="inflate" min="0" max="100" step="1" value="0">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="stiff-lab">Stiffness</span><span class="val" data-val="stiff"></span></div>
-            <input aria-labelledby="stiff-lab" type="range" id="stiff" min="0" max="100" step="1" value="30">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="chaos-lab">Chaos</span><span class="val" data-val="chaos"></span></div>
-            <input aria-labelledby="chaos-lab" type="range" id="chaos" min="0" max="100" step="1" value="18">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="speed-lab">Speed</span><span class="val" data-val="speed"></span></div>
-            <input aria-labelledby="speed-lab" type="range" id="speed" min="0" max="100" step="1" value="50">
-          </div>
-          <div class="sect-note">
-            <b>Excitability</b> drives division and node insertion ·
-            <b>Inflation</b> pushes the colony outward ·
-            <b>Stiffness</b> holds neighbours together ·
-            <b>Chaos</b> jitters everything.
-          </div>
+          <div class="sect-note">Draw and Spray add live cells · Stamp drops a pattern (gliders, guns, methuselahs) · Erase clears · right-click erases.</div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Brush</h2><span class="coord">S.01</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="brush-lab">Brush size</span><span class="val" data-val="brush"></span></div>
-            <input aria-labelledby="brush-lab" type="range" id="brush" min="10" max="260" step="1" value="70">
+          <div class="sect-head"><h2>Rule</h2><span class="coord">S.01</span></div>
+          <div class="fam" id="family" role="group" aria-label="Rule family"></div>
+          <div class="rule-line"><input type="text" id="ruleText" aria-label="Rule string" spellcheck="false"><button type="button" id="ruleApply" title="parse and use this rule">Use</button></div>
+          <div class="ruleparams" id="bsBox">
+            <div class="bits" id="bitsB" role="group" aria-label="Born with"><span>BORN</span></div>
+            <div class="bits" id="bitsS" role="group" aria-label="Survive with"><span>STAY</span></div>
+            <div id="genBox"></div>
           </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="weight-lab">Line weight</span><span class="val" data-val="weight"></span></div>
-            <input aria-labelledby="weight-lab" type="range" id="weight" min="1" max="14" step="0.5" value="3">
-          </div>
+          <div class="ruleparams" id="cycBox"></div>
+          <div class="ruleparams" id="ltlBox"></div>
+          <div class="sect-note" id="ruleNote">B = neighbour counts that bring a dead cell to life · S = counts that keep a live one.</div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Style & Palettes</h2><span class="coord">S.02</span></div>
-          <div class="param">
-            <div class="lab"><span class="name">Palette</span></div>
-            <div class="seg" id="segPalette" role="group" aria-label="palette" style="flex-wrap:wrap">
-              <button data-pal="digidelic" class="is-active" style="flex:1 1 30%">Digidelic</button>
-              <button data-pal="acid" style="flex:1 1 30%">Acid</button>
-              <button data-pal="laser" style="flex:1 1 30%">Laser</button>
-              <button data-pal="cobalt" style="flex:1 1 30%">Cobalt</button>
-              <button data-pal="spore" style="flex:1 1 30%">Spore</button>
-              <button data-pal="bone" style="flex:1 1 30%">Bone</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Format</span></div>
-            <div class="seg" id="segFormat" role="group" aria-label="format">
-              <button data-fmt="11" class="is-active">1:1</button>
-              <button data-fmt="45">4:5</button>
-              <button data-fmt="169" class="wide">16:9</button>
-            </div>
-          </div>
-          <div class="checks">
-            <label class="chk"><input type="checkbox" id="glow" checked> Bloom</label>
-            <label class="chk"><input type="checkbox" id="fillCells"> Solid cells</label>
-            <label class="chk"><input type="checkbox" id="ring" checked> Cursor ring</label>
-          </div>
+          <div class="sect-head"><h2>Presets</h2><span class="coord">S.02</span></div>
+          <div id="presets"></div>
         </div>
 
+        <div class="sect">
+          <div class="sect-head"><h2>Evolve</h2><span class="coord">S.03</span></div>
+          <div id="evolve"></div>
+          <span class="seg-label" style="margin-top:4px">Variant trail</span>
+          <div id="trail"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Dish</h2><span class="coord">S.04</span></div>
+          <div id="g-dish"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Look</h2><span class="coord">S.05</span></div>
+          <div id="g-look"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Library</h2><span class="coord">S.06</span></div>
+          <div id="library"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Export</h2><span class="coord">S.07</span></div>
+          <div id="exports"></div>
+          <label for="code" class="sect-note" style="display:block;margin:14px 0 8px">Settings code — the rule, the dish and the look in one string.</label>
+          <textarea id="code" spellcheck="false"></textarea>
+          <div class="row-btns"><button type="button" id="copy">Copy code</button><button type="button" id="apply">Apply code</button></div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="sect-note">keys · space play/pause · s step · 1–4 tools · r rotate pattern · n reseed · x clear · m mutate · ⇧m wild · b breed · v evolve · , . trail · e png · f full screen</div>
+        </div>
       </div>
 
       <div class="actions">
-        <button id="btnMitosisShock" style="color:#00d9ff">⚡ Mitosis Surge</button>
-        <button id="btnRecord">⏺ Rec 6s</button>
-        <button id="btnExport" class="primary">▶ Export PNG</button>
-        <button id="btnGif" title="capture a 3s looping GIF">◉ GIF 3s</button>
-        <button id="btnMp4" title="capture 6s as MP4 — plays inline where WebM does not">▣ MP4 6s</button>
-        <button id="btnLapse" title="timelapse — ~34s of growth packed into a short loop">◷ Lapse</button>
-        <button id="btnLink" title="copy a link to these settings">⧉ Copy Link</button>
-        <button id="btnSave" title="save the dish — cells, filaments and settings">⤓ Dish</button>
-        <button id="btnOpen" title="load a saved dish">⤒ Open</button>
-        <button id="btnShare" hidden>⇪ Share</button>
+        <button class="primary" id="play" type="button"></button>
+        <button id="stepBtn" type="button" title="advance one generation (s)">⇥ Step</button>
+        <button id="full" type="button" title="full screen (f)">⛶ Full</button>
       </div>
     </aside>
   </main>
 
   <footer>
-    <div class="cell">sys <b>culturegen v1.0</b></div>
-    <div class="cell">cells <b id="statCells">0</b></div>
-    <div class="cell">nodes <b id="statNodes">0</b></div>
-    <div class="cell">divisions <b id="statDiv">0</b></div>
-    <div class="cell fill">session authenticated · awaiting input_</div>
+    <div class="cell">sys <b>culture v2.0</b></div>
+    <div class="cell">dish <b id="statGrid">—</b></div>
+    <div class="cell">alive <b id="statPop">—</b></div>
+    <div class="cell">rate <b id="statFps">—</b></div>
+    <div class="cell fill" id="statLine" aria-live="polite">dish ready · inoculate_</div>
   </footer>
 </div>
 
-<script>
-'use strict';
+<script src="/tools/shared/digi-shell.js"></script>
+<script type="module">
+import { $, clamp, mulberry32, createControls, createStudio, createShell, onCanvasPointer, createPalette, el, hexToRgb } from '/tools/shared/studio.js';
 
-const TAU=Math.PI*2;
-const FORMATS={ '11':[1080,1080], '45':[1080,1350], '169':[1920,1080] };
-const PALETTES={
-  digidelic:{ bg:'#000000', ramp:['#eaff00','#ff2d87','#00d9ff','#39ff6a','#2d6cff'], hi:'#ffffff' },
-  acid:{ bg:'#020d04', ramp:['#39ff6a','#eaff00','#00d9ff','#ffffff'], hi:'#eaff00' },
-  laser:{ bg:'#08020e', ramp:['#ff2d87','#00d9ff','#c800ff','#ffffff'], hi:'#ff2d87' },
-  cobalt:{ bg:'#04060d', ramp:['#1b57ff','#2f7bff','#0f3ddb'], hi:'#8fb6ff' },
-  spore:{ bg:'#0a0704', ramp:['#ff7a1a','#ffc247','#ff3b30'], hi:'#fff0c9' },
-  bone:{ bg:'#f2efe7', ramp:['#1a1814','#3f3a30','#6b6152'], hi:'#a8452c' },
+const cv = $('art'), stage = $('stage'), ctx = cv.getContext('2d');
+
+/* ═════ rules ═════ */
+// life: { f:'life', b:[..], s:[..] } · gen: + c (states) · cyc: { n, t, r, nb } · ltl: { r, b:[lo,hi], s:[lo,hi] }
+const FAMILIES = { life: 'Life-like', gen: 'Generations', cyc: 'Cyclic', ltl: 'Larger' };
+function ruleString(R) {
+  if (R.f === 'life') return `B${R.b.join('')}/S${R.s.join('')}`;
+  if (R.f === 'gen') return `B${R.b.join('')}/S${R.s.join('')}/C${R.c}`;
+  if (R.f === 'cyc') return `CYC N${R.n},T${R.t},R${R.r},${R.nb === 'vn' ? 'VN' : 'M'}`;
+  return `R${R.r},B${R.b[0]}-${R.b[1]},S${R.s[0]}-${R.s[1]}`;
+}
+function parseRule(str) {
+  const s = String(str).trim().toUpperCase().replace(/\s+/g, '');
+  let m;
+  if ((m = s.match(/^CYC?N(\d+),?T(\d+),?R(\d+),?(VN|M)?$/))) return { f: 'cyc', n: clamp(+m[1], 2, 24), t: clamp(+m[2], 1, 40), r: clamp(+m[3], 1, 3), nb: m[4] === 'VN' ? 'vn' : 'moore' };
+  if ((m = s.match(/^R(\d+),(?:C\d+,)?(?:M\d,)?(?:B(\d+)(?:-|\.\.)(\d+),S(\d+)(?:-|\.\.)(\d+)|S(\d+)(?:-|\.\.)(\d+),B(\d+)(?:-|\.\.)(\d+))(?:,N\w+)?$/))) {
+    const r = clamp(+m[1], 1, 8); return m[2] ? { f: 'ltl', r, b: [+m[2], +m[3]], s: [+m[4], +m[5]] } : { f: 'ltl', r, b: [+m[8], +m[9]], s: [+m[6], +m[7]] };
+  }
+  if ((m = s.match(/^B([0-8]*)\/S([0-8]*)(?:\/C?(\d+))?$/))) {
+    const b = [...new Set([...m[1]].map(Number))].sort(), ss = [...new Set([...m[2]].map(Number))].sort(), c = m[3] ? clamp(+m[3], 2, 24) : 2;
+    return c > 2 ? { f: 'gen', b, s: ss, c } : { f: 'life', b, s: ss };
+  }
+  if ((m = s.match(/^([0-8]*)\/([0-8]*)(?:\/(\d+))?$/))) {   // S/B notation
+    const ss = [...new Set([...m[1]].map(Number))].sort(), b = [...new Set([...m[2]].map(Number))].sort(), c = m[3] ? clamp(+m[3], 2, 24) : 2;
+    return c > 2 ? { f: 'gen', b, s: ss, c } : { f: 'life', b, s: ss };
+  }
+  return null;
+}
+let rule = parseRule('B3/S23');
+
+/* ═════ palettes: background, ghost, alive young→old, dying ═════ */
+const PALETTES = {
+  agar:   ['Agar', '#f1ead8', '#d9cfb4', ['#1b57ff', '#00a3a3', '#2e8b57', '#7a8a2a'], ['#c8102e', '#e8a33d']],
+  neon:   ['Neon', '#05070d', '#101a33', ['#ffffff', '#00d9ff', '#2d6cff', '#c800ff'], ['#ff2d87', '#6a1040']],
+  bio:    ['Bio', '#020807', '#0a2218', ['#c6ff3a', '#39ff6a', '#12b39b', '#0a5a4a'], ['#2be0c8', '#0b3a32']],
+  ember:  ['Ember', '#0a0302', '#2a0c06', ['#fff2a8', '#ffb000', '#ff6050', '#8a1a1a'], ['#ff3b1f', '#4a0a05']],
+  ink:    ['Ink', '#f4f1ea', '#e4ded0', ['#111111', '#333333', '#555555', '#777777'], ['#c8102e', '#e0b4b4']],
+  cobalt: ['Cobalt', '#1b57ff', '#2a63ff', ['#ffffff', '#cfe0ff', '#9dbbff', '#7ea4ff'], ['#ffd028', '#0a1a8a']],
+  stain:  ['Gram stain', '#f4e9f0', '#ead6e2', ['#5b1a8c', '#8a3fb0', '#c45ab3', '#e091c9'], ['#d6336c', '#f2b8cf']],
 };
-
-const state={
-  tool:'cells', palette:'digidelic', fmt:'11',
-  W:1080, H:1080,
-  frozen:false, painting:false,
-  pointer:{x:540,y:540}, last:null,
-  divisions:0, activeFil:null, pointerIn:false,
+const SEEDS = [['soup', 'Soup'], ['dish', 'Dish'], ['full', 'Full'], ['spots', 'Spots'], ['line', 'Line'], ['cross', 'Cross'], ['blank', 'Blank']];
+const spec = {
+  speed:   { type: 'range', label: 'Speed', min: 1, max: 60, step: 1, group: 'dish', fmt: v => v + ' gen/s' },
+  seed:    { type: 'choice', label: 'Seed', options: SEEDS, group: 'dish' },
+  density: { type: 'range', label: 'Density', min: .02, max: .7, step: .01, group: 'dish' },
+  dish:    { type: 'bool', label: 'Round dish', group: 'dish' },
+  wrap:    { type: 'bool', label: 'Wrap edges', group: 'dish' },
+  revive:  { type: 'bool', label: 'Reseed when it dies', group: 'dish', evolve: false },
+  res:     { type: 'choice', label: 'Grid', options: [[128, '128'], [192, '192'], [256, '256'], [320, '320'], [400, '400']], evolve: false },
+  palette: { type: 'choice', label: 'Palette', options: Object.entries(PALETTES).map(([k, v]) => [k, v[0]]), group: 'look' },
+  trail:   { type: 'range', label: 'Trail', min: 0, max: .97, step: .01, group: 'look' },
+  age:     { type: 'range', label: 'Age colouring', min: 0, max: 1, step: .01, group: 'look' },
+  cell:    { type: 'choice', label: 'Cell', options: [['square', 'Square'], ['gap', 'Gap'], ['round', 'Round']], group: 'look' },
+  brush:   { type: 'range', label: 'Brush', min: 1, max: 12, step: 1, evolve: false, fmt: v => v + ' cells' },
 };
-const sliders=['blob','excite','inflate','stiff','chaos','speed','brush','weight'];
-function params(){
-  const g=id=>parseFloat(document.getElementById(id).value);
-  const c=id=>document.getElementById(id).checked;
-  return {
-    blob:g('blob'), excite:g('excite')/100, inflate:g('inflate')/100,
-    stiff:g('stiff')/100, chaos:g('chaos')/100, speed:g('speed')/100,
-    brush:g('brush'), weight:g('weight'),
-    glow:c('glow'), fillCells:c('fillCells'), ring:c('ring'),
-    palette:state.palette,
-  };
-}
-/* blob size slider → world radius / node spacing */
-function unitR(p){ return 3+p.blob*0.42; }
+const DEFAULTS = { speed: 20, seed: 'soup', density: .32, dish: true, wrap: false, revive: true, res: 256, palette: 'agar', trail: .82, age: .6, cell: 'square', brush: 2 };
+const state = { ...DEFAULTS };
 
-/* ═══════════════════ COLONY ═══════════════════
-   cells   — discs that inflate, shove each other apart, and divide
-   fils    — polylines whose nodes repel, spring to neighbours, and
-             gain new nodes wherever the line stretches (differential growth) */
-const cells=[];                       // {x,y,r,tint}
-const fils=[];                        // {pts:[{x,y}], closed, tint}
-const MAX_CELLS=2600, MAX_NODES=5200;
-function nodeCount(){ let n=0; for(const f of fils) n+=f.pts.length; return n; }
+/* ═════ grid ═════ */
+let GW = 2, GH = 2, S = new Uint8Array(4), N = new Uint8Array(4), AGE = new Uint16Array(4), GHOST = new Uint8Array(4), MASK = new Uint8Array(4), gen = 0, pop = 0;
+let SAT = new Int32Array(4);
+const icv = document.createElement('canvas'), ictx = icv.getContext('2d');
+let img = null, u32 = null, cs = 1, OX = 0, OY = 0;
+function alloc() {
+  const gw = +state.res, gh = Math.max(16, Math.round(gw * cv.height / Math.max(1, cv.width)));
+  if (gw === GW && gh === GH) return false;
+  GW = gw; GH = gh; const n = GW * GH;
+  S = new Uint8Array(n); N = new Uint8Array(n); AGE = new Uint16Array(n); GHOST = new Uint8Array(n); MASK = new Uint8Array(n);
+  icv.width = GW; icv.height = GH; img = ictx.createImageData(GW, GH); u32 = new Uint32Array(img.data.buffer);
+  buildMask(); $('statGrid').textContent = $('cornerGrid').textContent = `${GW}×${GH}`;
+  return true;
+}
+function buildMask() { const cx = GW / 2, cy = GH / 2, r = Math.min(GW, GH) / 2 - 1; for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) MASK[y * GW + x] = !state.dish || (x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 <= r * r ? 1 : 0; }
 
-function addCell(x,y,r,tint){
-  if(cells.length>=MAX_CELLS) return;
-  cells.push({x,y,r,tint:tint!==undefined?tint:Math.random()});
-}
-function addFil(pts,closed,tint){
-  fils.push({pts,closed:!!closed,tint:tint!==undefined?tint:Math.random()});
-  return fils[fils.length-1];
-}
-
-/* ── uniform grid so neighbour queries stay cheap ── */
-const hash={ heads:null, next:null, cols:0, rows:0, size:1 };
-function buildHash(items,size,W,H){
-  const cols=Math.max(1,Math.ceil(W/size)), rows=Math.max(1,Math.ceil(H/size));
-  if(!hash.heads||hash.heads.length!==cols*rows){ hash.heads=new Int32Array(cols*rows); }
-  hash.heads.fill(-1);
-  if(!hash.next||hash.next.length<items.length) hash.next=new Int32Array(Math.max(64,items.length*2));
-  hash.cols=cols; hash.rows=rows; hash.size=size;
-  for(let i=0;i<items.length;i++){
-    const it=items[i];
-    const cx=Math.min(cols-1,Math.max(0,(it.x/size)|0));
-    const cy=Math.min(rows-1,Math.max(0,(it.y/size)|0));
-    const k=cy*cols+cx;
-    hash.next[i]=hash.heads[k];
-    hash.heads[k]=i;
-  }
-}
-function eachNear(x,y,fn){
-  const {cols,rows,size,heads,next}=hash;
-  const cx=Math.min(cols-1,Math.max(0,(x/size)|0));
-  const cy=Math.min(rows-1,Math.max(0,(y/size)|0));
-  for(let gy=Math.max(0,cy-1);gy<=Math.min(rows-1,cy+1);gy++){
-    for(let gx=Math.max(0,cx-1);gx<=Math.min(cols-1,cx+1);gx++){
-      let i=heads[gy*cols+gx];
-      while(i!==-1){ fn(i); i=next[i]; }
-    }
-  }
-}
-
-function stepCells(p,dt){
-  if(!cells.length) return;
-  const R=unitR(p);
-  buildHash(cells,Math.max(8,R*2.2),state.W,state.H);
-  const push=0.35+p.stiff*0.9;
-  const cx0=state.W/2, cy0=state.H/2;
-  for(let i=0;i<cells.length;i++){
-    const a=cells[i];
-    /* inflate toward the target radius */
-    const grow=(0.25+p.excite*1.6)*R*dt;
-    if(a.r<R) a.r=Math.min(R,a.r+grow);
-    eachNear(a.x,a.y,j=>{
-      if(j<=i) return;
-      const b=cells[j];
-      const dx=b.x-a.x, dy=b.y-a.y;
-      const min=(a.r+b.r);
-      const d2=dx*dx+dy*dy;
-      if(d2>min*min) return;
-      const d=Math.sqrt(d2)||0.001;
-      const over=(min-d)/min;
-      const f=over*push*R*dt*22;
-      const nx=dx/d, ny=dy/d;
-      a.x-=nx*f; a.y-=ny*f;
-      b.x+=nx*f; b.y+=ny*f;
-    });
-    if(p.inflate>0){                    /* colony pressure, pushing outward */
-      const dx=a.x-cx0, dy=a.y-cy0;
-      const d=Math.hypot(dx,dy)||0.001;
-      a.x+=dx/d*p.inflate*46*dt; a.y+=dy/d*p.inflate*46*dt;
-    }
-    if(p.chaos>0){
-      a.x+=(Math.random()-0.5)*p.chaos*R*2.2*dt;
-      a.y+=(Math.random()-0.5)*p.chaos*R*2.2*dt;
-    }
-    a.x=Math.max(2,Math.min(state.W-2,a.x));
-    a.y=Math.max(2,Math.min(state.H-2,a.y));
-  }
-  /* division — a grown cell splits only if the daughter has somewhere to
-     go, so a colony fills the shape it was painted into and then holds */
-  if(cells.length<MAX_CELLS&&p.excite>0){
-    const rate=p.excite*1.6*dt;
-    const n=cells.length;
-    for(let i=0;i<n&&cells.length<MAX_CELLS;i++){
-      const a=cells[i];
-      if(a.r<R*0.9) continue;
-      if(Math.random()>rate) continue;
-      const ang=Math.random()*TAU;
-      const nr=a.r*0.66;
-      const bx=a.x+Math.cos(ang)*a.r*1.5, by=a.y+Math.sin(ang)*a.r*1.5;
-      if(bx<2||by<2||bx>state.W-2||by>state.H-2) continue;
-      let blocked=false;
-      eachNear(bx,by,j=>{
-        if(blocked||j===i) return;
-        const c=cells[j];
-        const dx=c.x-bx, dy=c.y-by;
-        const lim=(c.r+nr)*0.82;
-        if(dx*dx+dy*dy<lim*lim) blocked=true;
-      });
-      if(blocked) continue;
-      a.r=nr;
-      addCell(bx,by,nr*0.7,a.tint);
-      state.divisions++;
-    }
-  }
-}
-
-function stepFils(p,dt){
-  if(!fils.length) return;
-  const L=Math.max(3,unitR(p)*1.1);        // desired node spacing
-  const flat=[];
-  for(const f of fils) for(const pt of f.pts) flat.push(pt);
-  if(!flat.length) return;
-  buildHash(flat,Math.max(8,L*2.2),state.W,state.H);
-  const repelR=L*2.6;
-  const sep=(0.7+p.stiff*1.1);
-  /* separation */
-  for(let i=0;i<flat.length;i++){
-    const a=flat[i];
-    let fx=0, fy=0;
-    eachNear(a.x,a.y,j=>{
-      if(j===i) return;
-      const b=flat[j];
-      const dx=a.x-b.x, dy=a.y-b.y;
-      const d2=dx*dx+dy*dy;
-      if(d2>repelR*repelR||d2<0.0001) return;
-      const d=Math.sqrt(d2);
-      const w=(1-d/repelR)/d;
-      fx+=dx*w; fy+=dy*w;
-    });
-    a.fx=fx*sep*L*dt*10; a.fy=fy*sep*L*dt*10;
-  }
-  for(const f of fils){
-    const pts=f.pts, n=pts.length;
-    for(let i=0;i<n;i++){
-      const a=pts[i];
-      const prev=pts[i-1]||(f.closed?pts[n-1]:null);
-      const next=pts[i+1]||(f.closed?pts[0]:null);
-      /* spring to neighbours at the target spacing + curvature smoothing */
-      if(prev){
-        const dx=prev.x-a.x, dy=prev.y-a.y, d=Math.hypot(dx,dy)||0.001;
-        const s=(d-L)/d*0.5*(0.3+p.stiff);
-        a.fx+=dx*s; a.fy+=dy*s;
-      }
-      if(next){
-        const dx=next.x-a.x, dy=next.y-a.y, d=Math.hypot(dx,dy)||0.001;
-        const s=(d-L)/d*0.5*(0.3+p.stiff);
-        a.fx+=dx*s; a.fy+=dy*s;
-      }
-      if(prev&&next){
-        const mx=(prev.x+next.x)/2-a.x, my=(prev.y+next.y)/2-a.y;
-        a.fx+=mx*p.stiff*0.28; a.fy+=my*p.stiff*0.28;
-      }
-      if(p.inflate>0&&prev&&next){       /* grow outward along the normal */
-        const tx=next.x-prev.x, ty=next.y-prev.y;
-        const d=Math.hypot(tx,ty)||0.001;
-        a.fx+=(-ty/d)*p.inflate*30*dt; a.fy+=(tx/d)*p.inflate*30*dt;
-      }
-      if(p.chaos>0){
-        a.fx+=(Math.random()-0.5)*p.chaos*L*1.6*dt;
-        a.fy+=(Math.random()-0.5)*p.chaos*L*1.6*dt;
+/* ═════ the step ═════ */
+function step() {
+  const W = GW, H = GH, n = W * H, wrap = state.wrap;
+  if (rule.f === 'life' || rule.f === 'gen') {
+    const B = new Uint8Array(9), Sv = new Uint8Array(9); rule.b.forEach(k => B[k] = 1); rule.s.forEach(k => Sv[k] = 1);
+    const C = rule.f === 'gen' ? rule.c : 2;
+    for (let y = 0; y < H; y++) {
+      const yu = y > 0 ? y - 1 : (wrap ? H - 1 : -1), yd = y < H - 1 ? y + 1 : (wrap ? 0 : -1);
+      for (let x = 0; x < W; x++) {
+        const xl = x > 0 ? x - 1 : (wrap ? W - 1 : -1), xr = x < W - 1 ? x + 1 : (wrap ? 0 : -1);
+        let c = 0;
+        if (yu >= 0) { const r = yu * W; if (xl >= 0 && S[r + xl] === 1) c++; if (S[r + x] === 1) c++; if (xr >= 0 && S[r + xr] === 1) c++; }
+        { const r = y * W; if (xl >= 0 && S[r + xl] === 1) c++; if (xr >= 0 && S[r + xr] === 1) c++; }
+        if (yd >= 0) { const r = yd * W; if (xl >= 0 && S[r + xl] === 1) c++; if (S[r + x] === 1) c++; if (xr >= 0 && S[r + xr] === 1) c++; }
+        const i = y * W + x, s = S[i];
+        N[i] = !MASK[i] ? 0 : s === 0 ? (B[c] ? 1 : 0) : s === 1 ? (Sv[c] ? 1 : (C > 2 ? 2 : 0)) : (s + 1 >= C ? 0 : s + 1);
       }
     }
-    for(const a of pts){
-      a.x=Math.max(2,Math.min(state.W-2,a.x+(a.fx||0)));
-      a.y=Math.max(2,Math.min(state.H-2,a.y+(a.fy||0)));
-      a.fx=0; a.fy=0;
-    }
-    /* differential growth — stretched segments gain a node */
-    if(nodeCount()<MAX_NODES){
-      const lim=f.closed?n:n-1;
-      for(let i=lim-1;i>=0;i--){
-        const a=pts[i], b=pts[(i+1)%n];
-        if(!b) continue;
-        const d=Math.hypot(b.x-a.x,b.y-a.y);
-        if(d>L*1.7||(p.excite>0&&Math.random()<p.excite*0.005*dt*60)){
-          if(d<L*0.6) continue;
-          pts.splice(i+1,0,{x:(a.x+b.x)/2,y:(a.y+b.y)/2,fx:0,fy:0});
-          state.divisions++;
-        }
+  } else if (rule.f === 'cyc') {
+    const { n: K, t, r } = rule, vn = rule.nb === 'vn';
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, s = S[i], nx = (s + 1) % K; let c = 0;
+      for (let dy = -r; dy <= r && c < t; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (!dx && !dy) continue; if (vn && Math.abs(dx) + Math.abs(dy) > r) continue;
+        let xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= W || yy >= H) { if (!wrap) continue; xx = (xx + W) % W; yy = (yy + H) % H; }
+        if (S[yy * W + xx] === nx && ++c >= t) break;
       }
+      N[i] = !MASK[i] ? 0 : c >= t ? nx : s;
+    }
+  } else {
+    // larger than life: box counts from a summed-area table (wrap pads the table)
+    const r = rule.r, P = wrap ? r : 0, PW = W + 2 * P + 1, PH = H + 2 * P + 1;
+    if (SAT.length < PW * PH) SAT = new Int32Array(PW * PH);
+    for (let y = 0; y < PH; y++) SAT[y * PW] = 0;
+    for (let x = 0; x < PW; x++) SAT[x] = 0;
+    for (let y = 1; y < PH; y++) {
+      let row = 0; const sy = ((y - 1 - P) % H + H) % H;
+      for (let x = 1; x < PW; x++) { const sx = ((x - 1 - P) % W + W) % W; row += S[sy * W + sx] === 1 ? 1 : 0; SAT[y * PW + x] = SAT[(y - 1) * PW + x] + row; }
+    }
+    const [b0, b1] = rule.b, [s0, s1] = rule.s;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let x0 = x - r + P, x1 = x + r + P + 1, y0 = y - r + P, y1 = y + r + P + 1;
+      if (!wrap) { x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1); }
+      const c = SAT[y1 * PW + x1] - SAT[y0 * PW + x1] - SAT[y1 * PW + x0] + SAT[y0 * PW + x0], i = y * W + x;
+      N[i] = !MASK[i] ? 0 : S[i] === 1 ? (c >= s0 && c <= s1 ? 1 : 0) : (c >= b0 && c <= b1 ? 1 : 0);
     }
   }
+  const t = S; S = N; N = t; gen++;
+  pop = 0; const fade = state.trail;
+  for (let i = 0; i < n; i++) {
+    if (S[i] === 1) { AGE[i] = AGE[i] < 65535 ? AGE[i] + 1 : AGE[i]; GHOST[i] = 255; pop++; }
+    else { AGE[i] = 0; GHOST[i] = GHOST[i] * fade; }
+  }
+  if (rule.f === 'cyc') pop = n;
 }
 
-/* ═══════════════════ RENDER ═══════════════════ */
-const canvas=document.getElementById('art');
-const ctx=canvas.getContext('2d');
-const layer=document.createElement('canvas');
-const lctx=layer.getContext('2d');
-
-function fitCanvas(){
-  const stage=document.querySelector('.stage');
-  const scale=Math.min((stage.clientWidth-70)/state.W,(stage.clientHeight-92)/state.H,1);
-  canvas.style.width=(state.W*scale)+'px';
-  canvas.style.height=(state.H*scale)+'px';
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const bw=Math.round(state.W*scale*dpr), bh=Math.round(state.H*scale*dpr);
-  if(canvas.width!==bw||canvas.height!==bh){ canvas.width=bw; canvas.height=bh; }
-  if(layer.width!==state.W||layer.height!==state.H){ layer.width=state.W; layer.height=state.H; }
+/* ═════ seeding and painting ═════ */
+function reseed(seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0) {
+  const r = mulberry32(seed), W = GW, H = GH, d = state.density, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2;
+  S.fill(0); AGE.fill(0); GHOST.fill(0); gen = 0;
+  if (rule.f === 'cyc') { for (let i = 0; i < W * H; i++) if (MASK[i]) S[i] = Math.floor(r() * rule.n); return; }
+  const put = (x, y) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < W && y < H && MASK[y * W + x]) S[y * W + x] = 1; };
+  switch (state.seed) {
+    case 'soup': { const s = R * .45; for (let y = cy - s; y < cy + s; y++) for (let x = cx - s; x < cx + s; x++) if (r() < d) put(x, y); break; }
+    case 'dish': for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if ((x - cx) ** 2 + (y - cy) ** 2 < (R * .8) ** 2 && r() < d) put(x, y); break;
+    case 'full': for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (r() < d) put(x, y); break;
+    case 'spots': for (let k = 0; k < 9; k++) { const sx = cx + (r() - .5) * R * 1.4, sy = cy + (r() - .5) * R * 1.4, rr = 3 + r() * R * .1; for (let y = -rr; y < rr; y++) for (let x = -rr; x < rr; x++) if (x * x + y * y < rr * rr && r() < d * 1.5) put(sx + x, sy + y); } break;
+    case 'line': for (let x = cx - R * .7; x < cx + R * .7; x++) { put(x, cy); if (r() < d) put(x, cy + 1); } break;
+    case 'cross': for (let k = -R * .6; k < R * .6; k++) { put(cx + k, cy); put(cx, cy + k); if (r() < d) put(cx + k, cy + 1); } break;
+  }
+  for (let i = 0; i < W * H; i++) if (S[i] === 1) { GHOST[i] = 255; AGE[i] = 1; }
 }
-function tintOf(pal,t){ return pal.ramp[((t*pal.ramp.length)|0)%pal.ramp.length]; }
+function setCell(x, y, v) { x = Math.floor(x); y = Math.floor(y); if (x < 0 || y < 0 || x >= GW || y >= GH) return; const i = y * GW + x; if (!MASK[i]) return; S[i] = v; if (v === 1) { GHOST[i] = 255; AGE[i] = Math.max(1, AGE[i]); } else AGE[i] = 0; }
+function disc(x, y, r, fn) { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r + .5) fn(x + i, y + j); }
 
-function paintColony(g,p,pal){
-  g.clearRect(0,0,state.W,state.H);
-  g.lineJoin='round'; g.lineCap='round';
-  /* cells: dark bodies ringed in colour, so packing reads as foam */
-  g.lineWidth=p.weight;
-  for(const c of cells){
-    g.beginPath(); g.arc(c.x,c.y,Math.max(0.6,c.r),0,TAU);
-    if(p.fillCells){ g.fillStyle=tintOf(pal,c.tint); g.globalAlpha=0.5; g.fill(); g.globalAlpha=1; }
-    else { g.fillStyle=pal.bg; g.fill(); }
-    g.strokeStyle=tintOf(pal,c.tint); g.stroke();
+/* patterns (RLE) */
+const PATTERNS = {
+  glider: ['Glider', 'bob$2bo$3o!'], lwss: ['Spaceship', 'bo2bo$o4b$o3bo$4o!'], rpent: ['R-pentomino', 'b2o$2ob$bo!'], acorn: ['Acorn', 'bo5b$3bo3b$2o2b3o!'],
+  diehard: ['Diehard', '6bob$2o6b$bo3b3o!'], pulsar: ['Pulsar', '2b3o3b3o2b2$o4bobo4bo$o4bobo4bo$o4bobo4bo$2b3o3b3o2b2$2b3o3b3o2b$o4bobo4bo$o4bobo4bo$o4bobo4bo2$2b3o3b3o!'],
+  gun: ['Glider gun', '24bo$22bobo$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o8bo5bo3b2o$2o8bo3bob2o4bobo$10bo5bo7bo$11bo3bo$12b2o!'],
+  bheptomino: ['B-heptomino', 'ob2o$3o$bo!'],
+};
+function decodeRLE(rle) {
+  const cells = []; let x = 0, y = 0, num = '';
+  for (const ch of rle) {
+    if (/\d/.test(ch)) { num += ch; continue; }
+    const n = num ? +num : 1; num = '';
+    if (ch === 'b') x += n; else if (ch === 'o') { for (let k = 0; k < n; k++) cells.push([x + k, y]); x += n; } else if (ch === '$') { y += n; x = 0; } else if (ch === '!') break;
   }
-  /* filaments: one continuous stroke per line */
-  g.lineWidth=p.weight*1.9;
-  for(const f of fils){
-    if(f.pts.length<2) continue;
-    g.strokeStyle=tintOf(pal,f.tint);
-    g.beginPath();
-    g.moveTo(f.pts[0].x,f.pts[0].y);
-    for(let i=1;i<f.pts.length;i++) g.lineTo(f.pts[i].x,f.pts[i].y);
-    if(f.closed) g.closePath();
-    g.stroke();
-  }
+  return cells;
 }
-function compose(g,W,H,p){
-  const pal=PALETTES[p.palette];
-  g.fillStyle=pal.bg; g.fillRect(0,0,W,H);
-  paintColony(lctx,p,pal);
-  g.drawImage(layer,0,0,W,H);
-  if(p.glow&&p.palette!=='bone'){
-    g.save();
-    g.globalCompositeOperation='lighter'; g.globalAlpha=0.5;
-    g.filter=`blur(${7*(W/1080)}px)`;
-    g.drawImage(layer,0,0,W,H);
-    g.restore();
-  }
-  if(p.ring&&state.pointerIn){
-    g.strokeStyle=pal.hi; g.globalAlpha=0.45; g.lineWidth=1.5*(W/1080);
-    g.beginPath(); g.arc(state.pointer.x,state.pointer.y,p.brush/2,0,TAU); g.stroke();
-    g.globalAlpha=1;
-  }
+let stampName = 'glider', stampRot = 0;
+function stampCells() {
+  let c = decodeRLE(PATTERNS[stampName][1]);
+  for (let k = 0; k < stampRot; k++) c = c.map(([x, y]) => [-y, x]);
+  const mx = Math.min(...c.map(p => p[0])), my = Math.min(...c.map(p => p[1])), Mx = Math.max(...c.map(p => p[0])), My = Math.max(...c.map(p => p[1]));
+  return c.map(([x, y]) => [x - mx - Math.floor((Mx - mx) / 2), y - my - Math.floor((My - my) / 2)]);
 }
 
-/* ═══════════════════ PAINTING ═══════════════════ */
-function plantCells(p,x,y){
-  const R=unitR(p);
-  const rad=p.brush/2;
-  const tries=Math.max(1,Math.round(rad/Math.max(4,R)));
-  for(let i=0;i<tries;i++){
-    const a=Math.random()*TAU, d=Math.sqrt(Math.random())*rad;
-    const px=x+Math.cos(a)*d, py=y+Math.sin(a)*d;
-    let clear=true;
-    for(const c of cells){
-      const dx=c.x-px, dy=c.y-py;
-      if(dx*dx+dy*dy<(R*0.85)*(R*0.85)){ clear=false; break; }
+/* ═════ render ═════ */
+let LUT = null;
+function buildLUT() {
+  const [, bg, ghost, alive, dying] = PALETTES[state.palette];
+  const P = h => { const [r, g, b] = hexToRgb(h); return [r, g, b]; }, pack = (r, g, b) => (255 << 24 | Math.round(b) << 16 | Math.round(g) << 8 | Math.round(r)) >>> 0;
+  const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
+  const ramp = (stops, t) => { const s = stops.map(P), f = clamp(t, 0, 1) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(f)); return mix(s[i], s[i + 1], f - i); };
+  const bgc = P(bg), gc = P(ghost);
+  LUT = { bg: pack(...bgc), alive: new Uint32Array(64), ghost: new Uint32Array(256), dying: new Uint32Array(25), cyc: new Uint32Array(25) };
+  for (let a = 0; a < 64; a++) LUT.alive[a] = pack(...ramp(alive, state.age * Math.min(1, a / 48)));
+  for (let g = 0; g < 256; g++) LUT.ghost[g] = pack(...mix(bgc, gc, g / 255));
+  const C = rule.c || 3; for (let s = 2; s < 25; s++) LUT.dying[s] = pack(...mix(ramp(dying, (s - 2) / Math.max(1, C - 3)), bgc, (s - 2) / Math.max(1, C - 1) * .6));
+  const K = rule.n || 8, stops = [...alive, ...dying]; for (let s = 0; s < 25; s++) LUT.cyc[s] = pack(...ramp(stops, s / Math.max(1, K - 1)));
+}
+function paintImage() {
+  const L = LUT, cyc = rule.f === 'cyc';
+  for (let i = 0; i < S.length; i++) {
+    const s = S[i];
+    if (!MASK[i]) { u32[i] = L.bg; continue; }
+    if (cyc) { u32[i] = L.cyc[s]; continue; }
+    u32[i] = s === 1 ? L.alive[AGE[i] > 63 ? 63 : AGE[i]] : s > 1 ? L.dying[s] : L.ghost[GHOST[i]];
+  }
+  ictx.putImageData(img, 0, 0);
+}
+const patCv = document.createElement('canvas');
+function renderOn(g, W, H, k, ox, oy, overlay) {
+  const bg = PALETTES[state.palette][1];
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.imageSmoothingEnabled = false; g.drawImage(icv, ox, oy, GW * k, GH * k);
+  if (state.cell !== 'square' && k >= 3) {
+    patCv.width = patCv.height = k; const p = patCv.getContext('2d'); p.clearRect(0, 0, k, k); p.fillStyle = bg;
+    if (state.cell === 'gap') { const gw = Math.max(1, Math.round(k * .14)); p.fillRect(k - gw, 0, gw, k); p.fillRect(0, k - gw, k, gw); }
+    else { p.fillRect(0, 0, k, k); p.globalCompositeOperation = 'destination-out'; p.beginPath(); p.arc(k / 2, k / 2, k * .44, 0, Math.PI * 2); p.fill(); }
+    g.save(); g.translate(ox, oy); g.fillStyle = g.createPattern(patCv, 'repeat'); g.fillRect(0, 0, GW * k, GH * k); g.restore();
+  }
+  if (state.dish) {
+    const cx = ox + GW * k / 2, cy = oy + GH * k / 2, r = (Math.min(GW, GH) / 2 - 1) * k;
+    const [br, bgg, bb] = hexToRgb(bg), light = br * .3 + bgg * .59 + bb * .11 > 140, ink = light ? '0,0,0' : '255,255,255';
+    g.save(); g.lineWidth = Math.max(2, k * 1.2); g.strokeStyle = `rgba(${ink},.16)`; g.beginPath(); g.arc(cx, cy, r + g.lineWidth / 2, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = Math.max(1, k * .4); g.strokeStyle = `rgba(${ink},.3)`; g.beginPath(); g.arc(cx, cy, r + k * 2.2, Math.PI * 1.1, Math.PI * 1.45); g.stroke(); g.restore();
+  }
+  if (overlay && ghostAt && tool === 'stamp') {
+    g.fillStyle = 'rgba(255,255,255,.55)';
+    for (const [dx, dy] of stampCells()) g.fillRect(ox + (ghostAt[0] + dx) * k, oy + (ghostAt[1] + dy) * k, k, k);
+  }
+}
+function layout() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), r = stage.getBoundingClientRect();
+  cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr));
+  if (alloc()) reseed(); cs = Math.max(1, Math.floor(Math.min(cv.width / GW, cv.height / GH))); OX = Math.floor((cv.width - GW * cs) / 2); OY = Math.floor((cv.height - GH * cs) / 2);
+}
+function render() { paintImage(); renderOn(ctx, cv.width, cv.height, cs, OX, OY, true); }
+function renderTo(scale) { const k = Math.max(2, cs) * scale, c = document.createElement('canvas'); c.width = GW * k; c.height = GH * k; paintImage(); renderOn(c.getContext('2d'), c.width, c.height, k, 0, 0, false); return c; }
+function toSVG() {
+  paintImage();
+  const d = img.data, k = 4, parts = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${GW * k} ${GH * k}" width="${GW * k}" height="${GH * k}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="${PALETTES[state.palette][1]}"/>`];
+  const bgv = LUT.bg, groups = new Map();
+  for (let y = 0; y < GH; y++) {
+    let x = 0;
+    while (x < GW) {
+      const v = u32[y * GW + x]; let e = x + 1; while (e < GW && u32[y * GW + e] === v) e++;
+      if (v !== bgv) { const hex = '#' + [0, 1, 2].map(c => d[(y * GW + x) * 4 + c].toString(16).padStart(2, '0')).join(''); if (!groups.has(hex)) groups.set(hex, []); groups.get(hex).push(`M${x * k} ${y * k}h${(e - x) * k}v${k}h${-(e - x) * k}z`); }
+      x = e;
     }
-    if(clear) addCell(px,py,R*0.35);
   }
-}
-function plantSpray(p,x,y){
-  const R=unitR(p), rad=p.brush/2;
-  for(let i=0;i<3;i++){
-    const a=Math.random()*TAU, d=Math.sqrt(Math.random())*rad;
-    addCell(x+Math.cos(a)*d,y+Math.sin(a)*d,R*0.3);
-  }
-}
-function plantRing(p,x,y){
-  const rad=Math.max(12,p.brush/2);
-  const n=Math.max(12,Math.round(TAU*rad/Math.max(4,unitR(p))));
-  const pts=[];
-  for(let i=0;i<n;i++){
-    const a=i/n*TAU;
-    pts.push({x:x+Math.cos(a)*rad,y:y+Math.sin(a)*rad,fx:0,fy:0});
-  }
-  addFil(pts,true);
-}
-function eraseAt(p,x,y){
-  const rad=p.brush/2;
-  for(let i=cells.length-1;i>=0;i--){
-    const c=cells[i];
-    if((c.x-x)**2+(c.y-y)**2<rad*rad) cells.splice(i,1);
-  }
-  for(let fi=fils.length-1;fi>=0;fi--){
-    const f=fils[fi];
-    f.pts=f.pts.filter(pt=>(pt.x-x)**2+(pt.y-y)**2>=rad*rad);
-    if(f.pts.length<2) fils.splice(fi,1);
-    else f.closed=false;
-  }
-}
-function paintAt(p,x,y){
-  if(state.tool==='cells') plantCells(p,x,y);
-  else if(state.tool==='spray') plantSpray(p,x,y);
-  else if(state.tool==='erase') eraseAt(p,x,y);
-  else if(state.tool==='filament'){
-    const L=Math.max(4,unitR(p)*1.1);
-    if(!state.activeFil) state.activeFil=addFil([{x,y,fx:0,fy:0}],false);
-    const pts=state.activeFil.pts;
-    const last=pts[pts.length-1];
-    if(Math.hypot(x-last.x,y-last.y)>=L) pts.push({x,y,fx:0,fy:0});
-  }
-}
-function seedColony(){
-  const p=params();
-  const R=unitR(p);
-  for(let i=0;i<26;i++){
-    const a=Math.random()*TAU, d=Math.sqrt(Math.random())*R*3.4;
-    addCell(state.W/2+Math.cos(a)*d,state.H/2+Math.sin(a)*d,R*0.4);
-  }
+  for (const [hex, ds] of groups) parts.push(`<path fill="${hex}" d="${ds.join('')}"/>`);
+  return parts.join('') + '</svg>';
 }
 
-/* ═══════════════════ LOOP ═══════════════════ */
-let lastT=performance.now();
-function frame(now){
-  const p=params();
-  fitCanvas();
-  const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
-  if(!state.frozen){
-    const steps=1+Math.round(p.speed*3);
-    const sdt=Math.min(0.033,dt)*(0.4+p.speed*1.6)/steps;
-    for(let s=0;s<steps;s++){ stepCells(p,sdt); stepFils(p,sdt); }
-  }
-  const sx=canvas.width/state.W, sy=canvas.height/state.H;
-  ctx.setTransform(sx,0,0,sy,0,0);
-  ctx.filter='none';
-  compose(ctx,state.W,state.H,p);
-  ctx.setTransform(1,0,0,1,0,0);
-  document.getElementById('statCells').textContent=cells.length;
-  document.getElementById('statNodes').textContent=nodeCount();
-  document.getElementById('statDiv').textContent=state.divisions;
-  requestAnimationFrame(frame);
+/* ═════ interaction ═════ */
+let tool = 'draw', ghostAt = null, lastCell = null;
+const toCell = p => [Math.floor((p.x - OX) / cs), Math.floor((p.y - OY) / cs)];
+const palette = createPalette($('palette'), [['draw', '✎', 'Draw', 'add live cells (1)'], ['spray', '⁘', 'Spray', 'scatter live cells (2)'], ['stamp', '▣', 'Stamp', 'drop a pattern (3)'], ['erase', '⌫', 'Erase', 'clear cells (4)']],
+  k => { tool = k; stage.dataset.tool = k; $('cornerTool').textContent = k.toUpperCase(); $('stampBox').hidden = k !== 'stamp'; });
+const stampBtns = Object.entries(PATTERNS).map(([k, p]) => { const b = el('button', { type: 'button', text: p[0], onclick: () => { stampName = k; paintStamps(); palette.set('stamp'); } }); $('stamps').append(b); return [k, b]; });
+const paintStamps = () => stampBtns.forEach(([k, b]) => b.setAttribute('aria-pressed', String(k === stampName)));
+paintStamps();
+function apply(x, y, erase) {
+  if (erase || tool === 'erase') { disc(x, y, state.brush, (a, b) => setCell(a, b, 0)); return; }
+  if (tool === 'draw') disc(x, y, Math.max(0, state.brush - 1), (a, b) => setCell(a, b, 1));
+  else if (tool === 'spray') disc(x, y, state.brush * 2, (a, b) => { if (Math.random() < .18) setCell(a, b, 1); });
 }
-
-/* ═══════════════════ POINTER ═══════════════════ */
-function pt(ev){
-  const r=canvas.getBoundingClientRect();
-  return { x:(ev.clientX-r.left)/r.width*state.W, y:(ev.clientY-r.top)/r.height*state.H };
-}
-canvas.addEventListener('pointerdown',ev=>{
-  const p=params();
-  state.painting=true; state.pointerIn=true;
-  state.pointer=pt(ev);
-  canvas.setPointerCapture(ev.pointerId);
-  if(state.tool==='ring'){ plantRing(p,state.pointer.x,state.pointer.y); return; }
-  state.activeFil=null;
-  paintAt(p,state.pointer.x,state.pointer.y);
+onCanvasPointer(cv, {
+  down(p) {
+    const [x, y] = toCell(p), er = p.e.button === 2; lastCell = [x, y];
+    if (tool === 'stamp' && !er) { for (const [dx, dy] of stampCells()) setCell(x + dx, y + dy, 1); shell.status(PATTERNS[stampName][0].toLowerCase() + ' stamped_'); return; }
+    apply(x, y, er);
+  },
+  move(p) {
+    const [x, y] = toCell(p); ghostAt = [x, y];
+    if (tool === 'stamp' && !(p.e.buttons & 2)) return;
+    const [lx, ly] = lastCell || [x, y], n = Math.max(1, Math.max(Math.abs(x - lx), Math.abs(y - ly)));
+    for (let k = 1; k <= n; k++) apply(Math.round(lx + (x - lx) * k / n), Math.round(ly + (y - ly) * k / n), !!(p.e.buttons & 2));
+    lastCell = [x, y];
+  },
+  up() { lastCell = null; },
+  hover(p) { ghostAt = toCell(p); },
 });
-canvas.addEventListener('pointermove',ev=>{
-  state.pointer=pt(ev); state.pointerIn=true;
-  if(!state.painting||state.tool==='ring') return;
-  paintAt(params(),state.pointer.x,state.pointer.y);
+cv.addEventListener('pointerleave', () => { ghostAt = null; });
+
+/* ═════ rule editor ═════ */
+const famBtns = Object.entries(FAMILIES).map(([k, lab]) => { const b = el('button', { type: 'button', text: lab, onclick: () => setFamily(k) }); $('family').append(b); return [k, b]; });
+const bitB = [], bitS = [];
+for (let k = 0; k <= 8; k++) {
+  const b = el('button', { type: 'button', text: String(k), 'aria-label': 'born with ' + k, onclick: () => toggleBit('b', k) }); $('bitsB').append(b); bitB.push(b);
+  const s = el('button', { type: 'button', text: String(k), 'aria-label': 'survive with ' + k, onclick: () => toggleBit('s', k) }); $('bitsS').append(s); bitS.push(s);
+}
+function sliderInto(box, label, min, max, get, set) {
+  const val = el('span', { class: 'val' }), inp = el('input', { type: 'range', min, max, step: 1, 'aria-label': label });
+  const sync = () => { inp.value = get(); val.textContent = get(); inp.style.setProperty('--p', ((get() - min) / (max - min) * 100) + '%'); };
+  inp.addEventListener('input', () => { set(+inp.value); sync(); ruleChanged(false); }); inp.addEventListener('change', () => ruleChanged(true));
+  sync(); box.append(el('div', { class: 'param' }, el('div', { class: 'lab' }, el('span', { class: 'name', text: label }), val), inp)); return sync;
+}
+let syncs = [];
+function buildRuleUI() {
+  famBtns.forEach(([k, b]) => b.setAttribute('aria-pressed', String(k === rule.f)));
+  $('bsBox').hidden = !(rule.f === 'life' || rule.f === 'gen'); $('cycBox').hidden = rule.f !== 'cyc'; $('ltlBox').hidden = rule.f !== 'ltl';
+  syncs = [];
+  if (rule.f === 'life' || rule.f === 'gen') {
+    bitB.forEach((b, k) => b.setAttribute('aria-pressed', String(rule.b.includes(k)))); bitS.forEach((b, k) => b.setAttribute('aria-pressed', String(rule.s.includes(k))));
+    $('genBox').innerHTML = ''; if (rule.f === 'gen') syncs.push(sliderInto($('genBox'), 'States (dying steps + 2)', 3, 24, () => rule.c, v => rule.c = v));
+    $('ruleNote').textContent = rule.f === 'gen' ? 'Generations: a cell that fails to survive fades through the extra states before it is dead.' : 'B = neighbour counts that bring a dead cell to life · S = counts that keep a live one.';
+  } else if (rule.f === 'cyc') {
+    const box = $('cycBox'); box.innerHTML = '';
+    syncs.push(sliderInto(box, 'States', 2, 24, () => rule.n, v => rule.n = v), sliderInto(box, 'Threshold', 1, 12, () => rule.t, v => rule.t = v), sliderInto(box, 'Range', 1, 3, () => rule.r, v => rule.r = v));
+    const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Neighbourhood' }); for (const [k, lab] of [['moore', 'Square'], ['vn', 'Diamond']]) seg.append(el('button', { type: 'button', text: lab, 'aria-pressed': String(rule.nb === k), onclick: () => { rule.nb = k; buildRuleUI(); ruleChanged(true); } }));
+    box.append(el('span', { class: 'seg-label', text: 'Neighbourhood' }), seg);
+    $('ruleNote').textContent = 'Cyclic: a cell moves on to the next state when at least Threshold neighbours already hold it.';
+  } else {
+    const box = $('ltlBox'); box.innerHTML = ''; const max = () => (2 * rule.r + 1) ** 2;
+    syncs.push(sliderInto(box, 'Range', 1, 8, () => rule.r, v => { const k = ((2 * v + 1) ** 2) / max(); rule.r = v; rule.b = rule.b.map(x => Math.round(x * k)); rule.s = rule.s.map(x => Math.round(x * k)); buildRuleUI(); }));
+    syncs.push(sliderInto(box, 'Born from', 0, max(), () => rule.b[0], v => rule.b[0] = Math.min(v, rule.b[1])), sliderInto(box, 'Born to', 0, max(), () => rule.b[1], v => rule.b[1] = Math.max(v, rule.b[0])));
+    syncs.push(sliderInto(box, 'Stay from', 0, max(), () => rule.s[0], v => rule.s[0] = Math.min(v, rule.s[1])), sliderInto(box, 'Stay to', 0, max(), () => rule.s[1], v => rule.s[1] = Math.max(v, rule.s[0])));
+    $('ruleNote').textContent = 'Larger than Life: counts live cells in a square of this range (centre included) — born or kept alive when the count falls in a band.';
+  }
+  $('ruleText').value = ruleString(rule); $('cornerRule').textContent = $('hdRule').textContent = ruleString(rule);
+}
+function toggleBit(which, k) { const a = rule[which]; const i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else { a.push(k); a.sort(); } buildRuleUI(); ruleChanged(true); }
+function setFamily(f) {
+  if (f === rule.f) return;
+  rule = f === 'life' ? { f, b: [3], s: [2, 3] } : f === 'gen' ? { f, b: [2], s: [], c: 3 } : f === 'cyc' ? { f, n: 14, t: 1, r: 1, nb: 'vn' } : { f, r: 5, b: [34, 45], s: [33, 57] };
+  buildRuleUI(); buildLUT(); reseed(); ruleChanged(true);
+}
+let saveT = 0;
+function ruleChanged(commit) { $('ruleText').value = ruleString(rule); $('cornerRule').textContent = $('hdRule').textContent = ruleString(rule); buildLUT(); if (commit) { clearTimeout(saveT); saveT = setTimeout(() => studio.save(), 300); } }
+$('ruleApply').onclick = () => { const r = parseRule($('ruleText').value); if (!r) { shell.status('could not read that rule — try B3/S23, B2/S/C3, R5,B34-45,S33-57 or CYC N14,T1,R1,VN_'); return; } const famChange = r.f !== rule.f; rule = r; buildRuleUI(); buildLUT(); if (famChange) reseed(); ruleChanged(true); studio.push(); shell.status('rule ' + ruleString(rule) + '_'); };
+$('ruleText').addEventListener('keydown', e => { if (e.key === 'Enter') $('ruleApply').click(); });
+
+/* rule mutation and breeding */
+function mutateRule(R, amount, rnd) {
+  R = JSON.parse(JSON.stringify(R));
+  const flips = 1 + Math.floor(rnd() * 2.5 * amount);
+  if (R.f === 'life' || R.f === 'gen') {
+    for (let k = 0; k < flips; k++) { const which = rnd() < .5 ? 'b' : 's', v = 1 + Math.floor(rnd() * 8), a = R[which], i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else { a.push(v); a.sort(); } }
+    if (!R.b.length) R.b = [3];
+    if (R.f === 'gen' && rnd() < .4 * amount) R.c = clamp(R.c + (rnd() < .5 ? -1 : 1) * (1 + Math.floor(rnd() * 3)), 3, 24);
+  } else if (R.f === 'cyc') {
+    if (rnd() < .5) R.n = clamp(R.n + Math.round((rnd() - .5) * 6 * amount), 2, 24);
+    if (rnd() < .5) R.t = clamp(R.t + Math.round((rnd() - .5) * 4 * amount), 1, 12);
+    if (rnd() < .2 * amount) R.r = clamp(R.r + (rnd() < .5 ? -1 : 1), 1, 3);
+    if (rnd() < .15 * amount) R.nb = R.nb === 'vn' ? 'moore' : 'vn';
+  } else {
+    const M = (2 * R.r + 1) ** 2, j = () => Math.round((rnd() - .5) * M * .12 * amount);
+    const b0 = clamp(R.b[0] + j(), 0, M), s0 = clamp(R.s[0] + j(), 0, M);
+    R.b = [b0, clamp(R.b[1] + j(), b0, M)]; R.s = [s0, clamp(R.s[1] + j(), s0, M)];
+  }
+  return R;
+}
+function breedRule(A, B, rnd) {
+  if (A.f !== B.f) return JSON.parse(JSON.stringify(rnd() < .5 ? A : B));
+  const R = JSON.parse(JSON.stringify(A));
+  if (R.f === 'life' || R.f === 'gen') { R.b = rnd() < .5 ? [...A.b] : [...B.b]; R.s = rnd() < .5 ? [...A.s] : [...B.s]; if (R.f === 'gen') R.c = rnd() < .5 ? A.c : B.c; }
+  else if (R.f === 'cyc') { for (const k of ['n', 't', 'r', 'nb']) R[k] = rnd() < .5 ? A[k] : B[k]; }
+  else { R.r = A.r; R.b = rnd() < .5 ? [...A.b] : [...B.b]; R.s = rnd() < .5 ? [...A.s] : [...B.s]; }
+  return R;
+}
+
+/* ═════ studio ═════ */
+const shell = createShell({
+  id: 'culture', stage, canvas: cv, statusEl: $('statLine'), fpsEl: $('statFps'), exportsEl: $('exports'),
+  exports: ['png2', 'png4', 'svg', 'gif', 'mp4'], idle: 'dish ready_', onResize: () => { layout(); render(); }, png: renderTo, svg: toSVG,
+  keys: {
+    ' ': () => setPlaying(!playing), s: () => { step(); }, 1: () => palette.set('draw'), 2: () => palette.set('spray'), 3: () => palette.set('stamp'), 4: () => palette.set('erase'),
+    r: () => { stampRot = (stampRot + 1) % 4; shell.status('pattern turned_'); }, n: () => { reseed(); shell.status('reseeded_'); }, x: () => clearDish(),
+    m: e => studio.mutate(e.shiftKey ? .85 : .3), M: () => studio.mutate(.85), b: () => studio.breed(), v: () => studio.toggleEvolve(),
+    ',': () => studio.back(), '.': () => studio.forward(), e: () => shell.actions.png2(),
+  },
 });
-['pointerup','pointercancel'].forEach(t=>canvas.addEventListener(t,()=>{
-  state.painting=false; state.activeFil=null;
-}));
-canvas.addEventListener('pointerleave',()=>{ state.pointerIn=false; });
-
-/* ═══════════════════ EXPORT / RECORD ═══════════════════ */
-function exportPNG(){
-  const p=params();
-  const off=document.createElement('canvas');
-  off.width=state.W; off.height=state.H;
-  compose(off.getContext('2d'),state.W,state.H,p);
-  off.toBlob(b=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(b);
-    a.download='digidelic-culture-'+Date.now().toString(36)+'.png';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  },'image/png');
-}
-let recorder=null;
-function recordClip(){
-  const btn=document.getElementById('btnRecord');
-  if(recorder) return;
-  const stream=canvas.captureStream(30);
-  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
-  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8_000_000});
-  const chunks=[];
-  recorder.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
-  recorder.onstop=()=>{
-    const blob=new Blob(chunks,{type:'video/webm'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='digidelic-culture-'+Date.now().toString(36)+'.webm';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    recorder=null;
-    btn.classList.remove('is-rec'); btn.disabled=false; btn.textContent='⏺ Rec 6s';
-  };
-  btn.classList.add('is-rec'); btn.disabled=true; btn.textContent='● recording';
-  recorder.start();
-  setTimeout(()=>{ if(recorder&&recorder.state!=='inactive') recorder.stop(); },6000);
-}
-function clearDish(){
-  cells.length=0; fils.length=0; state.divisions=0; state.activeFil=null;
-}
-
-/* ═══════════════════ DISH SAVE / LOAD ═══════════════════
-   This tool is painted by hand, so a seed cannot reproduce a dish the
-   way it can for the seeded generators. The culture itself — every cell
-   and filament, plus the studio settings — serialises to a small JSON
-   file instead, which is this tool's equivalent of a permalink. */
-function dishToJSON(){
-  return JSON.stringify({
-    v:1,
-    settings:serializeState(),
-    cells:cells.map(c=>[+c.x.toFixed(2),+c.y.toFixed(2),+c.r.toFixed(2),c.tint]),
-    fils:fils.map(f=>({c:f.closed?1:0,t:f.tint,p:f.pts.map(q=>[+q.x.toFixed(2),+q.y.toFixed(2)])})),
-  });
-}
-function saveDish(){
-  let json;
-  try{ json=dishToJSON(); }
-  catch{ flashStatus('could not serialise dish_'); return; }
-  const blob=new Blob([json],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='digidelic-culture-'+Date.now().toString(36)+'.dish.json';
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  flashStatus('dish saved_');
-}
-function loadDishText(txt){
-  let d;
-  try{ d=JSON.parse(txt); }catch{ flashStatus('not a dish file_'); return; }
-  if(!d||!Array.isArray(d.cells)||!Array.isArray(d.fils)){ flashStatus('not a dish file_'); return; }
-  clearDish();
-  for(const c of d.cells) cells.push({x:c[0],y:c[1],r:c[2],tint:c[3]});
-  for(const f of d.fils) fils.push({closed:!!f.c,tint:f.t,pts:f.p.map(q=>({x:q[0],y:q[1]}))});
-  if(d.settings&&d.settings.vals) applyState(d.settings);
-  flashStatus('dish loaded · '+cells.length+' cells_');
-}
-function openDish(){
-  const inp=document.createElement('input');
-  inp.type='file'; inp.accept='.json,application/json';
-  inp.addEventListener('change',()=>{
-    const f=inp.files&&inp.files[0];
-    if(!f) return;
-    const rd=new FileReader();
-    rd.onload=()=>loadDishText(String(rd.result));
-    rd.readAsText(f);
-  });
-  inp.click();
-}
-/* dropping a dish file straight onto the canvas works too */
-canvas.addEventListener('dragover',ev=>{ ev.preventDefault(); });
-canvas.addEventListener('drop',ev=>{
-  const f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];
-  if(!f||!/\.json$/i.test(f.name)) return;
-  ev.preventDefault();
-  const rd=new FileReader();
-  rd.onload=()=>loadDishText(String(rd.result));
-  rd.readAsText(f);
+function clearDish() { S.fill(0); AGE.fill(0); GHOST.fill(0); gen = 0; shell.status('dish emptied_'); }
+const controls = createControls(state, spec, (k, phase) => {
+  if (k === 'res') layout();
+  if (k === 'dish') { buildMask(); }
+  if (['palette', 'age'].includes(k)) buildLUT();
+  if ((k === 'seed' || k === 'density') && phase === 'commit') reseed();
+  if (phase === 'commit') { clearTimeout(saveT); saveT = setTimeout(() => studio.save(), 300); }
 });
+controls.mount($('g-brush'), ['brush']);
+controls.mount($('g-dish'), ['speed', 'seed', 'density', 'dish', 'wrap', 'revive', 'res']);
+controls.mount($('g-look'), ['palette', 'trail', 'age', 'cell']);
 
-/* ═══════════════════ MP4 ═══════════════════
-   WebCodecs encodes H.264; this muxes it. Non-fragmented ftyp/mdat/moov
-   with every sample in one chunk, which keeps stsc and stco trivial and
-   is perfectly legal. Written in-file so the tool stays dependency-free.
-   MP4 plays inline where WebM does not — iOS, Twitter, Discord. */
-function mp4Box(type,...payload){
-  let len=8;
-  for(const p of payload) len+=p.length;
-  const out=new Uint8Array(len);
-  out[0]=(len>>>24)&255; out[1]=(len>>>16)&255; out[2]=(len>>>8)&255; out[3]=len&255;
-  for(let i=0;i<4;i++) out[4+i]=type.charCodeAt(i);
-  let o=8;
-  for(const p of payload){ out.set(p,o); o+=p.length; }
-  return out;
-}
-function buildMP4(samples,opt){
-  const {width,height,fps,avcC}=opt;
-  const b=(...v)=>Uint8Array.from(v);
-  const u16=v=>b((v>>8)&255,v&255);
-  const u32=v=>b((v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255);
-  const s4=s=>Uint8Array.from([...s].map(c=>c.charCodeAt(0)));
-  const zeros=n=>new Uint8Array(n);
-  const cat=a=>{ let n=0; for(const x of a) n+=x.length;
-    const o=new Uint8Array(n); let p=0; for(const x of a){ o.set(x,p); p+=x.length; } return o; };
-  const TS=90000, dur=Math.round(TS/fps), duration=dur*samples.length;
-  const mdat=mp4Box('mdat',cat(samples.map(s=>s.data)));
-  const ftyp=mp4Box('ftyp',s4('isom'),u32(512),s4('isom'),s4('iso2'),s4('avc1'),s4('mp41'));
-  const chunkOffset=ftyp.length+8;
-  const matrix=cat([u32(0x00010000),u32(0),u32(0),u32(0),u32(0x00010000),u32(0),u32(0),u32(0),u32(0x40000000)]);
-  const mvhd=mp4Box('mvhd',b(0,0,0,0),u32(0),u32(0),u32(TS),u32(duration),
-    u32(0x00010000),u16(0x0100),zeros(10),matrix,zeros(24),u32(2));
-  const tkhd=mp4Box('tkhd',b(0,0,0,3),u32(0),u32(0),u32(1),u32(0),u32(duration),
-    zeros(8),u16(0),u16(0),u16(0),u16(0),matrix,u32(width<<16),u32(height<<16));
-  const mdhd=mp4Box('mdhd',b(0,0,0,0),u32(0),u32(0),u32(TS),u32(duration),u16(0x55C4),u16(0));
-  const hdlr=mp4Box('hdlr',b(0,0,0,0),u32(0),s4('vide'),zeros(12),s4('VideoHandler\0'));
-  const vmhd=mp4Box('vmhd',b(0,0,0,1),u16(0),u16(0),u16(0),u16(0));
-  const dinf=mp4Box('dinf',mp4Box('dref',b(0,0,0,0),u32(1),mp4Box('url ',b(0,0,0,1))));
-  const avc1=mp4Box('avc1',zeros(6),u16(1),u16(0),u16(0),zeros(12),
-    u16(width),u16(height),u32(0x00480000),u32(0x00480000),u32(0),
-    u16(1),new Uint8Array(32),u16(0x0018),u16(0xFFFF),mp4Box('avcC',avcC));
-  const stsd=mp4Box('stsd',b(0,0,0,0),u32(1),avc1);
-  const stts=mp4Box('stts',b(0,0,0,0),u32(1),u32(samples.length),u32(dur));
-  const keys=[];
-  samples.forEach((s,i)=>{ if(s.key) keys.push(i+1); });
-  const stss=mp4Box('stss',b(0,0,0,0),u32(keys.length),cat(keys.map(u32)));
-  const stsc=mp4Box('stsc',b(0,0,0,0),u32(1),u32(1),u32(samples.length),u32(1));
-  const stsz=mp4Box('stsz',b(0,0,0,0),u32(0),u32(samples.length),cat(samples.map(s=>u32(s.data.length))));
-  const stco=mp4Box('stco',b(0,0,0,0),u32(1),u32(chunkOffset));
-  const stbl=mp4Box('stbl',stsd,stts,stss,stsc,stsz,stco);
-  const moov=mp4Box('moov',mvhd,mp4Box('trak',tkhd,
-    mp4Box('mdia',mdhd,hdlr,mp4Box('minf',vmhd,dinf,stbl))));
-  return cat([ftyp,mdat,moov]);
-}
-function recordMP4(){
-  const btn=document.getElementById('btnMp4');
-  if(btn.disabled) return;
-  if(typeof VideoEncoder==='undefined'){ flashStatus('no webcodecs in this browser_'); return; }
-  /* H.264 wants even dimensions */
-  const W=Math.max(2,Math.min(1280,canvas.width)&~1);
-  const H=Math.max(2,Math.round(W*canvas.height/canvas.width)&~1);
-  const off=document.createElement('canvas');
-  off.width=W; off.height=H;
-  const octx=off.getContext('2d');
-  const fps=30, total=fps*6;
-  const samples=[];
-  let avcC=null, broken=false, n=0;
-  const reset=()=>{ btn.disabled=false; btn.classList.remove('is-rec'); btn.textContent='▣ MP4 6s'; };
-  let enc;
-  try{
-    enc=new VideoEncoder({
-      output:(chunk,meta)=>{
-        if(!avcC&&meta&&meta.decoderConfig&&meta.decoderConfig.description)
-          avcC=new Uint8Array(meta.decoderConfig.description);
-        const d=new Uint8Array(chunk.byteLength);
-        chunk.copyTo(d);
-        samples.push({data:d,key:chunk.type==='key'});
-      },
-      error:()=>{ broken=true; },
-    });
-    /* 'avc' format gives length-prefixed samples plus the avcC blob,
-       which is exactly what the muxer above expects */
-    enc.configure({codec:'avc1.42001f',width:W,height:H,bitrate:8000000,framerate:fps,avc:{format:'avc'}});
-  }catch{ flashStatus('h264 encoding unavailable_'); return; }
-  btn.disabled=true; btn.classList.add('is-rec');
-  const grab=()=>{
-    if(broken){ reset(); flashStatus('encoder failed_'); return; }
-    octx.drawImage(canvas,0,0,W,H);
-    try{
-      const frame=new VideoFrame(off,{timestamp:Math.round(n*1000000/fps),duration:Math.round(1000000/fps)});
-      enc.encode(frame,{keyFrame:n%fps===0});
-      frame.close();
-    }catch{ broken=true; }
-    n++;
-    btn.textContent='● '+Math.max(0,Math.ceil((total-n)/fps));
-    if(n<total){ setTimeout(grab,1000/fps); return; }
-    btn.textContent='◍ muxing';
-    enc.flush().then(()=>{
-      try{ enc.close(); }catch{}
-      if(broken||!avcC||!samples.length){ reset(); flashStatus('mp4 encode failed_'); return; }
-      const mp4=buildMP4(samples,{width:W,height:H,fps,avcC});
-      const blob=new Blob([mp4],{type:'video/mp4'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='digidelic-culture-'+Date.now().toString(36)+'.mp4';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      reset();
-    }).catch(()=>{ reset(); flashStatus('mp4 encode failed_'); });
-  };
-  grab();
-}
-
-/* ═══════════════════ GIF ═══════════════════
-   GIF89a written in-file so the tool keeps its no-dependency promise:
-   a fixed 6·6·6 colour cube plus a 40-step grey ramp, ordered-dithered,
-   LZW packed. Frames are grabbed off the live canvas on a timer so the
-   UI keeps breathing, then packed in one go at the end. */
-function gifEncoder(W,H,delayCs){
-  const B=[];
-  const u8=v=>B.push(v&255), u16=v=>{B.push(v&255);B.push((v>>8)&255);},
-        st=s=>{for(let i=0;i<s.length;i++)B.push(s.charCodeAt(i));};
-  const pal=[], L=[0,51,102,153,204,255];
-  for(let r=0;r<6;r++)for(let g=0;g<6;g++)for(let b=0;b<6;b++)pal.push([L[r],L[g],L[b]]);
-  for(let i=0;i<40;i++){const v=Math.round(i*255/39);pal.push([v,v,v]);}
-  st('GIF89a');u16(W);u16(H);u8(0xF7);u8(0);u8(0);
-  for(const c of pal){u8(c[0]);u8(c[1]);u8(c[2]);}
-  u8(0x21);u8(0xFF);u8(11);st('NETSCAPE2.0');u8(3);u8(1);u16(0);u8(0);
-  const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-  return {
-    add(rgba){
-      const idx=new Uint8Array(W*H);
-      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-        const p=(y*W+x)*4, d=(BAY[y&3][x&3]/16-0.5)*51;
-        const r=Math.max(0,Math.min(255,rgba[p]+d));
-        const g=Math.max(0,Math.min(255,rgba[p+1]+d));
-        const b=Math.max(0,Math.min(255,rgba[p+2]+d));
-        let best=Math.round(r/51)*36+Math.round(g/51)*6+Math.round(b/51);
-        if(Math.max(r,g,b)-Math.min(r,g,b)<26){           // neutrals read better off the grey ramp
-          const lum=(r+g+b)/3, gi=216+Math.round(lum/255*39), c=pal[best];
-          if(Math.abs(pal[gi][0]-lum)<Math.abs((c[0]+c[1]+c[2])/3-lum)) best=gi;
-        }
-        idx[y*W+x]=best;
-      }
-      u8(0x21);u8(0xF9);u8(4);u8(4);u16(delayCs);u8(0);u8(0);
-      u8(0x2C);u16(0);u16(0);u16(W);u16(H);u8(0);u8(8);
-      const out=[];
-      let cur=0,bits=0,size=9,next=258,dict=new Map();
-      const emit=c=>{cur|=c<<bits;bits+=size;while(bits>=8){out.push(cur&255);cur>>=8;bits-=8;}};
-      emit(256);
-      let pre=idx[0];
-      for(let i=1;i<idx.length;i++){
-        const k=idx[i], key=pre*4096+k, f=dict.get(key);
-        if(f!==undefined){pre=f;continue;}
-        emit(pre);
-        if(next<4096){ dict.set(key,next++); if(next>(1<<size)&&size<12) size++; }
-        else{ emit(256); dict=new Map(); next=258; size=9; }
-        pre=k;
-      }
-      emit(pre); emit(257);
-      if(bits>0) out.push(cur&255);
-      for(let i=0;i<out.length;i+=255){
-        const n=Math.min(255,out.length-i);
-        u8(n);
-        for(let j=0;j<n;j++) u8(out[i+j]);
-      }
-      u8(0);
-    },
-    finish(){ u8(0x3B); return new Uint8Array(B); },
-  };
-}
-function recordTimelapse(){
-  const btn=document.getElementById('btnLapse');
-  if(btn.disabled) return;
-  const GW=Math.min(480,canvas.width);
-  const GH=Math.max(1,Math.round(GW*canvas.height/canvas.width));
-  const off=document.createElement('canvas');
-  off.width=GW; off.height=GH;
-  const octx=off.getContext('2d',{willReadFrequently:true});
-  const enc=gifEncoder(GW,GH,8);
-  const total=48, every=700;          // ~34s of growth packed into ~4s
-  let n=0;
-  btn.disabled=true; btn.classList.add('is-rec');
-  const grab=()=>{
-    octx.drawImage(canvas,0,0,GW,GH);
-    enc.add(octx.getImageData(0,0,GW,GH).data);
-    n++;
-    btn.textContent='◷ '+(total-n);
-    if(n<total){ setTimeout(grab,every); return; }
-    btn.textContent='◍ packing';
-    setTimeout(()=>{
-      const blob=new Blob([enc.finish()],{type:'image/gif'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='digidelic-culture-lapse-'+Date.now().toString(36)+'.gif';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      btn.disabled=false; btn.classList.remove('is-rec'); btn.textContent='◷ Lapse';
-    },30);
-  };
-  grab();
-}
-
-function recordGIF(){
-  const btn=document.getElementById('btnGif');
-  if(btn.disabled) return;
-  const GW=Math.min(480,canvas.width);
-  const GH=Math.max(1,Math.round(GW*canvas.height/canvas.width));
-  const off=document.createElement('canvas');
-  off.width=GW; off.height=GH;
-  const octx=off.getContext('2d',{willReadFrequently:true});
-  const enc=gifEncoder(GW,GH,8);
-  const total=36;
-  let n=0;
-  btn.disabled=true; btn.classList.add('is-rec');
-  const grab=()=>{
-    octx.drawImage(canvas,0,0,GW,GH);
-    enc.add(octx.getImageData(0,0,GW,GH).data);
-    n++;
-    btn.textContent='● '+(total-n);
-    if(n<total){ setTimeout(grab,80); return; }
-    btn.textContent='◍ packing';
-    setTimeout(()=>{
-      const blob=new Blob([enc.finish()],{type:'image/gif'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='digidelic-culture-'+Date.now().toString(36)+'.gif';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      btn.disabled=false; btn.classList.remove('is-rec'); btn.textContent='◉ GIF 3s';
-    },30);
-  };
-  grab();
-}
-
-/* ═══════════════════ WIRING ═══════════════════ */
-function syncSlider(el){
-  const min=parseFloat(el.min), max=parseFloat(el.max), v=parseFloat(el.value);
-  el.style.setProperty('--p',((v-min)/(max-min)*100)+'%');
-  const out=document.querySelector('.val[data-val="'+el.id+'"]');
-  if(!out) return;
-  if(el.id==='brush') out.textContent=v+'px';
-  else if(el.id==='weight') out.textContent=v+'px';
-  else out.textContent=v+'%';
-}
-sliders.forEach(id=>{
-  const el=document.getElementById(id);
-  el.addEventListener('input',()=>syncSlider(el));
-  el.addEventListener('change',pushHistory);
-  syncSlider(el);
+const L_ = s => parseRule(s);
+const PRESETS = [
+  { name: 'Life', note: 'Conway — B3/S23', rule: 'B3/S23', params: { palette: 'agar', seed: 'soup', density: .32, trail: .82, speed: 20 } },
+  { name: 'HighLife', note: 'B36/S23 — replicators', rule: 'B36/S23', params: { palette: 'stain', seed: 'soup', density: .3, trail: .8 } },
+  { name: 'Day & Night', note: 'B3678/S34678 — symmetric, blobby', rule: 'B3678/S34678', params: { palette: 'cobalt', seed: 'dish', density: .5, trail: .6, speed: 24 } },
+  { name: 'Maze', note: 'B3/S12345 — grows corridors', rule: 'B3/S12345', params: { palette: 'ink', seed: 'soup', density: .25, trail: .5, speed: 30, age: .3 } },
+  { name: 'Coral', note: 'B3/S45678 — slow branching growth', rule: 'B3/S45678', params: { palette: 'ember', seed: 'spots', density: .4, trail: .7, speed: 24 } },
+  { name: 'Anneal', note: 'B4678/S35678 — coarsening domains', rule: 'B4678/S35678', params: { palette: 'agar', seed: 'full', density: .5, trail: .4, speed: 30, dish: false, wrap: true } },
+  { name: "Brian's Brain", note: 'B2/S/C3 — endless sparks', rule: 'B2/S/C3', params: { palette: 'neon', seed: 'soup', density: .2, trail: .7, speed: 18 } },
+  { name: 'Star Wars', note: 'B2/S345/C4 — fleets of ships', rule: 'B2/S345/C4', params: { palette: 'neon', seed: 'dish', density: .3, trail: .5, speed: 20 } },
+  { name: 'Spirals', note: 'cyclic, 14 states — demons spin up', rule: 'CYC N14,T1,R1,VN', params: { palette: 'bio', dish: false, wrap: true, speed: 30, cell: 'square' } },
+  { name: 'Waves', note: 'cyclic, 3 states, threshold 3', rule: 'CYC N3,T3,R1,M', params: { palette: 'ember', dish: true, wrap: false, speed: 24 } },
+  { name: 'Bosco', note: 'larger than life — R5 bugs', rule: 'R5,B34-45,S33-57', params: { palette: 'stain', seed: 'dish', density: .45, trail: .7, speed: 20 } },
+  { name: 'Majority', note: 'larger than life — R4 vote', rule: 'R4,B41-81,S41-81', params: { palette: 'cobalt', seed: 'full', density: .5, trail: .3, speed: 16, dish: false, wrap: true } },
+];
+const studio = createStudio({
+  id: 'culture', spec, state, presets: PRESETS.map(p => ({ name: p.name, note: p.note, params: p.params, content: { rule: L_(p.rule) } })), defaults: DEFAULTS, canvas: cv, status: shell.status, tween: false,
+  groups: [['dish', 'Dish'], ['look', 'Look']], contentLabel: 'Rule',
+  content: {
+    get: () => ({ rule }),
+    set: c => { if (c && c.rule) { const fam = c.rule.f !== rule.f; rule = JSON.parse(JSON.stringify(c.rule)); buildRuleUI(); buildLUT(); if (fam) reseed(); } },
+    mutate: (c, amount, r) => ({ rule: mutateRule(c.rule, amount, r) }),
+    breed: (a, b, r) => ({ rule: breedRule(a.rule, b.rule, r) }),
+  },
+  apply: () => { buildMask(); buildLUT(); controls.refresh(); },
+  el: { presets: $('presets'), evolve: $('evolve'), trail: $('trail'), library: $('library') },
 });
-['glow','ring'].forEach(id=>document.getElementById(id).addEventListener('change',pushHistory));
+const loadPreset = studio.loadPreset;
+studio.loadPreset = i => { loadPreset(i); layout(); reseed(); };
+$('presets').querySelectorAll('button[data-i]').forEach(b => { b.onclick = () => studio.loadPreset(+b.dataset.i); });
 
-/* ═══════════════════ PERMALINK + UNDO/REDO ═══════════════════
-   The dish is painted by hand, so a link carries the studio setup —
-   brush, growth parameters, palette, format — not the colony itself. */
-const checkFields=['glow','ring'];
-function serializeState(){
-  const vals={}, checks={};
-  sliders.forEach(id=>{ vals[id]=document.getElementById(id).value; });
-  checkFields.forEach(id=>{ checks[id]=document.getElementById(id).checked; });
-  return {tool:state.tool,palette:state.palette,fmt:state.fmt,vals,checks};
-}
-function applyFormat(v){
-  state.fmt=v;
-  [state.W,state.H]=FORMATS[v];
-  document.getElementById('headSize').textContent=state.W+' × '+state.H+' px';
-  document.getElementById('cornerFmt').textContent=({'11':'1:1','45':'4:5','169':'16:9'})[v];
-  clearDish(); seedColony();
-}
-function applyState(s){
-  state.tool=s.tool; state.palette=s.palette;
-  sliders.forEach(id=>{
-    if(s.vals[id]===undefined) return;
-    const el=document.getElementById(id);
-    el.value=s.vals[id]; syncSlider(el);
-  });
-  checkFields.forEach(id=>{ if(s.checks[id]!==undefined) document.getElementById(id).checked=s.checks[id]; });
-  document.querySelectorAll('.rail button[data-tool]').forEach(b=>b.classList.toggle('is-active',b.dataset.tool===state.tool));
-  document.querySelectorAll('#segPalette button').forEach(b=>b.classList.toggle('is-active',b.dataset.pal===state.palette));
-  document.querySelectorAll('#segFormat button').forEach(b=>b.classList.toggle('is-active',b.dataset.fmt===s.fmt));
-  document.getElementById('cornerTool').textContent='brush · '+state.tool;
-  canvas.style.background=PALETTES[state.palette].bg;
-  applyFormat(s.fmt);
-}
-function encodeState(s){
-  const json=JSON.stringify(s||serializeState());
-  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-}
-function decodeState(str){
-  try{
-    const b64=str.replace(/-/g,'+').replace(/_/g,'/');
-    return JSON.parse(decodeURIComponent(escape(atob(b64))));
-  }catch{ return null; }
-}
-function flashStatus(msg){
-  const el=document.querySelector('footer .fill');
-  if(!el) return;
-  const prev=el.textContent;
-  el.textContent=msg;
-  clearTimeout(flashStatus._t);
-  flashStatus._t=setTimeout(()=>{ el.textContent=prev; },1600);
-}
-function copyPermalink(){
-  history.replaceState(null,'','#'+encodeState());
-  (navigator.clipboard?.writeText(location.href)||Promise.reject()).then(
-    ()=>flashStatus('settings link copied_'),
-    ()=>flashStatus('press ctrl+c to copy_')
-  );
-}
-let hist=[], histIdx=-1, histSuppress=false;
-function pushHistory(){
-  if(histSuppress) return;
-  const snap=encodeState();
-  if(hist[histIdx]===snap) return;
-  hist=hist.slice(0,histIdx+1);
-  hist.push(snap);
-  if(hist.length>50) hist.shift();
-  histIdx=hist.length-1;
-}
-function undo(){
-  if(histIdx<=0) return;
-  histIdx--; histSuppress=true;
-  applyState(decodeState(hist[histIdx]));
-  histSuppress=false;
-}
-function redo(){
-  if(histIdx>=hist.length-1) return;
-  histIdx++; histSuppress=true;
-  applyState(decodeState(hist[histIdx]));
-  histSuppress=false;
-}
-async function shareArt(){
-  const p=params();
-  const off=document.createElement('canvas');
-  off.width=state.W; off.height=state.H;
-  compose(off.getContext('2d'),state.W,state.H,p);
-  off.toBlob(async b=>{
-    if(!b) return;
-    const file=new File([b],'digidelic-culture-'+Date.now().toString(36)+'.png',{type:'image/png'});
-    try{
-      if(navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file],title:'digidelic — culture'});
-    }catch{ /* user cancelled or unsupported */ }
-  },'image/png');
-}
+$('code').addEventListener('focus', () => { $('code').value = studio.code(); });
+$('copy').onclick = async () => { $('code').value = studio.code(); try { await navigator.clipboard.writeText($('code').value); $('msg').textContent = 'copied_'; } catch { $('code').select(); $('msg').textContent = 'select and copy_'; } };
+$('apply').onclick = () => { if (studio.applyCode($('code').value)) $('msg').textContent = 'applied_'; };
+$('reseed').onclick = () => { reseed(); shell.status('reseeded_'); };
+$('clear').onclick = clearDish;
+$('stepBtn').onclick = $('stepBtn2').onclick = () => step();
 
-document.querySelectorAll('.rail button[data-tool]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.rail button[data-tool]').forEach(b=>b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    state.tool=btn.dataset.tool;
-    document.getElementById('cornerTool').textContent='brush · '+state.tool;
-    pushHistory();
-  });
-});
-function wireSeg(segId,attr,onPick){
-  const seg=document.getElementById(segId);
-  seg.addEventListener('click',ev=>{
-    const btn=ev.target.closest('button'); if(!btn) return;
-    seg.querySelectorAll('button').forEach(b=>b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    onPick(btn.dataset[attr]);
-    pushHistory();
-  });
+let playing = true;
+function setPlaying(on) { playing = on; $('play').textContent = on ? '❚❚ Pause' : '▶ Play'; }
+$('play').onclick = () => setPlaying(!playing);
+$('full').onclick = () => shell.full();
+
+new ResizeObserver(() => { layout(); render(); }).observe(stage);
+layout();
+if (!studio.loadLast()) studio.loadPreset(0); else reseed();
+buildRuleUI(); buildLUT(); setPlaying(true); palette.set('draw');
+let lastT = performance.now(), acc = 0, popT = 0, deadFor = 0;
+function loop(now) {
+  const dt = clamp((now - lastT) / 1000, 0, .1); lastT = now;
+  if (playing) { acc += dt * state.speed; let n = 0; while (acc >= 1 && n < 6) { step(); acc -= 1; n++; } if (acc > 6) acc = 0; }
+  render(); shell.tick();
+  if (now - popT > 400) {
+    popT = now; const live = rule.f === 'cyc' ? '—' : (pop / Math.max(1, S.length) * 100).toFixed(1) + '%';
+    $('statPop').textContent = live; $('cornerGen').textContent = 'gen ' + gen;
+    if (state.revive && playing && rule.f !== 'cyc' && gen > 20 && pop < 3) { if (++deadFor > 2) { reseed(); deadFor = 0; shell.status('culture died — reseeded_'); } } else deadFor = 0;
+  }
+  requestAnimationFrame(loop);
 }
-wireSeg('segPalette','pal',v=>{ state.palette=v; canvas.style.background=PALETTES[v].bg; });
-wireSeg('segFormat','fmt',applyFormat);
-
-const btnMitosis = document.getElementById('btnMitosisShock');
-if(btnMitosis){
-  btnMitosis.addEventListener('click', ()=>{
-    for(let i=0; i<3; i++){
-      growCells(params());
-      growFilaments(params());
-    }
-    if(window.DigiSynth){
-      window.DigiSynth.chord(520, [1, 1.25, 1.5, 1.875]);
-      window.DigiSynth.glitch();
-    }
-  });
-}
-
-canvas.addEventListener('pointerdown', ()=>{
-  if(window.DigiSynth) window.DigiSynth.click(820);
-});
-
-document.getElementById('btnFreeze').addEventListener('click',()=>{
-  state.frozen=!state.frozen;
-  const b=document.getElementById('btnFreeze');
-  b.classList.toggle('is-active',state.frozen);
-  document.getElementById('freezeTag').hidden=!state.frozen;
-});
-document.getElementById('btnSeed').addEventListener('click',seedColony);
-document.getElementById('btnClear').addEventListener('click',clearDish);
-document.getElementById('btnExport').addEventListener('click',exportPNG);
-document.getElementById('btnRecord').addEventListener('click',recordClip);
-document.getElementById('btnGif').addEventListener('click',recordGIF);
-document.getElementById('btnMp4').addEventListener('click',recordMP4);
-document.getElementById('btnLapse').addEventListener('click',recordTimelapse);
-document.getElementById('btnLink').addEventListener('click',copyPermalink);
-document.getElementById('btnSave').addEventListener('click',saveDish);
-document.getElementById('btnOpen').addEventListener('click',openDish);
-if(navigator.share) document.getElementById('btnShare').hidden=false;
-document.getElementById('btnShare').addEventListener('click',shareArt);
-window.addEventListener('keydown',ev=>{
-  if(ev.target.closest('input')) return;
-  if(ev.key==='e') exportPNG();
-  if(ev.key==='f') document.getElementById('btnFreeze').click();
-  if(ev.key==='c') clearDish();
-  if((ev.metaKey||ev.ctrlKey) && ev.key.toLowerCase()==='z'){ ev.preventDefault(); ev.shiftKey?redo():undo(); }
-  if((ev.metaKey||ev.ctrlKey) && ev.key.toLowerCase()==='y'){ ev.preventDefault(); redo(); }
-});
-
-/* boot */
-canvas.style.background=PALETTES[state.palette].bg;
-{
-  const fromLink=location.hash?decodeState(location.hash.slice(1)):null;
-  if(fromLink) applyState(fromLink); else seedColony();
-}
-pushHistory();
-requestAnimationFrame(frame);
+requestAnimationFrame(loop);
 </script>
-  <script src="/tools/shared/digi-shell.js"></script>
-  <script src="/nav-node.js" defer></script>
+<script src="/nav-node.js" defer></script>
 </body>
 </html>

@@ -518,25 +518,17 @@ const TOOLS=[
     },
   },
   {
-    slug:'pixel-echo', name:'Pixel Echo', bg:'#000',
-    blurb:'Chromatic echo compositor — shapes trail offset copies up a colour ramp over a scrolling spine.',
+    slug:'pixel-echo', name:'Pixel Echo', bg:'#06060a',
+    blurb:'Feedback-loop painter — every few frames the picture is redrawn zoomed, turned and shifted, and each echo climbs a colour ramp.',
     tags:['animated','interactive'],
     draw(g,w,h,t){
-      const ramp=['#3a3a42','#2d4cff','#00d9ff','#39ff6a','#eaff00','#ff2d87'];
-      const spine=['#ff2d87','#eaff00','#39ff6a','#00d9ff','#2d4cff'];
-      const bw=Math.max(8,w*0.045);
-      let y=-((t*0.03)%40)-40;
-      let i=0;
-      while(y<h){ const bh=12+((i*7)%22); g.fillStyle=spine[i%spine.length]; g.fillRect(w/2-bw/2,y,bw,bh); y+=bh; i++; }
-      const r=rng(5);
-      for(let s=0;s<7;s++){
-        const x=r()*w*0.82, y0=r()*h*0.75, sz=10+r()*26;
-        const dir=[[1,1],[-1,1],[1,-1],[-1,-1]][(r()*4)|0];
-        const off=(5+r()*6)*(1+0.4*Math.sin(t*0.0016+s));
-        for(let d=4;d>=0;d--){
-          g.fillStyle=ramp[(d+s)%ramp.length];
-          g.fillRect(x+dir[0]*off*d,y0+dir[1]*off*d,sz,sz);
-        }
+      const ramp=['#ffffff','#ff2d87','#eaff00','#39ff6a','#00d9ff','#2d4cff','#3a3a42'];
+      const cx=w/2, cy=h/2, s=Math.min(w,h);
+      for(let k=ramp.length-1;k>=0;k--){
+        const age=k+((t/220)%1), z=Math.pow(1.22,age), a=age*0.35+t*0.0004;
+        g.save(); g.translate(cx,cy); g.rotate(a); g.scale(z,z);
+        g.fillStyle=ramp[k]; const q=s*0.05; g.fillRect(-q*2,-q*2,q,q); g.fillRect(q,-q*2,q,q); g.fillRect(-q*2,q,q,q); g.fillRect(q,q,q,q);
+        g.restore();
       }
     },
   },
@@ -560,107 +552,46 @@ const TOOLS=[
     },
   },
   {
-    slug:'surface-tension', name:'Surface Tension', bg:'#f1f0ee',
-    blurb:'Press and hold — water pools as a metaball and every letter it touches gives way beneath it.',
-    tags:['interactive','type'],
+    slug:'surface-tension', name:'Surface Tension', bg:'#bfe9f2',
+    blurb:'Ripple tank — tap the water, draw walls, slits and lenses, place wave sources; your words lie on the pool floor, bent by the surface.',
+    tags:['interactive','animated','type'],
     draw(g,w,h,t){
-      const lines=['PRESS AND HOLD','THE SURFACE','UNTIL THE WORDS','GIVE WAY'];
-      let size=Math.max(7,h*0.115);
-      g.textAlign='center'; g.textBaseline='middle';
-      g.font=`400 ${size}px 'Space Grotesk', system-ui, sans-serif`;
-      let widest=0;
-      for(const ln of lines) widest=Math.max(widest,g.measureText(ln).width);
-      if(widest>w*0.9){ size*=w*0.9/widest; g.font=`400 ${size}px 'Space Grotesk', system-ui, sans-serif`; }
-      const cx=w*0.5, cy=h*0.52, br=Math.min(w,h)*(0.26+0.03*Math.sin(t*0.0014));
-      lines.forEach((ln,i)=>{
-        const y=h*0.24+i*size*1.36;
-        const sink=Math.max(0,1-Math.abs(y-cy)/br)*size*0.9;
-        g.fillStyle=sink>0.5?'#c22f3a':'#26242a';
-        g.fillText(ln,cx,y+sink);
-      });
-      g.fillStyle='#c22f3a';
-      g.beginPath();
-      for(let a=0;a<=TAU+0.01;a+=0.16){
-        const rr=br*(1+0.16*Math.sin(a*3+t*0.0012)+0.1*Math.sin(a*5-t*0.0009));
-        const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr*1.15;
-        a?g.lineTo(x,y):g.moveTo(x,y);
-      }
-      g.fill();
-      g.fillStyle='#f3d9a4';
-      g.font=`400 ${size}px 'Space Grotesk', system-ui, sans-serif`;
-      g.save();
-      g.beginPath();
-      for(let a=0;a<=TAU+0.01;a+=0.16){
-        const rr=br*(1+0.16*Math.sin(a*3+t*0.0012)+0.1*Math.sin(a*5-t*0.0009));
-        const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr*1.15;
-        a?g.lineTo(x,y):g.moveTo(x,y);
-      }
-      g.clip();
-      lines.forEach((ln,i)=>{
-        const y=h*0.24+i*size*1.36;
-        const sink=Math.max(0,1-Math.abs(y-cy)/br)*size*0.9;
-        g.fillText(ln,cx,y+sink);
-      });
-      g.restore();
+      g.fillStyle='#bfe9f2'; g.fillRect(0,0,w,h);
+      g.strokeStyle='#8ccfe2'; g.lineWidth=1; const tl=Math.max(8,w/22);
+      for(let x=0;x<w;x+=tl){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();} for(let y=0;y<h;y+=tl){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+      g.fillStyle='#0b3d91'; g.font=`700 ${Math.round(h*0.2)}px 'Space Grotesk',sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('TENSION',w/2,h/2);
+      const srcs=[[w*0.3,h*0.45],[w*0.7,h*0.55]];
+      for(const [sx,sy] of srcs) for(let k=0;k<7;k++){ const r=((t*0.04+k*26)%(Math.max(w,h)*0.8)); g.strokeStyle=`rgba(255,255,255,${Math.max(0,0.7-r/(Math.max(w,h)*0.8))})`; g.lineWidth=2; g.beginPath(); g.arc(sx,sy,r,0,TAU); g.stroke(); }
     },
   },
   {
-    slug:'culture', name:'Culture', bg:'#04060d',
-    blurb:'Differential growth studio — painted cells divide and pack into foam, rings buckle into labyrinths.',
+    slug:'culture', name:'Culture', bg:'#f1ead8',
+    blurb:'Cellular-automaton petri dish — Life-like, Generations, cyclic and larger-than-life rules; paint, stamp gliders and guns, edit and evolve the rule.',
     tags:['interactive','animated'],
     draw(g,w,h,t){
-      const cx=w*0.32, cy=h*0.5;
-      const r=rng(3);
-      g.strokeStyle='#2f7bff'; g.lineWidth=1.4;
-      const grow=Math.min(1,(t%9000)/6000);
-      for(let i=0;i<70;i++){
-        const a=r()*TAU, d=Math.sqrt(r())*Math.min(w,h)*0.34*grow;
-        const rr=Math.min(w,h)*0.045;
-        g.beginPath(); g.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,rr,0,TAU);
-        g.fillStyle='#04060d'; g.fill(); g.stroke();
+      const cs=Math.max(4,Math.round(Math.min(w,h)/40)), cols=Math.floor(w/cs), rows=Math.floor(h/cs);
+      g.fillStyle='#f1ead8'; g.fillRect(0,0,w,h);
+      const gen=Math.floor(t/180), r=rng(7);
+      const cx=w/2, cy=h/2, R=Math.min(w,h)*0.44;
+      g.strokeStyle='rgba(0,0,0,.18)'; g.lineWidth=2; g.beginPath(); g.arc(cx,cy,R,0,TAU); g.stroke();
+      const glider=[[1,0],[2,1],[0,2],[1,2],[2,2]], phases=[glider,[[0,1],[2,1],[1,2],[2,2],[1,3]],[[2,1],[0,2],[2,2],[1,3],[2,3]],[[1,1],[2,2],[3,2],[1,3],[2,3]]];
+      for(let k=0;k<9;k++){
+        const ph=phases[(gen+k)%4], step=Math.floor((gen+k*3)/4)%Math.max(1,cols-8);
+        const ox=Math.floor(r()*(cols-12))+(step%6), oy=Math.floor(r()*(rows-12))+(step%6);
+        for(const [x,y] of ph){ const px=(ox+x)*cs, py=(oy+y)*cs; if(Math.hypot(px-cx,py-cy)>R-cs) continue; g.fillStyle=k%3?'#1b57ff':'#00a3a3'; g.fillRect(px,py,cs-1,cs-1); }
       }
-      g.strokeStyle='#1b57ff'; g.lineWidth=2.4;
-      g.beginPath();
-      const lx=w*0.74, R=Math.min(w,h)*0.3;
-      for(let a=0;a<=TAU+0.01;a+=0.05){
-        const wob=1+0.24*Math.sin(a*9+t*0.0009)+0.14*Math.sin(a*15-t*0.0006);
-        const x=lx+Math.cos(a)*R*wob, y=cy+Math.sin(a)*R*wob;
-        a?g.lineTo(x,y):g.moveTo(x,y);
-      }
-      g.closePath(); g.stroke();
     },
   },
   {
-    slug:'readout', name:'Readout', bg:'#3a22ee',
-    blurb:'Drop an image — it comes back as a numeric character mosaic, dark falling out of the sheet.',
-    tags:['upload','animated','type'],
+    slug:'readout', name:'Readout', bg:'#050505',
+    blurb:'Display-board composer — split-flap, segment, LED, VFD and nixie boards; type straight onto the board and wire rows to clocks and counters.',
+    tags:['interactive','animated','type'],
     draw(g,w,h,t){
-      const cols=22, cw=w/cols, rows=Math.max(6,Math.round(h/cw)), chh=h/rows;
-      const set='0123456789{}[]%';
-      const r=rng(11);
-      const cx=cols*0.5, cy=rows*0.46, rx=cols*0.3, ry=rows*0.36;
-      g.textAlign='center'; g.textBaseline='middle';
-      g.font=`500 ${chh*0.74}px 'Geist Mono','Red Hat Mono',monospace`;
-      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-        const dx=(x+0.5-cx)/rx, dy=(y+0.5-cy)/ry;
-        const d=Math.sqrt(dx*dx+dy*dy);
-        const lum=Math.max(0,1.12-d)+0.16*Math.sin(x*0.9+y*0.5)+0.1*Math.sin(t*0.0011+x*0.4);
-        if(lum<0.28) continue;
-        const ch=set[(r()*set.length)|0];
-        const px=x*cw, py=y*chh, gp=Math.min(cw,chh)*0.07;
-        if(lum>0.78){
-          g.fillStyle='#fff';
-          g.fillRect(px+gp,py+gp,cw-gp*2,chh-gp*2);
-          g.fillStyle='#2c19c4';
-        }else if(lum>0.52){
-          g.strokeStyle='#fff'; g.lineWidth=0.8;
-          g.strokeRect(px+gp,py+gp,cw-gp*2,chh-gp*2);
-          g.fillStyle='#fff';
-        }else{
-          g.fillStyle='#fff';
-        }
-        g.fillText(ch,px+cw/2,py+chh/2);
-      }
+      g.fillStyle='#050505'; g.fillRect(0,0,w,h);
+      const d=new Date(), s=[d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':');
+      const n=s.length, mw=Math.min(w*0.86/n, h*0.5*0.66), mh=mw/0.66, x0=(w-n*mw*1.1)/2, y0=(h-mh)/2;
+      g.font=`700 ${Math.round(mh*0.66)}px 'Geist Mono',monospace`; g.textAlign='center'; g.textBaseline='middle';
+      for(let i=0;i<n;i++){ const x=x0+i*mw*1.1; g.fillStyle='#1a1a1a'; g.fillRect(x,y0,mw,mh); g.fillStyle='#f4f4f0'; g.fillText(s[i],x+mw/2,y0+mh*0.54); g.fillStyle='rgba(0,0,0,.7)'; g.fillRect(x,y0+mh/2-0.5,mw,1.5); }
     },
   },
   {

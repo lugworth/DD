@@ -121,7 +121,7 @@ No icon library. Unicode geometry only: `▶ ◀ ■ □ ◈ ▣ × + ✕ ▓ �
 
 ## Tools
 
-Fourteen generative instruments under `tools/<slug>/`, indexed at [tools/index.html](tools/index.html) (the site root). Each is a single HTML file with a README, links `tokens.css`, shares the shell in `tools/shared/` (`digi-shell.css/js` — HUD, tool switcher, export, undo/redo, permalinks, focus ring; `rack.css` — the common rack layout every tool used to copy; `studio.css` + `studio.js` — the studio kit behind Overprint, Circuit Matrix, Signal Scope, Colony Display and Glyph Foundry: declarative controls, presets, mutate/breed/auto-evolve, variant trail, saved library, settings codes, crisp PNG/SVG/GIF/MP4 export), and is baked into a self-contained file in `dist/` by `npm run build`. Tool chrome takes its accent from `--accent` (lime by default, cobalt on four tools); each tool's artwork keeps its own signature palette.
+Fourteen generative instruments under `tools/<slug>/`, indexed at [tools/index.html](tools/index.html) (the site root). Each is a single HTML file with a README, links `tokens.css`, shares the shell in `tools/shared/` (`digi-shell.css/js` — HUD, tool switcher, export, undo/redo, permalinks, focus ring; `rack.css` — the common rack layout every tool used to copy; `studio.css` + `studio.js` — the studio kit behind Overprint, Circuit Matrix, Signal Scope, Colony Display, Glyph Foundry, Pixel Echo, Surface Tension, Culture and Readout: declarative controls, presets, mutate/breed/auto-evolve, variant trail, saved library, settings codes, crisp PNG/SVG/GIF/MP4 export), and is baked into a self-contained file in `dist/` by `npm run build`. Tool chrome takes its accent from `--accent` (lime by default, cobalt on four tools); each tool's artwork keeps its own signature palette.
 
 | Tool | What it does |
 | --- | --- |
@@ -132,11 +132,11 @@ Fourteen generative instruments under `tools/<slug>/`, indexed at [tools/index.h
 | Colony Display | Slime-mould colonies — up to three species forage and fight across a field you paint |
 | Signal Scope | Draw-to-beam vector scope — your strokes spin, mirror and morph on a phosphor display |
 | Circuit Matrix | Paintable LED logic board — wire, electrons, diodes, gates and clocks (Wireworld) |
-| Pixel Echo | Chromatic echo compositor up a colour ramp |
+| Pixel Echo | Feedback-loop painter — echoes zoom, turn and drift up a colour ramp |
 | Pixel Knit | Video binarised into a knit grid a texture shows through |
-| Surface Tension | Press and hold — a metaball pool pushes letters aside |
-| Culture | Differential growth — cells divide into foam and labyrinths |
-| Readout | Drop an image, get a numeric character mosaic back |
+| Surface Tension | Ripple tank — drops, walls, slits, lenses and wave sources over words on the pool floor |
+| Culture | Cellular-automaton petri dish — Life-like, Generations, cyclic and larger-than-life rules you edit and evolve |
+| Readout | Display-board composer — split-flap, segment, LED, VFD and nixie boards with live clocks and counters |
 | Overprint | Riso poster composer — type, shapes and photos on spot-ink plates, pulled as misregistered halftone prints |
 | Pixel Bloom | Living field of pixel glyphs — seeded noise, six colour modes, glitch, PNG export |
 

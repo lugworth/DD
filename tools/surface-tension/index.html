@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Tools" name="Surface Tension" subtitle="Press and hold — water pools as a metaball and the words give way beneath it" viewport="1280x720" -->
+<!-- @dsCard group="Tools" name="Surface Tension" subtitle="Ripple tank — tap the water, draw walls, slits and lenses, place wave sources; your words lie on the floor, bent by the surface" viewport="1280x720" -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,1162 +8,452 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/tools/shared/digi-shell.css">
 <link rel="stylesheet" href="/tools/shared/rack.css">
+<link rel="stylesheet" href="/tools/shared/studio.css">
 <style>
-header{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--border);background:var(--black);flex:none}
-.brand{display:flex;align-items:center;gap:12px;padding:0 20px;border-right:1px solid var(--border)}
-.brand .mark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;text-transform:lowercase}
-.title-block h1{font-family:var(--font-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;line-height:1}
-.head-coords{margin-left:auto;display:flex;align-items:center;gap:20px;padding:0 20px;color:var(--white-dim);font-size:10px;letter-spacing:.18em}
-@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
-.stage{flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;padding:28px 28px 46px;background:var(--black-soft)}
-.frame::before,.frame::after{content:'';position:absolute;width:10px;height:10px;border:1px solid var(--accent);pointer-events:none}
-.frame::before{top:-6px;left:-6px;border-width:1px 0 0 1px}
-.frame::after{bottom:-6px;right:-6px;border-width:0 1px 1px 0}
-canvas#art{
-  display:block;background:#f1f0ee;touch-action:none;cursor:crosshair;
-  transition:width 120ms var(--e-flow),height 120ms var(--e-flow),transform 120ms var(--e-flow),opacity 120ms var(--e-flow),filter 120ms var(--e-flow),background-color 160ms var(--e-flow);
-  will-change:transform;transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-.stage .hint{
-  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
-  color:var(--white-dim);font-size:10px;letter-spacing:.18em;text-transform:uppercase;pointer-events:none;text-align:center;
-}
-
-.rack{width:352px;flex:none;border-left:1px solid var(--border);background:var(--black);display:flex;flex-direction:column;min-height:0}
-.sect-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.sect-head h2{font-family:var(--font-display);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.2em}
-.sect-note{color:var(--white-dim);font-size:9px;letter-spacing:.1em;margin-top:8px;line-height:1.7}
-.sect-note b{color:var(--white-soft);font-weight:400}
-
-button{
-  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  background:transparent;color:var(--white);border:1px solid var(--border-hi);
-  height:36px;padding:0 14px;cursor:pointer;
-  transition:color var(--d-fast) var(--e-snap),background var(--d-fast) var(--e-snap),border-color var(--d-fast) var(--e-snap);
-}
-button:hover{background:var(--white);color:var(--black);border-color:var(--white)}
-button.primary{background:var(--accent);color:var(--black);border-color:var(--accent);font-weight:600}
-button.primary:hover{background:var(--white);border-color:var(--white)}
-button.is-rec{background:var(--pink);border-color:var(--pink);color:var(--black)}
-button:disabled{opacity:.5;cursor:default}
-.param .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.param .lab .val{font-size:11px;color:var(--accent);letter-spacing:.06em;min-width:52px;text-align:right;font-variant-numeric:tabular-nums;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";transition:color var(--d-fast) var(--e-snap),opacity 80ms ease}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-5px;
-  background:var(--white);border:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform;
-}
-input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{background:var(--accent)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
-input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--accent) var(--p),var(--white-ghost) var(--p));transition:background 90ms var(--e-flow)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--white);border:0;border-radius:0;transition:transform 90ms var(--e-flow),background var(--d-fast) var(--e-snap),box-shadow 120ms ease;will-change:transform}
-input[type=range]:hover::-moz-range-thumb{background:var(--accent)}
-input[type=range]:active::-moz-range-thumb{transform:scale(1.18)}
-
-textarea{
-  width:100%;min-height:84px;resize:vertical;background:var(--black-panel);border:1px solid var(--border);
-  color:var(--white);font-family:var(--font-display);font-weight:400;font-size:13px;letter-spacing:.06em;
-  padding:10px 12px;line-height:1.5;
-}
-textarea:focus{outline:none;border-color:var(--accent)}
-
-.checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
-.chk{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--white-soft)}
-.chk input{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:1px solid var(--border-hi);background:var(--black-panel);cursor:pointer;flex:none}
-.chk input:checked{background:var(--accent);border-color:var(--accent)}
-
-.seg{display:flex;border:1px solid var(--border-hi);flex-wrap:wrap}
-.seg button{flex:1 1 40%;border:0;border-right:1px solid var(--border);border-bottom:1px solid var(--border);height:32px;font-size:10px;letter-spacing:.1em}
-.seg button:last-child{border-right:0}
-.seg button.wide{flex:1 1 100%;border-right:0}
-.seg button.is-active{background:var(--accent);color:var(--black);font-weight:600}
-.seg button.is-active:hover{background:var(--accent);color:var(--black)}
-
-.actions{display:flex;gap:8px;padding:16px 18px;border-top:1px solid var(--border);background:var(--black);flex-wrap:wrap}
-.actions button{flex:1;height:42px;min-width:78px}
-footer .cell b{color:var(--white-soft);font-weight:400}
-
-@media (max-width:900px){
-  body{overflow:auto}
-  .app{height:auto;min-height:100%}  /* page scrolls as one column; footer follows the rack */
-  main{flex-direction:column}
-  .rack{width:100%;border-left:0;border-top:1px solid var(--border)}
-  .stage{padding:18px;min-height:56vh}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+:root{ --accent:#00d9ff; --accent-text:#00d9ff; }
+.stage{background:#06121c}
 </style>
 </head>
 <body>
 <div class="app">
-
   <header>
     <div class="brand"><span class="mark">digi<em>delic</em></span></div>
     <div class="title-block">
       <h1>Surface Tension</h1>
-      <div class="sub">press &amp; hold · the words give way</div>
+      <div class="sub">ripple tank · refraction · caustics</div>
     </div>
-    <div class="head-coords">
-      <span>A1.2</span><span>X.06</span><span id="headSize">1080 × 1350 px</span><span class="live">live</span>
-    </div>
+    <div class="head-coords"><span>A1.2</span><span>X.0A</span><span id="hdGrid">—</span><span class="live">live</span></div>
   </header>
 
   <main>
-    <section class="stage" aria-label="canvas">
-      <span class="corner tl">HOLD ▶ OUT</span>
-      <span class="corner tr">B6</span>
-      <span class="corner bl" id="cornerStyle">water · flood</span>
-      <span class="corner br" id="cornerFmt">4:5</span>
-      <div class="frame"><canvas id="art"></canvas></div>
-      <span class="hint">press and hold on the canvas · drag to pour it around</span>
-    </section>
+    <div class="stage" id="stage" data-tool="drop">
+      <canvas class="art" id="art" role="img" aria-label="Ripple tank. Tap the water to make waves; draw walls, lenses and wave sources; text lies on the pool floor."></canvas>
+      <span class="corner tl">TANK ▶ <span id="cornerState">LIVE</span></span>
+      <span class="corner tr" id="cornerTool">DROP</span>
+      <span class="corner bl" id="cornerSrc">sources 0</span>
+      <span class="corner br" id="cornerGrid">—</span>
+      <span class="hint" hidden></span>
+      <button class="exit" type="button">× Exit full screen</button>
+    </div>
 
-    <aside class="rack" aria-label="parameter rack">
+    <aside class="rack" aria-label="Tank rack">
       <div class="rack-scroll">
-
         <div class="sect">
-          <div class="sect-head"><h2>Copy</h2><span class="coord">S.00</span></div>
-          <div class="param">
-            <textarea id="text" spellcheck="false" aria-label="headline copy">PRESS AND HOLD THE SURFACE UNTIL THE WORDS BEGIN TO GIVE WAY BENEATH YOU</textarea>
+          <div class="sect-head"><h2>Touch</h2><span class="coord">S.00</span></div>
+          <div id="palette" aria-label="Tank tools"></div>
+          <div id="g-brush"></div>
+          <div class="row-btns">
+            <button type="button" id="undo" title="undo the last wall, lens or source (z)">↶ Undo</button>
+            <button type="button" id="calm" title="flatten the water (k)">≈ Calm</button>
+            <button type="button" id="clearMarks" title="remove walls, lenses and sources (x)">⌫ Clear</button>
           </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="tsize-lab">Type size</span><span class="val" data-val="tsize"></span></div>
-            <input aria-labelledby="tsize-lab" type="range" id="tsize" min="24" max="130" step="1" value="62">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="track-lab">Tracking</span><span class="val" data-val="track"></span></div>
-            <input aria-labelledby="track-lab" type="range" id="track" min="0" max="40" step="1" value="14">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="col-lab">Column</span><span class="val" data-val="col"></span></div>
-            <input aria-labelledby="col-lab" type="range" id="col" min="40" max="96" step="1" value="72">
-          </div>
-          <div class="checks">
-            <label class="chk"><input type="checkbox" id="upper" checked> Uppercase</label>
-            <label class="chk"><input type="checkbox" id="ghost" checked> Ghost origins</label>
-          </div>
+          <div class="sect-note">Drop: tap for a drop, drag for a wake · Source: tap for a point source, drag for a line of waves · Wall and Lens paint · Erase removes walls, lenses and sources · right-click erases.</div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Water style</h2><span class="coord">S.01</span></div>
-          <div class="seg" id="segStyle" role="group" aria-label="water style">
-            <button data-style="flood" class="is-active">Flood</button>
-            <button data-style="contour">Contour</button>
-            <button data-style="xray">X-ray</button>
-            <button data-style="bleed">Bleed</button>
-            <button data-style="sink" class="wide">Sink · no water</button>
-          </div>
-          <div class="sect-note">
-            <b>Flood</b> — solid mass, letters inside knock out ·
-            <b>Contour</b> — computed isolines only ·
-            <b>X-ray</b> — isolines plus tinted letters ·
-            <b>Bleed</b> — soft translucent wash ·
-            <b>Sink</b> — invisible water, the copy just gives way.
-          </div>
+          <div class="sect-head"><h2>Floor text</h2><span class="coord">S.01</span></div>
+          <div class="field"><label for="text">Words on the pool floor</label><textarea id="text" rows="2" style="min-height:52px" spellcheck="false"></textarea></div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Physics</h2><span class="coord">S.02</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="flow-lab">Flow</span><span class="val" data-val="flow"></span></div>
-            <input aria-labelledby="flow-lab" type="range" id="flow" min="10" max="100" step="1" value="52">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="drop-lab">Droplet</span><span class="val" data-val="drop"></span></div>
-            <input aria-labelledby="drop-lab" type="range" id="drop" min="10" max="90" step="1" value="38">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="grav-lab">Gravity</span><span class="val" data-val="grav"></span></div>
-            <input aria-labelledby="grav-lab" type="range" id="grav" min="0" max="100" step="1" value="34">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="visc-lab">Viscosity</span><span class="val" data-val="visc"></span></div>
-            <input aria-labelledby="visc-lab" type="range" id="visc" min="0" max="100" step="1" value="58">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="tension-lab">Surface tension</span><span class="val" data-val="tension"></span></div>
-            <input aria-labelledby="tension-lab" type="range" id="tension" min="20" max="100" step="1" value="58">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="dwell-lab">Dwell</span><span class="val" data-val="dwell"></span></div>
-            <input aria-labelledby="dwell-lab" type="range" id="dwell" min="10" max="100" step="1" value="46">
-          </div>
+          <div class="sect-head"><h2>Presets</h2><span class="coord">S.02</span></div>
+          <div id="presets"></div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Give way</h2><span class="coord">S.03</span></div>
-          <div class="param">
-            <div class="lab"><span class="name" id="sag-lab">Sag</span><span class="val" data-val="sag"></span></div>
-            <input aria-labelledby="sag-lab" type="range" id="sag" min="0" max="100" step="1" value="34">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="recover-lab">Recovery</span><span class="val" data-val="recover"></span></div>
-            <input aria-labelledby="recover-lab" type="range" id="recover" min="0" max="100" step="1" value="42">
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name" id="lines-lab">Isolines</span><span class="val" data-val="lines"></span></div>
-            <input aria-labelledby="lines-lab" type="range" id="lines" min="1" max="6" step="1" value="4">
-          </div>
+          <div class="sect-head"><h2>Evolve</h2><span class="coord">S.03</span></div>
+          <div id="evolve"></div>
+          <span class="seg-label" style="margin-top:4px">Variant trail</span>
+          <div id="trail"></div>
         </div>
 
         <div class="sect">
-          <div class="sect-head"><h2>Style & Palettes</h2><span class="coord">S.04</span></div>
-          <div class="param">
-            <div class="lab"><span class="name">Palette</span></div>
-            <div class="seg" id="segPalette" role="group" aria-label="palette" style="flex-wrap:wrap">
-              <button data-pal="digidelic" class="is-active" style="flex:1 1 30%">Digidelic</button>
-              <button data-pal="acid" style="flex:1 1 30%">Acid</button>
-              <button data-pal="hyper" style="flex:1 1 30%">Hyper</button>
-              <button data-pal="crimson" style="flex:1 1 30%">Crimson</button>
-              <button data-pal="cobalt" style="flex:1 1 30%">Cobalt</button>
-              <button data-pal="noir" style="flex:1 1 30%">Noir</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Format</span></div>
-            <div class="seg" id="segFormat" role="group" aria-label="format">
-              <button data-fmt="45" class="is-active">4:5</button>
-              <button data-fmt="11">1:1</button>
-              <button data-fmt="916" class="wide">9:16 story</button>
-            </div>
-          </div>
-          <div class="param">
-            <div class="lab"><span class="name">Tilt</span></div>
-            <div class="seg" id="segTilt" role="group" aria-label="device tilt">
-              <button data-tilt="off" class="is-active">Off</button>
-              <button data-tilt="on">Gravity ▸ device</button>
-            </div>
-          </div>
-          <div class="checks">
-            <label class="chk"><input type="checkbox" id="auto" checked> Auto hold</label>
-            <label class="chk"><input type="checkbox" id="ring" checked> Cursor ring</label>
-          </div>
+          <div class="sect-head"><h2>Water</h2><span class="coord">S.04</span></div>
+          <div id="g-water"></div>
         </div>
 
+        <div class="sect">
+          <div class="sect-head"><h2>Light</h2><span class="coord">S.05</span></div>
+          <div id="g-light"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Floor</h2><span class="coord">S.06</span></div>
+          <div id="g-floor"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Library</h2><span class="coord">S.07</span></div>
+          <div id="library"></div>
+        </div>
+
+        <div class="sect">
+          <div class="sect-head"><h2>Export</h2><span class="coord">S.08</span></div>
+          <div id="exports"></div>
+          <label for="code" class="sect-note" style="display:block;margin:14px 0 8px">Settings code — water, light, floor, text, walls and sources in one string.</label>
+          <textarea id="code" spellcheck="false"></textarea>
+          <div class="row-btns"><button type="button" id="copy">Copy code</button><button type="button" id="apply">Apply code</button></div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="sect-note">keys · space play/pause · 1–5 tools · k calm · z undo · x clear walls and sources · r rain on/off · m mutate · ⇧m wild · b breed · v evolve · , . trail · e png · f full screen</div>
+        </div>
       </div>
 
       <div class="actions">
-        <button id="btnReset">✕ Reset</button>
-        <button id="btnDropSurge" style="color:#00d9ff">⚡ Tension Burst</button>
-        <button id="btnRecord">⏺ Rec 6s</button>
-        <button id="btnExport" class="primary">▶ Export PNG</button>
-        <button id="btnGif" title="capture a 3s looping GIF">◉ GIF 3s</button>
-        <button id="btnMp4" title="capture 6s as MP4 — plays inline where WebM does not">▣ MP4 6s</button>
-        <button id="btnLink" title="copy a link to these settings">⧉ Copy Link</button>
-        <button id="btnShare" hidden>⇪ Share</button>
+        <button class="primary" id="play" type="button"></button>
+        <button id="calmBtn" type="button" title="flatten the water (k)">≈ Calm</button>
+        <button id="full" type="button" title="full screen (f)">⛶ Full</button>
       </div>
     </aside>
   </main>
 
   <footer>
-    <div class="cell">sys <b>surfacegen v1.0</b></div>
-    <div class="cell">water <b id="statDrops">0</b></div>
-    <div class="cell">sunk <b id="statSunk">0</b></div>
-    <div class="cell fill">session authenticated · awaiting input_</div>
+    <div class="cell">sys <b>surfacetension v2.0</b></div>
+    <div class="cell">tank <b id="statGrid">—</b></div>
+    <div class="cell">energy <b id="statEnergy">—</b></div>
+    <div class="cell">rate <b id="statFps">—</b></div>
+    <div class="cell fill" id="statLine" aria-live="polite">tank filled · tap the water_</div>
   </footer>
 </div>
 
-<script>
-'use strict';
+<script src="/tools/shared/digi-shell.js"></script>
+<script type="module">
+import { $, clamp, mulberry32, createControls, createStudio, createShell, onCanvasPointer, createPalette, el, hexToRgb } from '/tools/shared/studio.js';
 
-const TAU=Math.PI*2;
-const FORMATS={ '45':[1080,1350], '11':[1080,1080], '916':[1080,1920] };
-const PALETTES={
-  digidelic:{bg:'#000000', ink:'#f2f2f0', water:'#eaff00', inner:'#ff2d87', line:'#00d9ff' },
-  acid:{     bg:'#020e06', ink:'#39ff6a', water:'#39ff6a', inner:'#eaff00', line:'#00d9ff' },
-  hyper:{    bg:'#080012', ink:'#eaff00', water:'#ff2d87', inner:'#00d9ff', line:'#ff2d87' },
-  crimson:{  bg:'#f1f0ee', ink:'#26242a', water:'#c22f3a', inner:'#f3d9a4', line:'#8f1f27' },
-  cobalt:{   bg:'#f4f5f7', ink:'#9aa0aa', water:'#2f7fd0', inner:'#ffffff', line:'#22406b' },
-  noir:{     bg:'#101014', ink:'#6d6f78', water:'#f2f2f0', inner:'#101014', line:'#f2f2f0' },
+const cv = $('art'), stage = $('stage'), ctx = cv.getContext('2d');
+const RAD = d => d * Math.PI / 180;
+
+/* ═════ palettes: floor, pattern, text, water, wall ═════ */
+const PALETTES = {
+  pool:   ['Pool', '#bfe9f2', '#8ccfe2', '#0b3d91', '#0a6fa8', '#eeeae0'],
+  night:  ['Night', '#05070d', '#0f1828', '#7cf7ff', '#02060c', '#2a2f3a'],
+  ink:    ['Ink', '#f2efe6', '#e0dbcd', '#141414', '#ffffff', '#141414'],
+  lagoon: ['Lagoon', '#e9d8a6', '#d6c08a', '#005f73', '#0a9396', '#94d2bd'],
+  acid:   ['Acid', '#0d0d0d', '#1d1d1d', '#c6ff3a', '#00121a', '#ff2d87'],
+  lava:   ['Lava', '#1a0500', '#3a0d00', '#ffb000', '#ff3b1f', '#2a0a05'],
+  cobalt: ['Cobalt', '#2d4bff', '#4361ff', '#ffffff', '#0a1a8a', '#ffffff'],
 };
-
-const state={
-  style:'flood', palette:'digidelic', fmt:'45',
-  W:1080, H:1350,
-  holding:false, pointer:{x:540,y:500}, pointers:new Map(),
-  autoT:0, autoTarget:{x:540,y:500}, sunk:0,
-  textDirty:true,
+const PATTERNS = [['tiles', 'Tiles'], ['grid', 'Grid'], ['checker', 'Checker'], ['sand', 'Sand'], ['stripes', 'Stripes'], ['plain', 'Plain']];
+const spec = {
+  speed:    { type: 'range', label: 'Wave speed', min: .2, max: .7, step: .01, group: 'water' },
+  calmness: { type: 'range', label: 'Calm', min: 0, max: 1, step: .01, group: 'water', fmt: v => Math.round(v * 100) + '%' },
+  rain:     { type: 'range', label: 'Rain', min: 0, max: 30, step: .5, group: 'water', fmt: v => v ? v + '/s' : 'off' },
+  dropSize: { type: 'range', label: 'Drop size', min: 1.5, max: 14, step: .5, group: 'water', fmt: v => v + ' cells' },
+  dropAmp:  { type: 'range', label: 'Drop strength', min: .3, max: 6, step: .1, group: 'water' },
+  freq:     { type: 'range', label: 'Source rate', min: .2, max: 4, step: .05, group: 'water', fmt: v => v + ' Hz' },
+  srcAmp:   { type: 'range', label: 'Source strength', min: .1, max: 3, step: .05, group: 'water' },
+  edges:    { type: 'choice', label: 'Edges', options: [['absorb', 'Open sea'], ['reflect', 'Tank walls']], group: 'water' },
+  refract:  { type: 'range', label: 'Refraction', min: 0, max: 50, step: 1, group: 'light' },
+  caustics: { type: 'range', label: 'Caustics', min: 0, max: 3, step: .05, group: 'light' },
+  shine:    { type: 'range', label: 'Highlights', min: 0, max: 2, step: .05, group: 'light' },
+  light:    { type: 'range', label: 'Light angle', min: 0, max: 360, step: 1, group: 'light', fmt: v => v + '°' },
+  tint:     { type: 'range', label: 'Water tint', min: 0, max: .8, step: .01, group: 'light' },
+  palette:  { type: 'choice', label: 'Palette', options: Object.entries(PALETTES).map(([k, v]) => [k, v[0]]), group: 'floor' },
+  pattern:  { type: 'choice', label: 'Floor', options: PATTERNS, group: 'floor' },
+  textSize: { type: 'range', label: 'Text size', min: .2, max: 1.6, step: .01, group: 'floor' },
+  res:      { type: 'choice', label: 'Tank', options: [[160, '160'], [224, '224'], [288, '288'], [352, '352']], evolve: false },
+  brush:    { type: 'range', label: 'Brush', min: 1, max: 14, step: 1, evolve: false, fmt: v => v + ' cells' },
 };
-const sliders=['tsize','track','col','flow','drop','grav','visc','tension','dwell','sag','recover','lines'];
-function params(){
-  const g=id=>parseFloat(document.getElementById(id).value);
-  const c=id=>document.getElementById(id).checked;
-  return {
-    tsize:g('tsize'), track:g('track'), col:g('col')/100,
-    flow:g('flow')/100, drop:g('drop'), grav:g('grav')/100, visc:g('visc')/100,
-    tension:g('tension')/100, dwell:g('dwell')/100,
-    sag:g('sag')/100, recover:g('recover')/100, lines:g('lines')|0,
-    upper:c('upper'), ghost:c('ghost'), auto:c('auto'), ring:c('ring'),
-    text:document.getElementById('text').value,
-    style:state.style, palette:state.palette,
-  };
+const DEFAULTS = { speed: .5, calmness: .5, rain: 2, dropSize: 4, dropAmp: 2.2, freq: 1.2, srcAmp: 1, edges: 'absorb', refract: 22, caustics: 1, shine: .8, light: 225, tint: .22, palette: 'pool', pattern: 'tiles', textSize: 1, res: 224, brush: 3 };
+const state = { ...DEFAULTS };
+let text = 'SURFACE\nTENSION', marks = [], srcs = [];
+
+/* ═════ the tank ═════ */
+let GW = 2, GH = 2, H = new Float32Array(4), P = new Float32Array(4), WALL = new Uint8Array(4), SPD = new Float32Array(4), SPONGE = new Float32Array(4);
+let GX = new Float32Array(4), GY = new Float32Array(4), LAP = new Float32Array(4), T = 0;
+const RS = 2;   // render pixels per cell
+let RW = 4, RH = 4, out = null, out32 = null, floorData = null, floorKey = '';
+const rcv = document.createElement('canvas'), rctx = rcv.getContext('2d');
+function alloc() {
+  const gw = +state.res, gh = Math.max(16, Math.round(gw * cv.height / Math.max(1, cv.width)));
+  if (gw === GW && gh === GH) return false;
+  GW = gw; GH = gh; const n = GW * GH;
+  H = new Float32Array(n); P = new Float32Array(n); WALL = new Uint8Array(n); SPD = new Float32Array(n).fill(1); SPONGE = new Float32Array(n);
+  GX = new Float32Array(n); GY = new Float32Array(n); LAP = new Float32Array(n);
+  RW = GW * RS; RH = GH * RS; rcv.width = RW; rcv.height = RH; out = rctx.createImageData(RW, RH); out32 = new Uint32Array(out.data.buffer);
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const d = Math.min(x, y, GW - 1 - x, GH - 1 - y); SPONGE[y * GW + x] = d < 14 ? Math.pow(1 - d / 14, 2) : 0; }
+  $('statGrid').textContent = $('cornerGrid').textContent = $('hdGrid').textContent = `${GW}×${GH}`;
+  floorKey = ''; rasterMarks(); return true;
 }
-
-/* ═══════════════════ CANVASES ═══════════════════ */
-const canvas=document.getElementById('art');
-const ctx=canvas.getContext('2d');
-const layer=document.createElement('canvas');      // full-size scratch for masking
-const lctx=layer.getContext('2d');
-const blob=document.createElement('canvas');       // field mask, grid resolution
-const bctx=blob.getContext('2d');
-
-const CELL=4;                                      // field cell size in px
-let field=null, fw=0, fh=0, blobImg=null;
-
-function resizeLayers(){
-  const {W,H}=state;
-  if(layer.width!==W||layer.height!==H){ layer.width=W; layer.height=H; }
-  fw=Math.ceil(W/CELL)+1; fh=Math.ceil(H/CELL)+1;
-  field=new Float32Array(fw*fh);
-  blob.width=fw; blob.height=fh;
-  blobImg=bctx.createImageData(fw,fh);
-  state.textDirty=true;
-}
-
-/* ═══════════════════ TYPE ═══════════════════
-   every character is its own body so the water can sink it */
-let glyphs=[], lineH=0;
-function layoutText(p){
-  const {W,H}=state;
-  const size=p.tsize*(W/1080);
-  lineH=size*1.42;
-  lctx.font=`400 ${size}px 'Space Grotesk', system-ui, sans-serif`;
-  lctx.textAlign='left'; lctx.textBaseline='alphabetic';
-  let txt=(p.text||'').replace(/\s+/g,' ').trim();
-  if(p.upper) txt=txt.toUpperCase();
-  const track=p.track*(W/1080);
-  const wordW=w=>{
-    let s=0; for(const ch of w) s+=lctx.measureText(ch).width+track;
-    return s;
-  };
-  const maxW=W*p.col;
-  const words=txt?txt.split(' '):[];
-  const lines=[]; let cur=[];
-  const spaceW=lctx.measureText(' ').width+track;
-  let curW=0;
-  for(const w of words){
-    const ww=wordW(w);
-    if(cur.length&&curW+spaceW+ww>maxW){ lines.push(cur); cur=[w]; curW=ww; }
-    else { curW+=(cur.length?spaceW:0)+ww; cur.push(w); }
+/* walls and lenses are strokes in normalised coordinates, rasterised into the grid */
+const mcv = document.createElement('canvas'), mctx = mcv.getContext('2d', { willReadFrequently: true });
+function rasterMarks() {
+  mcv.width = GW; mcv.height = GH; mctx.clearRect(0, 0, GW, GH); mctx.lineCap = mctx.lineJoin = 'round';
+  const m = Math.min(GW, GH);
+  for (const mk of marks) {
+    mctx.strokeStyle = mctx.fillStyle = mk.t === 'wall' ? '#ff0000' : '#00ff00'; mctx.lineWidth = Math.max(1, mk.w * m);
+    mctx.globalCompositeOperation = mk.t === 'wall' ? 'source-over' : 'lighter';
+    if (mk.pts.length === 1) { mctx.beginPath(); mctx.arc(mk.pts[0][0] * GW, mk.pts[0][1] * GH, Math.max(.6, mk.w * m / 2), 0, Math.PI * 2); mctx.fill(); }
+    else { mctx.beginPath(); mk.pts.forEach(([x, y], i) => i ? mctx.lineTo(x * GW, y * GH) : mctx.moveTo(x * GW, y * GH)); mctx.stroke(); }
   }
-  if(cur.length) lines.push(cur);
+  mctx.globalCompositeOperation = 'source-over';
+  const d = mctx.getImageData(0, 0, GW, GH).data;
+  for (let i = 0; i < GW * GH; i++) { WALL[i] = d[i * 4] > 120 ? 1 : 0; SPD[i] = 1 - .62 * (d[i * 4 + 1] / 255); if (WALL[i]) { H[i] = P[i] = 0; } }
+}
 
-  const total=lines.length*lineH;
-  const y0=H/2-total/2+lineH*0.72;
-  const next=[];
-  lines.forEach((words,li)=>{
-    let lw=0;
-    words.forEach((w,wi)=>{ lw+=wordW(w)+(wi?spaceW:0); });
-    let x=(W-lw)/2;
-    const baseY=y0+li*lineH;
-    words.forEach((w,wi)=>{
-      if(wi){ x+=spaceW; }
-      for(const ch of w){
-        const cw=lctx.measureText(ch).width;
-        next.push({ch,x,w:cw,homeY:baseY,y:baseY,vy:0,size,wet:0});
-        x+=cw+track;
-      }
-    });
-  });
-  /* keep the sag of characters that survive a re-layout */
-  if(glyphs.length===next.length){
-    for(let i=0;i<next.length;i++){
-      if(glyphs[i].ch===next[i].ch){ next[i].y=next[i].homeY+(glyphs[i].y-glyphs[i].homeY); next[i].vy=glyphs[i].vy; }
+/* ═════ physics: the 2-D wave equation, two buffers, leapfrog ═════ */
+function step() {
+  const W = GW, Hh = GH, k0 = state.speed * state.speed, damp = 1 - (1 - state.calmness) * .012 - .0004, absorb = state.edges === 'absorb';
+  for (let y = 0; y < Hh; y++) {
+    const ym = y > 0 ? -W : 0, yp = y < Hh - 1 ? W : 0;
+    for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (WALL[i]) { P[i] = 0; continue; }
+      const xm = x > 0 ? -1 : 0, xp = x < W - 1 ? 1 : 0, h = H[i];
+      const lap = H[i + xm] + H[i + xp] + H[i + ym] + H[i + yp] - 4 * h;
+      let v = (2 * h - P[i] + k0 * SPD[i] * SPD[i] * lap) * damp;
+      if (absorb && SPONGE[i]) v *= 1 - SPONGE[i] * .12;
+      P[i] = v;
     }
   }
-  glyphs=next;
+  const t = H; H = P; P = t; T += 1 / 60;
+  const w = 2 * Math.PI * state.freq, amp = state.srcAmp;
+  for (const s of srcs) {
+    const v = Math.sin(w * T + (s.ph || 0)) * amp;
+    if (s.k === 'line') { const x0 = s.x * GW, y0 = s.y * GH, x1 = s.x2 * GW, y1 = s.y2 * GH, n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))); for (let j = 0; j <= n; j++) setH(x0 + (x1 - x0) * j / n, y0 + (y1 - y0) * j / n, v); }
+    else for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) setH(s.x * GW + dx, s.y * GH + dy, v);
+  }
+}
+function setH(x, y, v) { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= GW || y >= GH) return; const i = y * GW + x; if (!WALL[i]) H[i] = v; }
+function drop(cx, cy, r = state.dropSize, a = state.dropAmp) {
+  const R = Math.ceil(r * 2);
+  for (let y = Math.max(0, Math.floor(cy - R)); y <= Math.min(GH - 1, cy + R); y++) for (let x = Math.max(0, Math.floor(cx - R)); x <= Math.min(GW - 1, cx + R); x++) {
+    const d2 = ((x - cx) ** 2 + (y - cy) ** 2) / (r * r), i = y * GW + x; if (WALL[i]) continue;
+    H[i] -= a * Math.exp(-d2 * 1.5);
+  }
 }
 
-/* ═══════════════════ WATER ═══════════════════ */
-const drops=[];
-const MAX_DROPS=230;
-function spawn(p,x,y){
-  if(drops.length>=MAX_DROPS) drops.shift();
-  const r=p.drop*(state.W/1080)*(0.55+Math.random()*0.8);
-  drops.push({
-    x:x+(Math.random()-0.5)*r*1.4, y:y+(Math.random()-0.5)*r*0.5,
-    vx:(Math.random()-0.5)*46, vy:6+Math.random()*22,
-    r, life:1.4+p.dwell*7, age:0, wob:(Math.random()-0.5)*2.6, ph:Math.random()*6.283,
-  });
-}
-function stepWater(p,dt){
-  const grav=p.grav*900;
-  const drag=1-(0.02+p.visc*0.12);
-  /* tilt leans the gravity vector; with tilt off these are simply 0 and 1 */
-  const gx=tilt.on?grav*tilt.gx:0;
-  const gy=tilt.on?grav*(0.55+0.45*Math.max(-1,Math.min(1,1-Math.abs(tilt.gy)))):grav;
-  for(let i=drops.length-1;i>=0;i--){
-    const d=drops[i];
-    d.age+=dt; d.life-=dt;
-    d.vx+=gx*dt;
-    d.vy+=gy*dt;
-    d.vx+=Math.sin(d.age*1.7+d.ph)*d.wob*26*dt;
-    d.vx*=drag; d.vy*=drag;
-    d.x+=d.vx*dt; d.y+=d.vy*dt;
-    if(d.life<=0||d.y>state.H+120){ drops.splice(i,1); continue; }
+/* ═════ the floor: pattern + words, drawn at render resolution ═════ */
+const fcv = document.createElement('canvas'), fctx = fcv.getContext('2d', { willReadFrequently: true });
+function floorFor(w, h) {
+  const key = [w, h, state.palette, state.pattern, state.textSize, text].join('|');
+  if (key === floorKey && floorData) return floorData;
+  const [, bg, pat, ink] = PALETTES[state.palette];
+  fcv.width = w; fcv.height = h; const g = fctx, u = Math.min(w, h) / 100;
+  g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = g.strokeStyle = pat;
+  const tile = Math.max(6, Math.round(u * 6));
+  switch (state.pattern) {
+    case 'tiles': g.lineWidth = Math.max(1, u * .5); for (let x = 0; x < w; x += tile) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, h); g.stroke(); } for (let y = 0; y < h; y += tile) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(w, y + .5); g.stroke(); } break;
+    case 'grid': g.lineWidth = Math.max(1, u * .18); for (let x = 0; x < w; x += tile * 2) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += tile * 2) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } break;
+    case 'checker': for (let y = 0; y < h; y += tile * 2) for (let x = 0; x < w; x += tile * 2) { g.fillRect(x, y, tile, tile); g.fillRect(x + tile, y + tile, tile, tile); } break;
+    case 'stripes': for (let x = -h; x < w; x += tile * 2) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + tile, 0); g.lineTo(x + tile + h, h); g.lineTo(x + h, h); g.fill(); } break;
+    case 'sand': { const r = mulberry32(7); for (let k = 0; k < w * h / 9; k++) g.fillRect(r() * w, r() * h, 1 + r() * u * .4, 1 + r() * u * .4); break; }
   }
-  /* light mutual repulsion so a held pour spreads into a mass
-     instead of stacking into a thread */
-  for(let i=0;i<drops.length;i++){
-    const a=drops[i];
-    for(let j=i+1;j<drops.length;j++){
-      const b=drops[j];
-      const dx=b.x-a.x, dy=b.y-a.y;
-      const min=(a.r+b.r)*0.62;
-      const d2=dx*dx+dy*dy;
-      if(d2>min*min||d2<0.01) continue;
-      const dist=Math.sqrt(d2);
-      const push=(min-dist)/min*96*dt;
-      const nx=dx/dist, ny=dy/dist;
-      a.vx-=nx*push; a.vy-=ny*push*0.4;
-      b.vx+=nx*push; b.vy+=ny*push*0.4;
+  const lines = String(text || '').toUpperCase().split('\n').filter(l => l.trim());
+  if (lines.length) {
+    g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let size = h * .26 * state.textSize / Math.max(1, lines.length * .85);
+    g.font = `700 ${size}px 'Space Grotesk', sans-serif`;
+    const widest = Math.max(...lines.map(l => g.measureText(l).width));
+    if (widest > w * .86) { size *= w * .86 / widest; g.font = `700 ${size}px 'Space Grotesk', sans-serif`; }
+    const lh = size * .95;
+    lines.forEach((l, k) => g.fillText(l, w / 2, h / 2 + (k - (lines.length - 1) / 2) * lh));
+  }
+  floorData = new Uint32Array(g.getImageData(0, 0, w, h).data.buffer.slice(0)); floorKey = key;
+  return floorData;
+}
+
+/* ═════ render: refract the floor through the surface, add caustics and highlights ═════ */
+function fields() {
+  const W = GW, Hh = GH;
+  for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, l = x > 0 ? H[i - 1] : H[i], r = x < W - 1 ? H[i + 1] : H[i], u = y > 0 ? H[i - W] : H[i], d = y < Hh - 1 ? H[i + W] : H[i];
+    GX[i] = (r - l) * .5; GY[i] = (d - u) * .5; LAP[i] = l + r + u + d - 4 * H[i];
+  }
+}
+function renderInto(o32, w, h) {
+  fields();
+  const fl = floorFor(w, h), [, , , , water, wallC] = PALETTES[state.palette];
+  const [wr, wg, wb] = hexToRgb(water), [lr, lg, lb] = hexToRgb(wallC), tint = state.tint;
+  const sx = GW / w, sy = GH / h, refr = state.refract * w / (GW * RS), caus = state.caustics * 6, shine = state.shine * 600;
+  const la = RAD(state.light), Lx = Math.cos(la), Ly = Math.sin(la), wallPx = (255 << 24 | lb << 16 | lg << 8 | lr) >>> 0;
+  for (let y = 0; y < h; y++) {
+    const fy = (y + .5) * sy - .5, y0 = clamp(Math.floor(fy), 0, GH - 1), y1 = Math.min(GH - 1, y0 + 1), ty = clamp(fy - y0, 0, 1);
+    for (let x = 0; x < w; x++) {
+      const fx = (x + .5) * sx - .5, x0 = clamp(Math.floor(fx), 0, GW - 1), x1 = Math.min(GW - 1, x0 + 1), tx = clamp(fx - x0, 0, 1);
+      const i00 = y0 * GW + x0, i10 = y0 * GW + x1, i01 = y1 * GW + x0, i11 = y1 * GW + x1;
+      const o = y * w + x;
+      if (WALL[clamp(Math.round(fy), 0, GH - 1) * GW + clamp(Math.round(fx), 0, GW - 1)]) { o32[o] = wallPx; continue; }
+      const a = (1 - tx) * (1 - ty), b = tx * (1 - ty), c = (1 - tx) * ty, d = tx * ty;
+      const gx = GX[i00] * a + GX[i10] * b + GX[i01] * c + GX[i11] * d, gy = GY[i00] * a + GY[i10] * b + GY[i01] * c + GY[i11] * d, lp = LAP[i00] * a + LAP[i10] * b + LAP[i01] * c + LAP[i11] * d;
+      const px = clamp(Math.round(x + gx * refr), 0, w - 1), py = clamp(Math.round(y + gy * refr), 0, h - 1);
+      const f = fl[py * w + px];
+      const k = clamp(1 + lp * caus, .35, 2.4), hl = clamp((gx * Lx + gy * Ly) * shine, -60, 255);
+      let r = (f & 255) * k, g = (f >> 8 & 255) * k, bl = (f >> 16 & 255) * k;
+      r = r * (1 - tint) + wr * tint + hl; g = g * (1 - tint) + wg * tint + hl; bl = bl * (1 - tint) + wb * tint + hl;
+      o32[o] = 255 << 24 | clamp(bl, 0, 255) << 16 | clamp(g, 0, 255) << 8 | clamp(r, 0, 255);
     }
   }
 }
-
-/* scalar field — classic metaball sum, evaluated only near each droplet */
-function buildField(p){
-  field.fill(0);
-  for(const d of drops){
-    const fade=Math.min(1,d.life*1.5)*Math.min(1,d.age*4+0.15);
-    const rr=d.r*d.r*fade;
-    const reach=d.r*2.1;
-    const x0=Math.max(0,((d.x-reach)/CELL)|0), x1=Math.min(fw-1,((d.x+reach)/CELL)|0);
-    const y0=Math.max(0,((d.y-reach)/CELL)|0), y1=Math.min(fh-1,((d.y+reach)/CELL)|0);
-    for(let gy=y0;gy<=y1;gy++){
-      const py=gy*CELL-d.y, row=gy*fw;
-      for(let gx=x0;gx<=x1;gx++){
-        const px=gx*CELL-d.x;
-        const d2=px*px+py*py;
-        if(d2<1) { field[row+gx]+=rr; continue; }
-        field[row+gx]+=rr/d2;
-      }
-    }
+function drawOverlay(g, W, Hh) {
+  const kx = W / GW, ky = Hh / GH, pulse = .5 + .5 * Math.sin(T * state.freq * Math.PI * 2);
+  g.save(); g.lineWidth = Math.max(1, kx * .5);
+  for (const s of srcs) {
+    g.strokeStyle = `rgba(255,255,255,${.35 + .4 * pulse})`;
+    if (s.k === 'line') { g.setLineDash([kx * 2, kx * 2]); g.beginPath(); g.moveTo(s.x * W, s.y * Hh); g.lineTo(s.x2 * W, s.y2 * Hh); g.stroke(); g.setLineDash([]); }
+    else { g.beginPath(); g.arc(s.x * W, s.y * Hh, kx * (2 + pulse * 2), 0, Math.PI * 2); g.stroke(); }
   }
-}
-function fieldAt(x,y){
-  const gx=Math.round(x/CELL), gy=Math.round(y/CELL);
-  if(gx<0||gy<0||gx>=fw||gy>=fh) return 0;
-  return field[gy*fw+gx];
-}
-function threshold(p){ return 0.45+p.tension*1.7; }
-
-/* field → hard-edged alpha mask, upscaled with bilinear smoothing */
-function paintBlobMask(p){
-  const T=threshold(p);
-  const d=blobImg.data;
-  for(let i=0,q=0;i<field.length;i++,q+=4){
-    const on=field[i]>=T;
-    d[q]=255; d[q+1]=255; d[q+2]=255; d[q+3]=on?255:0;
+  if (draft) {
+    g.strokeStyle = 'rgba(255,255,255,.8)'; g.setLineDash([4, 4]);
+    if (draft.kind === 'src') { g.beginPath(); g.moveTo(draft.x * W, draft.y * Hh); g.lineTo(draft.x2 * W, draft.y2 * Hh); g.stroke(); }
+    g.setLineDash([]);
   }
-  bctx.putImageData(blobImg,0,0);
-}
-
-/* marching squares — isolines straight off the field, like the reference */
-function strokeIsolines(g,p,levels,color,width){
-  const T=threshold(p);
-  g.strokeStyle=color; g.lineWidth=width; g.lineJoin='round'; g.lineCap='round';
-  for(let li=0;li<levels;li++){
-    const t=T*(1+li*0.55);
-    g.globalAlpha=1-li*(0.62/Math.max(1,levels));
-    g.beginPath();
-    for(let gy=0;gy<fh-1;gy++){
-      for(let gx=0;gx<fw-1;gx++){
-        const a=field[gy*fw+gx], b=field[gy*fw+gx+1];
-        const c=field[(gy+1)*fw+gx+1], e=field[(gy+1)*fw+gx];
-        let code=0;
-        if(a>=t) code|=8; if(b>=t) code|=4; if(c>=t) code|=2; if(e>=t) code|=1;
-        if(code===0||code===15) continue;
-        const x=gx*CELL, y=gy*CELL;
-        const ip=(v1,v2)=>{ const dv=v2-v1; return dv===0?0.5:Math.max(0,Math.min(1,(t-v1)/dv)); };
-        const top   =()=>[x+CELL*ip(a,b), y];
-        const right =()=>[x+CELL,         y+CELL*ip(b,c)];
-        const bottom=()=>[x+CELL*ip(e,c), y+CELL];
-        const left  =()=>[x,              y+CELL*ip(a,e)];
-        const seg=(p1,p2)=>{ g.moveTo(p1[0],p1[1]); g.lineTo(p2[0],p2[1]); };
-        switch(code){
-          case 1: case 14: seg(left(),bottom()); break;
-          case 2: case 13: seg(bottom(),right()); break;
-          case 3: case 12: seg(left(),right()); break;
-          case 4: case 11: seg(top(),right()); break;
-          case 5: seg(left(),top()); seg(bottom(),right()); break;
-          case 6: case 9: seg(top(),bottom()); break;
-          case 7: case 8: seg(left(),top()); break;
-          case 10: seg(left(),bottom()); seg(top(),right()); break;
-        }
-      }
-    }
-    g.stroke();
-  }
-  g.globalAlpha=1;
-}
-
-/* ═══════════════════ GIVE WAY ═══════════════════ */
-function sinkGlyphs(p,dt){
-  const T=threshold(p);
-  const sagA=p.sag*1900*(state.W/1080);
-  const rec=0.6+p.recover*8;
-  let wet=0;
-  for(const gl of glyphs){
-    const cx=gl.x+gl.w/2, cy=gl.y-gl.size*0.32;
-    const f=fieldAt(cx,cy);
-    const submerged=f>=T*0.72;
-    if(submerged){ wet++; gl.wet=Math.min(1,gl.wet+dt*4); }
-    else gl.wet=Math.max(0,gl.wet-dt*2.6);
-    if(submerged&&p.sag>0){
-      gl.vy+=sagA*dt*Math.min(1.6,f/T);
-    }else{
-      /* spring home once the water lets go */
-      const dy=gl.homeY-gl.y;
-      gl.vy+=dy*rec*dt*6;
-      gl.vy*=0.86;
-    }
-    gl.vy*=submerged?0.985:0.82;
-    const vCap=940*(state.W/1080);
-    if(gl.vy>vCap) gl.vy=vCap; else if(gl.vy<-vCap) gl.vy=-vCap;
-    gl.y+=gl.vy*dt;
-    const maxDrop=state.H*(0.06+p.sag*0.22);
-    if(gl.y-gl.homeY>maxDrop){ gl.y=gl.homeY+maxDrop; gl.vy=0; }
-    if(!submerged&&Math.abs(gl.y-gl.homeY)<0.4&&Math.abs(gl.vy)<6){ gl.y=gl.homeY; gl.vy=0; }
-  }
-  state.sunk=wet;
-}
-
-/* ═══════════════════ RENDER ═══════════════════ */
-function fitCanvas(){
-  const stage=document.querySelector('.stage');
-  const scale=Math.min((stage.clientWidth-70)/state.W,(stage.clientHeight-92)/state.H,1);
-  canvas.style.width=(state.W*scale)+'px';
-  canvas.style.height=(state.H*scale)+'px';
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const bw=Math.round(state.W*scale*dpr), bh=Math.round(state.H*scale*dpr);
-  if(canvas.width!==bw||canvas.height!==bh){ canvas.width=bw; canvas.height=bh; }
-}
-function drawGlyphs(g,color,alpha,useHome){
-  g.fillStyle=color; g.globalAlpha=alpha;
-  g.textAlign='left'; g.textBaseline='alphabetic';
-  for(const gl of glyphs){
-    /* a ghost is only worth drawing once its letter has moved off it */
-    if(useHome&&Math.abs(gl.y-gl.homeY)<1.5) continue;
-    g.font=`400 ${gl.size}px 'Space Grotesk', system-ui, sans-serif`;
-    g.fillText(gl.ch,gl.x,useHome?gl.homeY:gl.y);
-  }
-  g.globalAlpha=1;
-}
-function drawBlob(g,W,H,color,alpha,blur){
-  lctx.clearRect(0,0,W,H);
-  lctx.imageSmoothingEnabled=true;
-  lctx.imageSmoothingQuality='high';
-  lctx.drawImage(blob,0,0,W,H);
-  lctx.globalCompositeOperation='source-in';
-  lctx.fillStyle=color; lctx.fillRect(0,0,W,H);
-  lctx.globalCompositeOperation='source-over';
-  g.save();
-  g.globalAlpha=alpha;
-  if(blur) g.filter=`blur(${blur}px)`;
-  g.drawImage(layer,0,0,W,H);
   g.restore();
 }
-function drawGlyphsInBlob(g,W,H,color,alpha){
-  lctx.clearRect(0,0,W,H);
-  lctx.globalCompositeOperation='source-over';
-  drawGlyphs(lctx,color,1,false);
-  lctx.globalCompositeOperation='destination-in';
-  lctx.imageSmoothingEnabled=true;
-  lctx.drawImage(blob,0,0,W,H);
-  lctx.globalCompositeOperation='source-over';
-  g.globalAlpha=alpha;
-  g.drawImage(layer,0,0,W,H);
-  g.globalAlpha=1;
+function render() {
+  renderInto(out32, RW, RH); rctx.putImageData(out, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(rcv, 0, 0, cv.width, cv.height);
+  drawOverlay(ctx, cv.width, cv.height);
+}
+function renderTo(scale) {
+  const w = Math.round(cv.width * scale / RS) * RS, h = Math.round(w * GH / GW), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), im = g.createImageData(w, h); renderInto(new Uint32Array(im.data.buffer), w, h); g.putImageData(im, 0, 0);
+  floorKey = ''; return c;
 }
 
-function compose(g,W,H,p){
-  const pal=PALETTES[p.palette];
-  const k=W/1080;
-  g.fillStyle=pal.bg; g.fillRect(0,0,W,H);
-
-  if(p.ghost&&p.style!=='flood') drawGlyphs(g,pal.ink,0.14,true);
-  drawGlyphs(g,pal.ink,1,false);
-
-  if(p.style==='flood'){
-    drawBlob(g,W,H,pal.water,1,0);
-    drawGlyphsInBlob(g,W,H,pal.inner,1);
-  }else if(p.style==='bleed'){
-    drawBlob(g,W,H,pal.water,0.5,10*k);
-    drawGlyphsInBlob(g,W,H,pal.inner,0.85);
-  }else if(p.style==='contour'){
-    strokeIsolines(g,p,p.lines,pal.line,1.6*k);
-  }else if(p.style==='xray'){
-    strokeIsolines(g,p,p.lines,pal.line,1.4*k);
-    drawGlyphsInBlob(g,W,H,pal.water,1);
-  }
-  /* 'sink' draws no water at all — only the copy gives way */
-
-  if(p.ring&&(state.holding||p.auto)){
-    for(const src of pourSources()){
-      g.strokeStyle=pal.line; g.globalAlpha=0.5; g.lineWidth=1.4*k;
-      g.beginPath(); g.arc(src.x,src.y,p.drop*k*1.15,0,TAU); g.stroke();
-      g.globalAlpha=1;
-      g.fillStyle=pal.line;
-      g.beginPath(); g.arc(src.x,src.y,3.4*k,0,TAU); g.fill();
-    }
-  }
-}
-
-/* ═══════════════════ LOOP ═══════════════════ */
-let lastT=performance.now(), emit=0;
-function frame(now){
-  const p=params();
-  fitCanvas();
-  const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
-
-  if(state.textDirty){ layoutText(p); state.textDirty=false; }
-
-  /* auto hold wanders the pointer around the copy block when idle */
-  if(!state.holding&&p.auto){
-    state.autoT-=dt;
-    if(state.autoT<=0){
-      state.autoT=1.6+Math.random()*2.2;
-      state.autoTarget={x:state.W*(0.28+Math.random()*0.44),y:state.H*(0.3+Math.random()*0.3)};
-    }
-    state.pointer.x+=(state.autoTarget.x-state.pointer.x)*Math.min(1,dt*1.6);
-    state.pointer.y+=(state.autoTarget.y-state.pointer.y)*Math.min(1,dt*1.6);
-  }
-
-  if(state.holding||(p.auto&&!state.holding)){
-    emit+=(14+p.flow*46)*dt;
-    const n=emit|0; emit-=n;
-    /* the flow rate is shared between fingers rather than multiplied,
-       so pooling in two places costs the same as pooling in one */
-    const src=pourSources();
-    const per=Math.ceil(n/src.length);
-    for(const s of src) for(let i=0;i<per;i++) spawn(p,s.x,s.y);
-  }
-
-  stepWater(p,dt);
-  buildField(p);
-  paintBlobMask(p);
-  sinkGlyphs(p,dt);
-
-  const sx=canvas.width/state.W, sy=canvas.height/state.H;
-  ctx.setTransform(sx,0,0,sy,0,0);
-  ctx.filter='none';
-  compose(ctx,state.W,state.H,p);
-  ctx.setTransform(1,0,0,1,0,0);
-
-  document.getElementById('statDrops').textContent=drops.length;
-  document.getElementById('statSunk').textContent=state.sunk;
-  requestAnimationFrame(frame);
-}
-
-/* ═══════════════════ POINTER ═══════════════════ */
-function pt(ev){
-  const r=canvas.getBoundingClientRect();
-  return { x:(ev.clientX-r.left)/r.width*state.W, y:(ev.clientY-r.top)/r.height*state.H };
-}
-/* every held finger is a pour point; falling back to the drifting
-   auto-pointer when nothing is held */
-function pourSources(){
-  return state.pointers.size ? [...state.pointers.values()] : [state.pointer];
-}
-canvas.addEventListener('pointerdown',ev=>{
-  const q=pt(ev);
-  state.pointers.set(ev.pointerId,q);
-  state.holding=true; state.pointer=q;
-  canvas.setPointerCapture(ev.pointerId);
+/* ═════ interaction ═════ */
+let tool = 'drop', draft = null, last = null;
+const toN = p => [clamp(p.x / cv.width, 0, 1), clamp(p.y / cv.height, 0, 1)];
+const palette = createPalette($('palette'), [
+  ['drop', '◉', 'Drop', 'tap for a drop, drag for a wake (1)'], ['source', '≋', 'Source', 'tap: point source · drag: line of waves (2)'],
+  ['wall', '▇', 'Wall', 'paint walls (3)'], ['lens', '◐', 'Lens', 'paint shallows — waves slow and bend (4)'], ['erase', '⌫', 'Erase', 'remove walls, lenses and sources (5)'],
+], k => { finishDraft(); tool = k; stage.dataset.tool = k; $('cornerTool').textContent = k.toUpperCase(); });
+const undoStack = [];
+const pushUndo = () => { undoStack.push(JSON.stringify({ marks, srcs })); if (undoStack.length > 60) undoStack.shift(); };
+onCanvasPointer(cv, {
+  down(p) {
+    const [x, y] = toN(p);
+    if (p.e.button === 2 || tool === 'erase') { pushUndo(); eraseAt(x, y); last = [x, y]; draft = { kind: 'erase' }; return; }
+    last = [x, y];
+    if (tool === 'drop') { drop(x * GW, y * GH); draft = { kind: 'wake' }; return; }
+    if (tool === 'source') { draft = { kind: 'src', x, y, x2: x, y2: y }; return; }
+    pushUndo(); const mk = { t: tool, pts: [[+x.toFixed(4), +y.toFixed(4)]], w: +(state.brush / Math.min(GW, GH)).toFixed(4) }; marks.push(mk); draft = { kind: 'mark', mk }; rasterMarks();
+  },
+  move(p) {
+    if (!draft) return;
+    const [x, y] = toN(p);
+    if (draft.kind === 'erase') { eraseAt(x, y); return; }
+    if (draft.kind === 'wake') { const d = Math.hypot((x - last[0]) * GW, (y - last[1]) * GH); if (d > 1.2) { drop(x * GW, y * GH, state.dropSize * .7, state.dropAmp * .35); last = [x, y]; } return; }
+    if (draft.kind === 'src') { draft.x2 = x; draft.y2 = y; return; }
+    if (draft.kind === 'mark') { const lp = draft.mk.pts.at(-1); if (Math.hypot((x - lp[0]) * GW, (y - lp[1]) * GH) > 1) { draft.mk.pts.push([+x.toFixed(4), +y.toFixed(4)]); rasterMarks(); } }
+  },
+  up() { finishDraft(); },
 });
-canvas.addEventListener('pointermove',ev=>{
-  if(!state.pointers.has(ev.pointerId)) return;
-  const q=pt(ev);
-  state.pointers.set(ev.pointerId,q);
-  state.pointer=q;
+function finishDraft() {
+  if (!draft) return;
+  if (draft.kind === 'src') {
+    pushUndo(); const d = draft, long = Math.hypot((d.x2 - d.x) * GW, (d.y2 - d.y) * GH) > 4;
+    srcs.push(long ? { k: 'line', x: +d.x.toFixed(4), y: +d.y.toFixed(4), x2: +d.x2.toFixed(4), y2: +d.y2.toFixed(4), ph: 0 } : { k: 'pt', x: +d.x.toFixed(4), y: +d.y.toFixed(4), ph: +(srcs.length * .9).toFixed(2) });
+    shell.status(long ? 'line source placed_' : 'point source placed_');
+  }
+  if (draft.kind === 'mark' || draft.kind === 'src' || draft.kind === 'erase') changed();
+  draft = null;
+}
+function eraseAt(x, y) {
+  const r = (state.brush * 1.6) / Math.min(GW, GH); let hit = false;
+  const near = (a, b) => Math.hypot((a - x) * GW / Math.min(GW, GH), (b - y) * GH / Math.min(GW, GH)) < r;
+  const before = marks.length + srcs.length;
+  marks = marks.filter(m => !m.pts.some(([a, b]) => near(a, b)));
+  srcs = srcs.filter(s => !(near(s.x, s.y) || (s.k === 'line' && (near(s.x2, s.y2) || near((s.x + s.x2) / 2, (s.y + s.y2) / 2)))));
+  hit = marks.length + srcs.length !== before; if (hit) rasterMarks();
+}
+let saveT = 0;
+function changed() { $('cornerSrc').textContent = 'sources ' + srcs.length; clearTimeout(saveT); saveT = setTimeout(() => studio.save(), 300); }
+function calm() { H.fill(0); P.fill(0); shell.status('water calmed_'); }
+$('undo').onclick = () => { const s = undoStack.pop(); if (!s) { shell.status('nothing to undo_'); return; } const o = JSON.parse(s); marks = o.marks; srcs = o.srcs; rasterMarks(); changed(); };
+$('calm').onclick = $('calmBtn').onclick = calm;
+$('clearMarks').onclick = () => { pushUndo(); marks = []; srcs = []; rasterMarks(); changed(); shell.status('walls and sources cleared_'); };
+
+/* ═════ studio ═════ */
+const shell = createShell({
+  id: 'surface-tension', stage, canvas: cv, statusEl: $('statLine'), fpsEl: $('statFps'), exportsEl: $('exports'),
+  exports: ['png2', 'png4', 'gif', 'mp4'], idle: 'tank filled_', onResize: () => { layout(); render(); }, png: renderTo,
+  keys: {
+    ' ': () => setPlaying(!playing), 1: () => palette.set('drop'), 2: () => palette.set('source'), 3: () => palette.set('wall'), 4: () => palette.set('lens'), 5: () => palette.set('erase'),
+    k: () => calm(), z: () => $('undo').click(), x: () => $('clearMarks').click(), r: () => { state.rain = state.rain ? 0 : 6; controls.refresh(); studio.save(); },
+    m: e => studio.mutate(e.shiftKey ? .85 : .3), M: () => studio.mutate(.85), b: () => studio.breed(), v: () => studio.toggleEvolve(),
+    ',': () => studio.back(), '.': () => studio.forward(), e: () => shell.actions.png2(),
+  },
 });
-['pointerup','pointercancel'].forEach(t=>canvas.addEventListener(t,ev=>{
-  state.pointers.delete(ev.pointerId);
-  state.holding=state.pointers.size>0;
-}));
+const controls = createControls(state, spec, (k, phase) => { if (k === 'res') layout(); if (phase === 'commit') studio.save(); });
+controls.mount($('g-brush'), ['brush']);
+controls.mount($('g-water'), ['speed', 'calmness', 'rain', 'dropSize', 'dropAmp', 'freq', 'srcAmp', 'edges']);
+controls.mount($('g-light'), ['refract', 'caustics', 'shine', 'light', 'tint']);
+controls.mount($('g-floor'), ['palette', 'pattern', 'textSize', 'res']);
 
-/* ═══════════════════ EXPORT / RECORD ═══════════════════ */
-function exportPNG(){
-  const p=params();
-  const off=document.createElement('canvas');
-  off.width=state.W; off.height=state.H;
-  compose(off.getContext('2d'),state.W,state.H,p);
-  off.toBlob(b=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(b);
-    a.download='digidelic-surface-'+Date.now().toString(36)+'.png';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  },'image/png');
-}
-let recorder=null;
-function recordClip(){
-  const btn=document.getElementById('btnRecord');
-  if(recorder) return;
-  const stream=canvas.captureStream(30);
-  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
-  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8_000_000});
-  const chunks=[];
-  recorder.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
-  recorder.onstop=()=>{
-    const blob2=new Blob(chunks,{type:'video/webm'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob2);
-    a.download='digidelic-surface-'+Date.now().toString(36)+'.webm';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    recorder=null;
-    btn.classList.remove('is-rec'); btn.disabled=false; btn.textContent='⏺ Rec 6s';
-  };
-  btn.classList.add('is-rec'); btn.disabled=true; btn.textContent='● recording';
-  recorder.start();
-  setTimeout(()=>{ if(recorder&&recorder.state!=='inactive') recorder.stop(); },6000);
-}
-function resetSheet(){
-  drops.length=0;
-  for(const gl of glyphs){ gl.y=gl.homeY; gl.vy=0; gl.wet=0; }
-  state.sunk=0;
-}
-
-/* ═══════════════════ MP4 ═══════════════════
-   WebCodecs encodes H.264; this muxes it. Non-fragmented ftyp/mdat/moov
-   with every sample in one chunk, which keeps stsc and stco trivial and
-   is perfectly legal. Written in-file so the tool stays dependency-free.
-   MP4 plays inline where WebM does not — iOS, Twitter, Discord. */
-function mp4Box(type,...payload){
-  let len=8;
-  for(const p of payload) len+=p.length;
-  const out=new Uint8Array(len);
-  out[0]=(len>>>24)&255; out[1]=(len>>>16)&255; out[2]=(len>>>8)&255; out[3]=len&255;
-  for(let i=0;i<4;i++) out[4+i]=type.charCodeAt(i);
-  let o=8;
-  for(const p of payload){ out.set(p,o); o+=p.length; }
-  return out;
-}
-function buildMP4(samples,opt){
-  const {width,height,fps,avcC}=opt;
-  const b=(...v)=>Uint8Array.from(v);
-  const u16=v=>b((v>>8)&255,v&255);
-  const u32=v=>b((v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255);
-  const s4=s=>Uint8Array.from([...s].map(c=>c.charCodeAt(0)));
-  const zeros=n=>new Uint8Array(n);
-  const cat=a=>{ let n=0; for(const x of a) n+=x.length;
-    const o=new Uint8Array(n); let p=0; for(const x of a){ o.set(x,p); p+=x.length; } return o; };
-  const TS=90000, dur=Math.round(TS/fps), duration=dur*samples.length;
-  const mdat=mp4Box('mdat',cat(samples.map(s=>s.data)));
-  const ftyp=mp4Box('ftyp',s4('isom'),u32(512),s4('isom'),s4('iso2'),s4('avc1'),s4('mp41'));
-  const chunkOffset=ftyp.length+8;
-  const matrix=cat([u32(0x00010000),u32(0),u32(0),u32(0),u32(0x00010000),u32(0),u32(0),u32(0),u32(0x40000000)]);
-  const mvhd=mp4Box('mvhd',b(0,0,0,0),u32(0),u32(0),u32(TS),u32(duration),
-    u32(0x00010000),u16(0x0100),zeros(10),matrix,zeros(24),u32(2));
-  const tkhd=mp4Box('tkhd',b(0,0,0,3),u32(0),u32(0),u32(1),u32(0),u32(duration),
-    zeros(8),u16(0),u16(0),u16(0),u16(0),matrix,u32(width<<16),u32(height<<16));
-  const mdhd=mp4Box('mdhd',b(0,0,0,0),u32(0),u32(0),u32(TS),u32(duration),u16(0x55C4),u16(0));
-  const hdlr=mp4Box('hdlr',b(0,0,0,0),u32(0),s4('vide'),zeros(12),s4('VideoHandler\0'));
-  const vmhd=mp4Box('vmhd',b(0,0,0,1),u16(0),u16(0),u16(0),u16(0));
-  const dinf=mp4Box('dinf',mp4Box('dref',b(0,0,0,0),u32(1),mp4Box('url ',b(0,0,0,1))));
-  const avc1=mp4Box('avc1',zeros(6),u16(1),u16(0),u16(0),zeros(12),
-    u16(width),u16(height),u32(0x00480000),u32(0x00480000),u32(0),
-    u16(1),new Uint8Array(32),u16(0x0018),u16(0xFFFF),mp4Box('avcC',avcC));
-  const stsd=mp4Box('stsd',b(0,0,0,0),u32(1),avc1);
-  const stts=mp4Box('stts',b(0,0,0,0),u32(1),u32(samples.length),u32(dur));
-  const keys=[];
-  samples.forEach((s,i)=>{ if(s.key) keys.push(i+1); });
-  const stss=mp4Box('stss',b(0,0,0,0),u32(keys.length),cat(keys.map(u32)));
-  const stsc=mp4Box('stsc',b(0,0,0,0),u32(1),u32(1),u32(samples.length),u32(1));
-  const stsz=mp4Box('stsz',b(0,0,0,0),u32(0),u32(samples.length),cat(samples.map(s=>u32(s.data.length))));
-  const stco=mp4Box('stco',b(0,0,0,0),u32(1),u32(chunkOffset));
-  const stbl=mp4Box('stbl',stsd,stts,stss,stsc,stsz,stco);
-  const moov=mp4Box('moov',mvhd,mp4Box('trak',tkhd,
-    mp4Box('mdia',mdhd,hdlr,mp4Box('minf',vmhd,dinf,stbl))));
-  return cat([ftyp,mdat,moov]);
-}
-function recordMP4(){
-  const btn=document.getElementById('btnMp4');
-  if(btn.disabled) return;
-  if(typeof VideoEncoder==='undefined'){ flashStatus('no webcodecs in this browser_'); return; }
-  /* H.264 wants even dimensions */
-  const W=Math.max(2,Math.min(1280,canvas.width)&~1);
-  const H=Math.max(2,Math.round(W*canvas.height/canvas.width)&~1);
-  const off=document.createElement('canvas');
-  off.width=W; off.height=H;
-  const octx=off.getContext('2d');
-  const fps=30, total=fps*6;
-  const samples=[];
-  let avcC=null, broken=false, n=0;
-  const reset=()=>{ btn.disabled=false; btn.classList.remove('is-rec'); btn.textContent='▣ MP4 6s'; };
-  let enc;
-  try{
-    enc=new VideoEncoder({
-      output:(chunk,meta)=>{
-        if(!avcC&&meta&&meta.decoderConfig&&meta.decoderConfig.description)
-          avcC=new Uint8Array(meta.decoderConfig.description);
-        const d=new Uint8Array(chunk.byteLength);
-        chunk.copyTo(d);
-        samples.push({data:d,key:chunk.type==='key'});
-      },
-      error:()=>{ broken=true; },
-    });
-    /* 'avc' format gives length-prefixed samples plus the avcC blob,
-       which is exactly what the muxer above expects */
-    enc.configure({codec:'avc1.42001f',width:W,height:H,bitrate:8000000,framerate:fps,avc:{format:'avc'}});
-  }catch{ flashStatus('h264 encoding unavailable_'); return; }
-  btn.disabled=true; btn.classList.add('is-rec');
-  const grab=()=>{
-    if(broken){ reset(); flashStatus('encoder failed_'); return; }
-    octx.drawImage(canvas,0,0,W,H);
-    try{
-      const frame=new VideoFrame(off,{timestamp:Math.round(n*1000000/fps),duration:Math.round(1000000/fps)});
-      enc.encode(frame,{keyFrame:n%fps===0});
-      frame.close();
-    }catch{ broken=true; }
-    n++;
-    btn.textContent='● '+Math.max(0,Math.ceil((total-n)/fps));
-    if(n<total){ setTimeout(grab,1000/fps); return; }
-    btn.textContent='◍ muxing';
-    enc.flush().then(()=>{
-      try{ enc.close(); }catch{}
-      if(broken||!avcC||!samples.length){ reset(); flashStatus('mp4 encode failed_'); return; }
-      const mp4=buildMP4(samples,{width:W,height:H,fps,avcC});
-      const blob=new Blob([mp4],{type:'video/mp4'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='digidelic-surface-'+Date.now().toString(36)+'.mp4';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      reset();
-    }).catch(()=>{ reset(); flashStatus('mp4 encode failed_'); });
-  };
-  grab();
-}
-
-/* ═══════════════════ GIF ═══════════════════
-   GIF89a written in-file so the tool keeps its no-dependency promise:
-   a fixed 6·6·6 colour cube plus a 40-step grey ramp, ordered-dithered,
-   LZW packed. Frames are grabbed off the live canvas on a timer so the
-   UI keeps breathing, then packed in one go at the end. */
-function gifEncoder(W,H,delayCs){
-  const B=[];
-  const u8=v=>B.push(v&255), u16=v=>{B.push(v&255);B.push((v>>8)&255);},
-        st=s=>{for(let i=0;i<s.length;i++)B.push(s.charCodeAt(i));};
-  const pal=[], L=[0,51,102,153,204,255];
-  for(let r=0;r<6;r++)for(let g=0;g<6;g++)for(let b=0;b<6;b++)pal.push([L[r],L[g],L[b]]);
-  for(let i=0;i<40;i++){const v=Math.round(i*255/39);pal.push([v,v,v]);}
-  st('GIF89a');u16(W);u16(H);u8(0xF7);u8(0);u8(0);
-  for(const c of pal){u8(c[0]);u8(c[1]);u8(c[2]);}
-  u8(0x21);u8(0xFF);u8(11);st('NETSCAPE2.0');u8(3);u8(1);u16(0);u8(0);
-  const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-  return {
-    add(rgba){
-      const idx=new Uint8Array(W*H);
-      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-        const p=(y*W+x)*4, d=(BAY[y&3][x&3]/16-0.5)*51;
-        const r=Math.max(0,Math.min(255,rgba[p]+d));
-        const g=Math.max(0,Math.min(255,rgba[p+1]+d));
-        const b=Math.max(0,Math.min(255,rgba[p+2]+d));
-        let best=Math.round(r/51)*36+Math.round(g/51)*6+Math.round(b/51);
-        if(Math.max(r,g,b)-Math.min(r,g,b)<26){           // neutrals read better off the grey ramp
-          const lum=(r+g+b)/3, gi=216+Math.round(lum/255*39), c=pal[best];
-          if(Math.abs(pal[gi][0]-lum)<Math.abs((c[0]+c[1]+c[2])/3-lum)) best=gi;
-        }
-        idx[y*W+x]=best;
-      }
-      u8(0x21);u8(0xF9);u8(4);u8(4);u16(delayCs);u8(0);u8(0);
-      u8(0x2C);u16(0);u16(0);u16(W);u16(H);u8(0);u8(8);
-      const out=[];
-      let cur=0,bits=0,size=9,next=258,dict=new Map();
-      const emit=c=>{cur|=c<<bits;bits+=size;while(bits>=8){out.push(cur&255);cur>>=8;bits-=8;}};
-      emit(256);
-      let pre=idx[0];
-      for(let i=1;i<idx.length;i++){
-        const k=idx[i], key=pre*4096+k, f=dict.get(key);
-        if(f!==undefined){pre=f;continue;}
-        emit(pre);
-        if(next<4096){ dict.set(key,next++); if(next>(1<<size)&&size<12) size++; }
-        else{ emit(256); dict=new Map(); next=258; size=9; }
-        pre=k;
-      }
-      emit(pre); emit(257);
-      if(bits>0) out.push(cur&255);
-      for(let i=0;i<out.length;i+=255){
-        const n=Math.min(255,out.length-i);
-        u8(n);
-        for(let j=0;j<n;j++) u8(out[i+j]);
-      }
-      u8(0);
+const Wl = (pts, w = .02) => ({ t: 'wall', pts, w }), Ln = (pts, w) => ({ t: 'lens', pts, w });
+const vline = (x, y0, y1) => [[x, y0], [x, y1]];
+const PRESETS = [
+  { name: 'Pool', note: 'tiles, words and light rain', params: { palette: 'pool', pattern: 'tiles', rain: 2.5, edges: 'reflect', refract: 22, caustics: 1.1, tint: .2 }, content: { text: 'SURFACE\nTENSION', marks: [], srcs: [] } },
+  { name: 'Double slit', note: 'plane waves through two slits interfere', params: { palette: 'cobalt', pattern: 'grid', rain: 0, edges: 'absorb', freq: 1.6, srcAmp: 1.2, refract: 18, caustics: 1.6, speed: .55, calmness: .9 },
+    content: { text: '', marks: [Wl(vline(.38, 0, .38), .022), Wl(vline(.38, .45, .55), .022), Wl(vline(.38, .62, 1), .022)], srcs: [{ k: 'line', x: .06, y: .05, x2: .06, y2: .95, ph: 0 }] } },
+  { name: 'Lens', note: 'a shallow disc focuses straight waves', params: { palette: 'night', pattern: 'grid', rain: 0, edges: 'absorb', freq: 1.4, srcAmp: .9, caustics: 2, refract: 20, calmness: .85 },
+    content: { text: 'FOCUS', marks: [Ln([[.45, .5]], .5)], srcs: [{ k: 'line', x: .05, y: .05, x2: .05, y2: .95, ph: 0 }] } },
+  { name: 'Rain', note: 'drops on sand', params: { palette: 'lagoon', pattern: 'sand', rain: 16, dropSize: 2.5, dropAmp: 1.6, edges: 'reflect', calmness: .4, refract: 26 }, content: { text: 'RAIN', marks: [], srcs: [] } },
+  { name: 'Harbour', note: 'swell from the sea into a walled harbour', params: { palette: 'lagoon', pattern: 'tiles', rain: 0, edges: 'absorb', freq: .9, srcAmp: 1.1, calmness: .8, refract: 24 },
+    content: { text: 'HARBOUR', marks: [Wl([[0, .42], [.4, .42]], .03), Wl([[.56, .42], [1, .42]], .03), Wl([[.18, .42], [.18, 1]], .02), Wl([[.82, .42], [.82, 1]], .02)], srcs: [{ k: 'line', x: .02, y: .06, x2: .98, y2: .06, ph: 0 }] } },
+  { name: 'Interference', note: 'two point sources in step', params: { palette: 'acid', pattern: 'checker', rain: 0, edges: 'absorb', freq: 1.8, srcAmp: 1.1, caustics: 1.8, refract: 30, calmness: .9 },
+    content: { text: '', marks: [], srcs: [{ k: 'pt', x: .4, y: .5, ph: 0 }, { k: 'pt', x: .6, y: .5, ph: 0 }] } },
+  { name: 'Still water', note: 'slow, heavy drops on ink', params: { palette: 'ink', pattern: 'plain', rain: .6, dropSize: 8, dropAmp: 3, speed: .32, calmness: .85, refract: 40, caustics: .6, shine: .5, tint: 0 }, content: { text: 'STILL\nWATER', marks: [], srcs: [] } },
+  { name: 'Lava lamp', note: 'molten glow, a wobbling source', params: { palette: 'lava', pattern: 'stripes', rain: 1.5, dropSize: 6, edges: 'reflect', freq: .5, srcAmp: 1.4, refract: 34, caustics: 2.2, tint: .3 }, content: { text: 'HEAT', marks: [], srcs: [{ k: 'pt', x: .5, y: .78, ph: 0 }] } },
+];
+const studio = createStudio({
+  id: 'surface-tension', spec, state, presets: PRESETS.map(p => ({ name: p.name, note: p.note, params: p.params, content: p.content })), defaults: DEFAULTS, canvas: cv, status: shell.status, tween: true, tweenMs: 600,
+  groups: [['water', 'Water'], ['light', 'Light'], ['floor', 'Floor']], contentLabel: 'Walls & sources',
+  content: {
+    get: () => ({ text, marks, srcs }),
+    set: c => { text = typeof c.text === 'string' ? c.text : text; marks = JSON.parse(JSON.stringify(c.marks || [])); srcs = JSON.parse(JSON.stringify(c.srcs || [])); if (document.activeElement !== $('text')) $('text').value = text; rasterMarks(); changed(); },
+    mutate: (c, amount, r) => {
+      const srcs2 = (c.srcs || []).map(s => ({ ...s }));
+      for (const s of srcs2) if (r() < .5) { s.x = +clamp(s.x + (r() - .5) * .2 * amount, .02, .98).toFixed(4); s.y = +clamp(s.y + (r() - .5) * .2 * amount, .02, .98).toFixed(4); }
+      if (r() < .25 * amount) srcs2.push({ k: 'pt', x: +(.2 + r() * .6).toFixed(4), y: +(.2 + r() * .6).toFixed(4), ph: +(r() * 6).toFixed(2) });
+      if (srcs2.length > 1 && r() < .2 * amount) srcs2.splice(Math.floor(r() * srcs2.length), 1);
+      const marks2 = (c.marks || []).map(m => ({ ...m, pts: m.pts.map(p => [+(p[0] + (r() - .5) * .05 * amount).toFixed(4), +(p[1] + (r() - .5) * .05 * amount).toFixed(4)]) }));
+      return { ...c, srcs: srcs2, marks: marks2 };
     },
-    finish(){ u8(0x3B); return new Uint8Array(B); },
-  };
-}
-function recordGIF(){
-  const btn=document.getElementById('btnGif');
-  if(btn.disabled) return;
-  const GW=Math.min(480,canvas.width);
-  const GH=Math.max(1,Math.round(GW*canvas.height/canvas.width));
-  const off=document.createElement('canvas');
-  off.width=GW; off.height=GH;
-  const octx=off.getContext('2d',{willReadFrequently:true});
-  const enc=gifEncoder(GW,GH,8);
-  const total=36;
-  let n=0;
-  btn.disabled=true; btn.classList.add('is-rec');
-  const grab=()=>{
-    octx.drawImage(canvas,0,0,GW,GH);
-    enc.add(octx.getImageData(0,0,GW,GH).data);
-    n++;
-    btn.textContent='● '+(total-n);
-    if(n<total){ setTimeout(grab,80); return; }
-    btn.textContent='◍ packing';
-    setTimeout(()=>{
-      const blob=new Blob([enc.finish()],{type:'image/gif'});
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='digidelic-surface-'+Date.now().toString(36)+'.gif';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-      btn.disabled=false; btn.classList.remove('is-rec'); btn.textContent='◉ GIF 3s';
-    },30);
-  };
-  grab();
-}
-
-/* ═══════════════════ WIRING ═══════════════════ */
-function syncSlider(el){
-  const min=parseFloat(el.min), max=parseFloat(el.max), v=parseFloat(el.value);
-  el.style.setProperty('--p',((v-min)/(max-min)*100)+'%');
-  const out=document.querySelector('.val[data-val="'+el.id+'"]');
-  if(!out) return;
-  if(el.id==='tsize'||el.id==='drop') out.textContent=v+'px';
-  else if(el.id==='track') out.textContent='+'+v;
-  else if(el.id==='lines') out.textContent=v;
-  else out.textContent=v+'%';
-}
-sliders.forEach(id=>{
-  const el=document.getElementById(id);
-  el.addEventListener('input',()=>{
-    syncSlider(el);
-    if(id==='tsize'||id==='track'||id==='col') state.textDirty=true;
-  });
-  el.addEventListener('change',pushHistory);
-  syncSlider(el);
+    breed: (a, b, r) => ({ text: a.text, marks: r() < .5 ? a.marks : b.marks, srcs: r() < .5 ? a.srcs : b.srcs }),
+  },
+  apply: phase => { if (phase !== 'tween') { layout(); floorKey = ''; } controls.refresh(); },
+  el: { presets: $('presets'), evolve: $('evolve'), trail: $('trail'), library: $('library') },
 });
-document.getElementById('text').addEventListener('input',()=>{ state.textDirty=true; });
-document.getElementById('text').addEventListener('change',pushHistory);
-document.getElementById('upper').addEventListener('change',()=>{ state.textDirty=true; });
-['upper','ghost','auto','ring'].forEach(id=>document.getElementById(id).addEventListener('change',pushHistory));
 
-/* ═══════════════════ TILT ═══════════════════
-   On a phone, device orientation nudges the gravity vector so the pool
-   actually runs downhill as you lean the handset. Opt-in because iOS
-   requires an explicit permission gesture, and a refusal just leaves
-   gravity where the slider put it. */
-let tilt={on:false,gx:0,gy:0};
-function tiltHandler(ev){
-  if(!tilt.on) return;
-  /* gamma is left/right lean, beta front/back; clamped and softened so
-     a small wrist movement does not throw the sheet across the frame */
-  tilt.gx=Math.max(-1,Math.min(1,(ev.gamma||0)/45));
-  tilt.gy=Math.max(-1,Math.min(1,((ev.beta||0)-45)/45));
+const loadPreset = studio.loadPreset;
+studio.loadPreset = i => { loadPreset(i); calm(); if (!state.rain && !srcs.length) drop(GW / 2, GH / 2); };
+$('presets').querySelectorAll('button[data-i]').forEach(b => { b.onclick = () => studio.loadPreset(+b.dataset.i); });
+$('text').addEventListener('input', () => { text = $('text').value; clearTimeout(saveT); saveT = setTimeout(() => studio.save(), 400); });
+$('code').addEventListener('focus', () => { $('code').value = studio.code(); });
+$('copy').onclick = async () => { $('code').value = studio.code(); try { await navigator.clipboard.writeText($('code').value); $('msg').textContent = 'copied_'; } catch { $('code').select(); $('msg').textContent = 'select and copy_'; } };
+$('apply').onclick = () => { if (studio.applyCode($('code').value)) $('msg').textContent = 'applied_'; };
+
+let playing = true;
+function setPlaying(on) { playing = on; $('play').textContent = on ? '❚❚ Pause' : '▶ Play'; $('cornerState').textContent = on ? 'LIVE' : 'HELD'; }
+$('play').onclick = () => setPlaying(!playing);
+$('full').onclick = () => shell.full();
+
+function layout() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), r = stage.getBoundingClientRect();
+  cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr));
+  alloc();
 }
-async function tiltToggle(on){
-  if(!on){
-    tilt.on=false; tilt.gx=tilt.gy=0;
-    window.removeEventListener('deviceorientation',tiltHandler);
-    return;
+new ResizeObserver(() => { layout(); render(); }).observe(stage);
+layout();
+if (!studio.loadLast()) studio.loadPreset(0);
+$('text').value = text;
+setPlaying(true); palette.set('drop');
+document.fonts && document.fonts.ready.then(() => { floorKey = ''; });
+let lastT = performance.now(), rainAcc = 0, eT = 0;
+function loop(now) {
+  const dt = clamp((now - lastT) / 1000, 0, .1); lastT = now;
+  if (playing) {
+    rainAcc += dt * state.rain;
+    while (rainAcc >= 1) { rainAcc -= 1; drop(Math.random() * GW, Math.random() * GH, state.dropSize * (.6 + Math.random() * .6), state.dropAmp * (.5 + Math.random() * .7)); }
+    step(); step();
   }
-  try{
-    const DOE=window.DeviceOrientationEvent;
-    if(!DOE) throw new Error('no sensor');
-    if(typeof DOE.requestPermission==='function'){
-      const res=await DOE.requestPermission();
-      if(res!=='granted') throw new Error('denied');
-    }
-    window.addEventListener('deviceorientation',tiltHandler);
-    tilt.on=true;
-    flashStatus('tilt live_');
-  }catch{
-    tilt.on=false;
-    document.querySelectorAll('#segTilt button').forEach(b=>b.classList.toggle('is-active',b.dataset.tilt==='off'));
-    flashStatus('no tilt sensor_');
-  }
+  render(); shell.tick();
+  if (now - eT > 500) { eT = now; let e = 0; for (let i = 0; i < H.length; i += 7) e += H[i] * H[i]; $('statEnergy').textContent = Math.sqrt(e / (H.length / 7)).toFixed(3); }
+  requestAnimationFrame(loop);
 }
-
-/* ═══════════════════ PERMALINK + UNDO/REDO ═══════════════════
-   The sheet itself is a live physics sim you push around with the
-   pointer, so a link carries the setup — copy, style, palette,
-   format, every slider — not the state of the water. */
-const checkFields=['upper','ghost','auto','ring'];
-function serializeState(){
-  const vals={}, checks={};
-  sliders.forEach(id=>{ vals[id]=document.getElementById(id).value; });
-  checkFields.forEach(id=>{ checks[id]=document.getElementById(id).checked; });
-  return {style:state.style,palette:state.palette,fmt:state.fmt,
-          text:document.getElementById('text').value,vals,checks};
-}
-function applyFormat(v){
-  state.fmt=v;
-  [state.W,state.H]=FORMATS[v];
-  document.getElementById('headSize').textContent=state.W+' × '+state.H+' px';
-  document.getElementById('cornerFmt').textContent=({'45':'4:5','11':'1:1','916':'9:16'})[v];
-  state.pointer={x:state.W/2,y:state.H*0.42};
-  glyphs=[];
-  resizeLayers();
-  resetSheet();
-}
-function applyState(s){
-  state.style=s.style; state.palette=s.palette;
-  sliders.forEach(id=>{
-    if(s.vals[id]===undefined) return;
-    const el=document.getElementById(id);
-    el.value=s.vals[id]; syncSlider(el);
-  });
-  checkFields.forEach(id=>{ if(s.checks[id]!==undefined) document.getElementById(id).checked=s.checks[id]; });
-  if(s.text!==undefined) document.getElementById('text').value=s.text;
-  document.querySelectorAll('#segStyle button').forEach(b=>b.classList.toggle('is-active',b.dataset.style===state.style));
-  document.querySelectorAll('#segPalette button').forEach(b=>b.classList.toggle('is-active',b.dataset.pal===state.palette));
-  document.querySelectorAll('#segFormat button').forEach(b=>b.classList.toggle('is-active',b.dataset.fmt===s.fmt));
-  document.getElementById('cornerStyle').textContent='water · '+state.style;
-  canvas.style.background=PALETTES[state.palette].bg;
-  state.textDirty=true;
-  applyFormat(s.fmt);
-}
-function encodeState(s){
-  const json=JSON.stringify(s||serializeState());
-  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-}
-function decodeState(str){
-  try{
-    const b64=str.replace(/-/g,'+').replace(/_/g,'/');
-    return JSON.parse(decodeURIComponent(escape(atob(b64))));
-  }catch{ return null; }
-}
-function flashStatus(msg){
-  const el=document.querySelector('footer .fill');
-  if(!el) return;
-  const prev=el.textContent;
-  el.textContent=msg;
-  clearTimeout(flashStatus._t);
-  flashStatus._t=setTimeout(()=>{ el.textContent=prev; },1600);
-}
-function copyPermalink(){
-  history.replaceState(null,'','#'+encodeState());
-  (navigator.clipboard?.writeText(location.href)||Promise.reject()).then(
-    ()=>flashStatus('settings link copied_'),
-    ()=>flashStatus('press ctrl+c to copy_')
-  );
-}
-let hist=[], histIdx=-1, histSuppress=false;
-function pushHistory(){
-  if(histSuppress) return;
-  const snap=encodeState();
-  if(hist[histIdx]===snap) return;
-  hist=hist.slice(0,histIdx+1);
-  hist.push(snap);
-  if(hist.length>50) hist.shift();
-  histIdx=hist.length-1;
-}
-function undo(){
-  if(histIdx<=0) return;
-  histIdx--; histSuppress=true;
-  applyState(decodeState(hist[histIdx]));
-  histSuppress=false;
-}
-function redo(){
-  if(histIdx>=hist.length-1) return;
-  histIdx++; histSuppress=true;
-  applyState(decodeState(hist[histIdx]));
-  histSuppress=false;
-}
-async function shareArt(){
-  const p=params();
-  const off=document.createElement('canvas');
-  off.width=state.W; off.height=state.H;
-  compose(off.getContext('2d'),state.W,state.H,p);
-  off.toBlob(async b=>{
-    if(!b) return;
-    const file=new File([b],'digidelic-surface-'+Date.now().toString(36)+'.png',{type:'image/png'});
-    try{
-      if(navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file],title:'digidelic — surface tension'});
-    }catch{ /* user cancelled or unsupported */ }
-  },'image/png');
-}
-
-function wireSeg(segId,attr,onPick){
-  const seg=document.getElementById(segId);
-  seg.addEventListener('click',ev=>{
-    const btn=ev.target.closest('button'); if(!btn) return;
-    seg.querySelectorAll('button').forEach(b=>b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    onPick(btn.dataset[attr]);
-    pushHistory();
-  });
-}
-wireSeg('segStyle','style',v=>{
-  state.style=v;
-  document.getElementById('cornerStyle').textContent='water · '+v;
-});
-wireSeg('segPalette','pal',v=>{
-  state.palette=v;
-  canvas.style.background=PALETTES[v].bg;
-});
-wireSeg('segFormat','fmt',applyFormat);
-wireSeg('segTilt','tilt',v=>tiltToggle(v==='on'));
-
-document.getElementById('btnReset').addEventListener('click',resetSheet);
-
-const btnDrop = document.getElementById('btnDropSurge');
-if(btnDrop){
-  btnDrop.addEventListener('click', ()=>{
-    const inFlow = document.getElementById('flow');
-    if(inFlow){ inFlow.value = 85; inFlow.dispatchEvent(new Event('input')); }
-    const inTension = document.getElementById('tension');
-    if(inTension){ inTension.value = 90; inTension.dispatchEvent(new Event('input')); }
-    // Spawn burst of drops
-    if(typeof addDrop === 'function'){
-      for(let i=0; i<8; i++){
-        addDrop(
-          state.W * (0.2 + Math.random()*0.6),
-          state.H * (0.2 + Math.random()*0.6),
-          20 + Math.random()*40
-        );
-      }
-    }
-    if(window.DigiSynth){
-      window.DigiSynth.glitch();
-      window.DigiSynth.chord(520, [1, 1.25, 1.5, 2]);
-    }
-  });
-}
-
-document.getElementById('btnExport').addEventListener('click',exportPNG);
-document.getElementById('btnRecord').addEventListener('click',recordClip);
-document.getElementById('btnGif').addEventListener('click',recordGIF);
-document.getElementById('btnMp4').addEventListener('click',recordMP4);
-document.getElementById('btnLink').addEventListener('click',copyPermalink);
-if(navigator.share) document.getElementById('btnShare').hidden=false;
-document.getElementById('btnShare').addEventListener('click',shareArt);
-window.addEventListener('keydown',ev=>{
-  if(ev.target.closest('input,textarea')) return;
-  if(ev.key==='e') exportPNG();
-  if(ev.key==='r') resetSheet();
-  if((ev.metaKey||ev.ctrlKey) && ev.key.toLowerCase()==='z'){ ev.preventDefault(); ev.shiftKey?redo():undo(); }
-  if((ev.metaKey||ev.ctrlKey) && ev.key.toLowerCase()==='y'){ ev.preventDefault(); redo(); }
-});
-
-/* boot */
-resizeLayers();
-canvas.style.background=PALETTES[state.palette].bg;
-state.pointer={x:state.W/2,y:state.H*0.42};
-{
-  const fromLink=location.hash?decodeState(location.hash.slice(1)):null;
-  if(fromLink) applyState(fromLink);
-}
-pushHistory();
-requestAnimationFrame(frame);
+requestAnimationFrame(loop);
 </script>
-  <script src="/tools/shared/digi-shell.js"></script>
-  <script src="/nav-node.js" defer></script>
+<script src="/nav-node.js" defer></script>
 </body>
 </html>
